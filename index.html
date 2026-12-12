@@ -4,48 +4,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3AXIS Edu</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>How Robots Sense the World | 3AXIS Edu</title>
+    <meta name="description" content="A robotics outreach project explaining robot sensors at three levels: junior school, high school and undergraduate.">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <h2>3AXIS EDUCATION</h2>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="courses.html">Course</a></li>
-                <li><a href="aboutus.html">About Us</a></li>
-            </ul>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html">
+                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
+                3AXIS Edu
+            </a>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="videos.html">Videos</a></li>
+                    <li><a href="interactive.html">Try it</a></li>
+                    <li><a href="reflection.html">Reflection</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
+    <main id="main">
         <section class="hero">
-            <h1>Welcome to 3AXIS</h1>
-            <p>Meet the team!!</p>
-            <a href="aboutus.html" class="btn">Learn More</a>
+            <div class="wrap hero-grid">
+                <div>
+                    <h1>How robots sense the world</h1>
+                    <p class="lead">One topic, explained three ways. Start with echoes and finish with sensor fusion, at the level that suits you.</p>
+                    <div class="hero-actions">
+                        <a href="videos.html" class="btn">Watch the videos</a>
+                        <a href="interactive.html" class="btn btn--outline">Try the sensor demo</a>
+                    </div>
+                    <p class="hero-meta">A robotics outreach project by group AXIS 3 for CSC4702/CCS4702 Robotic System Development, Semester 1 2026/2027.</p>
+                </div>
+
+                <figure class="hero-figure">
+                    <svg viewBox="0 0 420 280" role="img" aria-labelledby="hero-fig-title">
+                        <title id="hero-fig-title">A robot's ultrasonic sensor sends a sound ping towards a wall and hears the echo come back</title>
+                        <line class="svg-floor" x1="20" y1="252" x2="400" y2="252"/>
+                        <!-- robot -->
+                        <line x1="80" y1="130" x2="80" y2="104" stroke="#1f2a44" stroke-width="4"/>
+                        <circle cx="80" cy="98" r="8" fill="#c2410c"/>
+                        <rect class="svg-ink" x="36" y="128" width="132" height="98" rx="16"/>
+                        <rect class="svg-teal" x="150" y="146" width="42" height="64" rx="7"/>
+                        <circle cx="171" cy="163" r="11" fill="#faf7f2" stroke="#1f2a44" stroke-width="3"/>
+                        <circle cx="171" cy="193" r="11" fill="#faf7f2" stroke="#1f2a44" stroke-width="3"/>
+                        <circle cx="68" cy="234" r="18" fill="#1f2a44" stroke="#faf7f2" stroke-width="4"/>
+                        <circle cx="138" cy="234" r="18" fill="#1f2a44" stroke="#faf7f2" stroke-width="4"/>
+                        <!-- outgoing ping -->
+                        <path class="svg-ping" d="M215 158.7 A30 30 0 0 1 215 197.3"/>
+                        <path class="svg-ping" d="M238 139.4 A60 60 0 0 1 238 216.6"/>
+                        <path class="svg-ping" d="M261 120.1 A90 90 0 0 1 261 235.9"/>
+                        <text class="svg-label-strong" x="222" y="112">ping</text>
+                        <!-- echo -->
+                        <path class="svg-echo" d="M318.2 166.4 A18 18 0 0 0 318.2 189.6" stroke-dasharray="5 5"/>
+                        <path class="svg-echo" d="M304.4 154.9 A36 36 0 0 0 304.4 201.1" stroke-dasharray="5 5"/>
+                        <text class="svg-label-strong" x="290" y="232" style="fill:#0f766e">echo</text>
+                        <!-- wall -->
+                        <rect class="svg-wall" x="332" y="56" width="28" height="196"/>
+                        <text class="svg-label" x="326" y="46">wall</text>
+                    </svg>
+                    <figcaption>An ultrasonic sensor works like a bat: it sends out a sound and times the echo.</figcaption>
+                </figure>
+            </div>
         </section>
 
-        <section class="courses">
-            <h2>Our Courses</h2>
-            <div class="course-list">
-                <div class="course-item">
-                    <h3>Robotics for junior school</h3>
-                    <p>Introduce your child to the world of robotics with our fun and interactive course.</p>
-                    <a href="video1.html" class="btn">see course</a>
+        <section class="section section--surface" aria-labelledby="topic-title">
+            <div class="wrap overview-grid">
+                <div>
+                    <h2 id="topic-title">The topic: robot sensors</h2>
+                    <p>A sensor turns something in the world, such as light, sound, touch or distance, into a signal a robot's computer can read. Without sensors a robot cannot react. It would drive into walls and drop whatever it tries to pick up.</p>
+                    <p>We follow one sensor through all three levels: the <strong>ultrasonic distance sensor</strong>. It sends out a short burst of sound, too high for people to hear, then times how long the echo takes to come back.</p>
+                    <p>The question stays the same at every level (how far away is that wall?), but the answer gets deeper: from "listen for the echo", to "calculate it from the speed of sound", to "how sure can the robot be?".</p>
                 </div>
-                <div class="course-item">
-                    <h3>Robotics for High school</h3>
-                    <p>Take your robotics skills to the next level with our advanced course designed for enthusiasts.</p>
-                    <a href="video2.html" class="btn">see course</a>
-                </div>
-                <div class="course-item">
-                    <h3>Robotics for Uni student</h3>
-                    <p>Learn the fundamentals of AI and machine learning and how they apply to robotics.</p>
-                    <a href="video3.html" class="btn">see course</a>
+
+                <div class="objectives">
+                    <h3>Project objectives</h3>
+                    <ol>
+                        <li>Explain what a sensor is and why robots need one, with no maths, for junior learners.</li>
+                        <li>Show how a robot works out distance from an echo using speed and time, for high school students.</li>
+                        <li>Introduce measurement noise, sensor fusion and localisation for undergraduate and professional audiences.</li>
+                        <li>Let visitors test the ideas themselves with a hands-on demo.</li>
+                    </ol>
                 </div>
             </div>
-            <a href="courses.html" class="btn">View All Courses</a>
+        </section>
+
+        <section class="section" aria-labelledby="levels-title">
+            <div class="wrap">
+                <h2 id="levels-title">Pick your level</h2>
+                <p class="section-intro">Each video builds on the one before. Start where you feel comfortable, or follow all three in order.</p>
+
+                <ol class="levels">
+                    <li>
+                        <a class="level-link" href="video1.html">
+                            <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/></svg>
+                            <div>
+                                <span class="level-tag">Level 1 · Junior school, ages 13 to 15</span>
+                                <h3>How do robots know what is around them?</h3>
+                                <p>Robot senses, and how a sensor can "hear" a wall with an echo.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="level-link" href="video2.html">
+                            <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/></svg>
+                            <div>
+                                <span class="level-tag">Level 2 · High school and pre-university</span>
+                                <h3>How does a robot measure distance?</h3>
+                                <p>Time of flight, the speed of sound, and why we divide by two.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="level-link" href="video3.html">
+                            <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
+                            <div>
+                                <span class="level-tag">Level 3 · Undergraduate and professional</span>
+                                <h3>How can a robot trust a noisy sensor?</h3>
+                                <p>Noise models, sensor fusion, and how robots work out where they are.</p>
+                            </div>
+                        </a>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section section--surface" aria-labelledby="team-title">
+            <div class="wrap">
+                <h2 id="team-title">The team</h2>
+                <p class="course-info">Group AXIS 3 · CSC4702/CCS4702 Robotic System Development · Semester 1 2026/2027</p>
+
+                <!-- TODO: replace each placeholder with the real name and role.
+                     Add or remove <li> blocks so there is one per member (3 to 5).
+                     To use a photo instead of initials, replace the avatar <span> with:
+                     <img class="avatar" src="assets/images/name.jpg" alt="Photo of Name" width="72" height="72"> -->
+                <ul class="team-list">
+                    <li class="member">
+                        <span class="avatar" aria-hidden="true">M1</span>
+                        <h3><span class="placeholder">[Member 1 name]</span></h3>
+                        <p><span class="placeholder">[Role, e.g. Level 1 video]</span></p>
+                    </li>
+                    <li class="member">
+                        <span class="avatar" aria-hidden="true">M2</span>
+                        <h3><span class="placeholder">[Member 2 name]</span></h3>
+                        <p><span class="placeholder">[Role, e.g. Level 2 video]</span></p>
+                    </li>
+                    <li class="member">
+                        <span class="avatar" aria-hidden="true">M3</span>
+                        <h3><span class="placeholder">[Member 3 name]</span></h3>
+                        <p><span class="placeholder">[Role, e.g. Level 3 video]</span></p>
+                    </li>
+                    <li class="member">
+                        <span class="avatar" aria-hidden="true">M4</span>
+                        <h3><span class="placeholder">[Member 4 name]</span></h3>
+                        <p><span class="placeholder">[Role, e.g. website]</span></p>
+                    </li>
+                </ul>
+            </div>
         </section>
     </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p>3AXIS Edu · A CSC4702/CCS4702 group project, Semester 1 2026/2027</p>
+            <ul class="footer-links">
+                <li><a href="videos.html">Videos</a></li>
+                <li><a href="interactive.html">Try it</a></li>
+                <li><a href="reflection.html">Reflection</a></li>
+            </ul>
+        </div>
+    </footer>
 </body>
+
+</html>

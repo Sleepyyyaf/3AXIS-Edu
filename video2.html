@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 2: How Does a Robot Measure Distance? | 3AXIS Edu</title>
+    <meta name="description" content="Level 2 video for high school students: time of flight, the speed of sound and line sensors.">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html">
+                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
+                3AXIS Edu
+            </a>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="videos.html" aria-current="page">Videos</a></li>
+                    <li><a href="interactive.html">Try it</a></li>
+                    <li><a href="reflection.html">Reflection</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="wrap page-head">
+            <span class="level-tag">
+                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/></svg>
+                Level 2 · High school and pre-university
+            </span>
+            <h1>How does a robot measure distance?</h1>
+            <p class="lead">In Level 1 the robot listened for an echo. Now we turn that echo into an actual number, using speed, distance and time.</p>
+        </div>
+
+        <!-- TODO: once the video is finished, check that the summary and key ideas match what it actually says. -->
+        <div class="wrap video-layout">
+            <div class="video-main">
+                <div class="video-frame">
+                    <video controls preload="metadata" width="1280" height="720">
+                        <source src="assets/video2.mp4" type="video/mp4">
+                        Your browser cannot play this video. <a href="assets/video2.mp4">Download video 2</a>.
+                    </video>
+                </div>
+
+                <section aria-labelledby="summary-title">
+                    <h2 id="summary-title">Summary</h2>
+                    <p>An ultrasonic sensor does not measure distance directly. It measures <strong>time</strong>: how long it takes from sending the ping to hearing the echo. This is called the <strong>time of flight</strong>. Because we know how fast sound travels, the robot can turn that time into a distance.</p>
+                    <p>There is one catch. The sound goes to the wall <em>and back</em>, so it travels twice the distance we want. That is why the formula divides by two.</p>
+                    <p class="formula">distance = speed of sound × time ÷ 2</p>
+                </section>
+
+                <section aria-labelledby="ideas-title">
+                    <h2 id="ideas-title">Key ideas</h2>
+                    <ul class="key-ideas">
+                        <li><strong>Speed of sound.</strong> In air at 20 °C, sound travels at about 343 m/s. It is a little faster in warm air and slower in cold air (roughly 331 + 0.6 × temperature in °C).</li>
+                        <li><strong>Worked example.</strong> The echo returns after 5.83 ms (0.00583 s). Distance = 343 × 0.00583 ÷ 2 ≈ 1.00 m.</li>
+                        <li><strong>Units matter.</strong> Sensors report time in microseconds or milliseconds, so convert to seconds before multiplying by 343 m/s.</li>
+                        <li><strong>Light works too.</strong> A line sensor shines infrared light at the floor. A white floor reflects much more light back than a black line, so the robot can tell which one it is over.</li>
+                    </ul>
+                </section>
+
+                <section aria-labelledby="try-title">
+                    <h2 id="try-title">Try it yourself</h2>
+                    <p>In the <a href="interactive.html">sensor demo</a>, move the wall and watch the echo time change. Check a few of the values with the formula above.</p>
+                </section>
+
+                <nav class="level-pager" aria-label="Levels">
+                    <a class="btn btn--outline" href="video1.html">Back: Level 1</a>
+                    <a class="btn" href="video3.html">Next: Level 3</a>
+                </nav>
+            </div>
+
+            <aside class="side-panel" aria-label="Extras">
+                <section class="challenge" aria-labelledby="challenge-title">
+                    <h2 id="challenge-title">Mini challenge</h2>
+                    <p>A robot's ultrasonic sensor hears the echo 2.9 ms after the ping. How far away is the wall? Use 343 m/s.</p>
+                    <details>
+                        <summary>Show the answer</summary>
+                        <p>343 × 0.0029 ÷ 2 ≈ 0.50 m, so the wall is about <strong>50 cm</strong> away.</p>
+                    </details>
+                </section>
+
+                <section class="glossary" aria-labelledby="glossary-title">
+                    <h2 id="glossary-title">Word list</h2>
+                    <dl>
+                        <dt>Time of flight</dt>
+                        <dd>The time a signal takes to travel to an object and back.</dd>
+                        <dt>Speed of sound</dt>
+                        <dd>How fast sound moves through air: about 343 m/s at 20 °C.</dd>
+                        <dt>Infrared</dt>
+                        <dd>Light just beyond red that our eyes cannot see.</dd>
+                        <dt>Reflectance</dt>
+                        <dd>How much light a surface bounces back. White is high, black is low.</dd>
+                    </dl>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p>3AXIS Edu · A CSC4702/CCS4702 group project, Semester 1 2026/2027</p>
+            <ul class="footer-links">
+                <li><a href="videos.html">Videos</a></li>
+                <li><a href="interactive.html">Try it</a></li>
+                <li><a href="reflection.html">Reflection</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+
+</html>

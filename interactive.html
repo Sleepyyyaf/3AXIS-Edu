@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Try It: Sensor Demos | 3AXIS Edu</title>
+    <meta name="description" content="Interactive demos: send an ultrasonic ping at a wall, and see how averaging noisy readings improves a measurement.">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html">
+                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
+                3AXIS Edu
+            </a>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="videos.html">Videos</a></li>
+                    <li><a href="interactive.html" aria-current="page">Try it</a></li>
+                    <li><a href="reflection.html">Reflection</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="wrap page-head">
+            <h1>Try it: sensor demos</h1>
+            <p class="lead">Two small experiments. The first works for every level. The second goes with the Level 3 video.</p>
+        </div>
+
+        <div class="wrap section section--flush">
+
+            <!-- ===== Demo 1: ultrasonic ping ===== -->
+            <section class="demo" id="ping-demo" aria-labelledby="ping-title">
+                <h2 id="ping-title">1. Ping the wall</h2>
+                <p class="muted">Move the wall, then send a ping. The robot times the echo and works out the distance.</p>
+
+                <svg class="demo-stage" viewBox="0 0 600 190" role="img" aria-labelledby="ping-svg-title">
+                    <title id="ping-svg-title">A robot with an ultrasonic sensor facing a wall. The distance between them changes with the slider.</title>
+                    <line class="svg-floor" x1="0" y1="160" x2="600" y2="160"/>
+                    <!-- measurement line -->
+                    <line class="svg-measure" id="measure-line" x1="102" y1="30" x2="300" y2="30"/>
+                    <line class="svg-measure" x1="102" y1="22" x2="102" y2="38"/>
+                    <line class="svg-measure" id="measure-tick" x1="300" y1="22" x2="300" y2="38"/>
+                    <text class="svg-label-strong" id="measure-label" x="200" y="20" text-anchor="middle">100 cm</text>
+                    <!-- robot -->
+                    <rect class="svg-ink" x="20" y="94" width="70" height="56" rx="10"/>
+                    <rect class="svg-teal" x="86" y="102" width="16" height="36" rx="3"/>
+                    <circle cx="40" cy="152" r="10" fill="#1f2a44" stroke="#faf7f2" stroke-width="3"/>
+                    <circle cx="74" cy="152" r="10" fill="#1f2a44" stroke="#faf7f2" stroke-width="3"/>
+                    <!-- wall -->
+                    <rect class="svg-wall" id="ping-wall" x="300" y="44" width="20" height="116"/>
+                    <!-- moving pulse, shown during a ping -->
+                    <path class="svg-ping" id="ping-pulse" d="M-6 -22 A28 28 0 0 1 -6 22" transform="translate(102 120)" visibility="hidden"/>
+                </svg>
+
+                <div class="controls">
+                    <div class="field">
+                        <label for="distance-range">Distance to the wall: <output id="distance-value" for="distance-range">100 cm</output></label>
+                        <input type="range" id="distance-range" min="10" max="300" step="1" value="100">
+                    </div>
+                    <div class="button-row">
+                        <button type="button" class="btn" id="ping-btn">Send a ping</button>
+                    </div>
+                </div>
+
+                <dl class="readout">
+                    <div>
+                        <dt>Wall distance</dt>
+                        <dd id="ping-distance">100 cm</dd>
+                    </div>
+                    <div>
+                        <dt>Echo time (there and back)</dt>
+                        <dd id="ping-time">5.83 ms</dd>
+                    </div>
+                    <div>
+                        <dt>Robot's calculation</dt>
+                        <dd id="ping-calc">343 × 5.83 ms ÷ 2</dd>
+                    </div>
+                </dl>
+                <p class="status" id="ping-status" role="status" aria-live="polite"></p>
+
+                <div class="explain">
+                    <section>
+                        <h3><svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/></svg>Level 1</h3>
+                        <p>The robot shouts a sound too high for us to hear, then listens. Move the wall closer and the echo comes back sooner.</p>
+                    </section>
+                    <section>
+                        <h3><svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/></svg>Level 2</h3>
+                        <p>Distance = 343 m/s × time ÷ 2. The ping is slowed down here so you can see it: a real echo from 1 m takes under 6 ms.</p>
+                    </section>
+                    <section>
+                        <h3><svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>Level 3</h3>
+                        <p>This demo is perfect: every ping gives the exact answer. Real sensors are not, which is what the next demo shows.</p>
+                    </section>
+                </div>
+            </section>
+
+            <!-- ===== Demo 2: noisy readings ===== -->
+            <section class="demo" id="noise-demo" aria-labelledby="noise-title">
+                <h2 id="noise-title">2. Noisy readings</h2>
+                <p class="muted">The wall is really 100 cm away, but each reading has random noise. Take readings and watch the average.</p>
+
+                <svg class="demo-stage" viewBox="0 0 600 230" role="img" aria-labelledby="noise-svg-title">
+                    <title id="noise-svg-title">Each dot is one distance reading. The dashed line is the true distance of 100 cm. The solid line is the average of all readings.</title>
+                    <g id="noise-axis"></g>
+                    <line class="svg-true" x1="300" y1="26" x2="300" y2="190"/>
+                    <text class="svg-label" x="300" y="18" text-anchor="middle">true distance</text>
+                    <g id="noise-dots"></g>
+                    <line class="svg-mean" id="noise-mean" x1="300" y1="26" x2="300" y2="190" visibility="hidden"/>
+                </svg>
+                <p class="empty-note" id="noise-empty">No readings yet. Press "Take 1 reading" to measure the wall.</p>
+
+                <div class="controls">
+                    <div class="field">
+                        <label for="sigma-range">Sensor noise (σ): <output id="sigma-value" for="sigma-range">8 cm</output></label>
+                        <input type="range" id="sigma-range" min="1" max="20" step="1" value="8">
+                    </div>
+                    <div class="button-row">
+                        <button type="button" class="btn" id="take-one">Take 1 reading</button>
+                        <button type="button" class="btn btn--outline" id="take-ten">Take 10 readings</button>
+                        <button type="button" class="btn btn--outline" id="clear-readings" disabled>Clear</button>
+                    </div>
+                </div>
+
+                <dl class="readout">
+                    <div>
+                        <dt>Readings taken</dt>
+                        <dd id="noise-count">0</dd>
+                    </div>
+                    <div>
+                        <dt>Latest reading</dt>
+                        <dd id="noise-latest">none</dd>
+                    </div>
+                    <div>
+                        <dt>Average</dt>
+                        <dd id="noise-avg">none</dd>
+                    </div>
+                    <div>
+                        <dt>Expected error, σ/√N</dt>
+                        <dd id="noise-expected">none</dd>
+                    </div>
+                </dl>
+                <p class="status" id="noise-status" role="status" aria-live="polite"></p>
+
+                <div class="explain">
+                    <section>
+                        <h3><svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/></svg>Level 1</h3>
+                        <p>Even a good sensor makes small mistakes. Asking it many times and taking the middle answer is more reliable.</p>
+                    </section>
+                    <section>
+                        <h3><svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/></svg>Level 2</h3>
+                        <p>The dots spread out on both sides of 100 cm. Turn σ up and the spread gets wider. The average still lands near 100 cm.</p>
+                    </section>
+                    <section>
+                        <h3><svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>Level 3</h3>
+                        <p>Readings are z = 100 + ε with ε ~ N(0, σ²). The average's standard deviation is σ/√N, so 4× the readings halves the error.</p>
+                    </section>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p>3AXIS Edu · A CSC4702/CCS4702 group project, Semester 1 2026/2027</p>
+            <ul class="footer-links">
+                <li><a href="videos.html">Videos</a></li>
+                <li><a href="interactive.html">Try it</a></li>
+                <li><a href="reflection.html">Reflection</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+
+</html>

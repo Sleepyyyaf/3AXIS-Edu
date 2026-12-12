@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Gallery | 3AXIS Edu</title>
+    <meta name="description" content="Three videos on robot sensors, one for each audience level.">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html">
+                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
+                3AXIS Edu
+            </a>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="videos.html" aria-current="page">Videos</a></li>
+                    <li><a href="interactive.html">Try it</a></li>
+                    <li><a href="reflection.html">Reflection</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="wrap page-head">
+            <h1>Video gallery</h1>
+            <p class="lead">Three short videos on the same question: how does a robot know how far away something is? Each one goes a step deeper than the last.</p>
+        </div>
+
+        <div class="wrap section section--flush">
+            <ol class="gallery">
+                <li class="gallery-item">
+                    <div class="video-frame">
+                        <video controls preload="metadata" width="1280" height="720">
+                            <source src="assets/video1.mp4" type="video/mp4">
+                            Your browser cannot play this video. <a href="assets/video1.mp4">Download video 1</a>.
+                        </video>
+                    </div>
+                    <div>
+                        <span class="level-tag">Level 1 · Junior school, ages 13 to 15</span>
+                        <h2>How do robots know what is around them?</h2>
+                        <p><strong>Who it is for:</strong> learners with no robotics or maths background.</p>
+                        <p>We compare a robot's sensors to our own senses, then show how an ultrasonic sensor "hears" a wall with an echo, just like a bat.</p>
+                        <a class="btn btn--outline" href="video1.html">Read the Level 1 notes</a>
+                    </div>
+                </li>
+
+                <li class="gallery-item">
+                    <div class="video-frame">
+                        <video controls preload="metadata" width="1280" height="720">
+                            <source src="assets/video2.mp4" type="video/mp4">
+                            Your browser cannot play this video. <a href="assets/video2.mp4">Download video 2</a>.
+                        </video>
+                    </div>
+                    <div>
+                        <span class="level-tag">Level 2 · High school and pre-university</span>
+                        <h2>How does a robot measure distance?</h2>
+                        <p><strong>Who it is for:</strong> students comfortable with speed, distance and time.</p>
+                        <p>We time the echo and turn it into a distance using the speed of sound, then look at how a line sensor uses reflected light.</p>
+                        <a class="btn btn--outline" href="video2.html">Read the Level 2 notes</a>
+                    </div>
+                </li>
+
+                <li class="gallery-item">
+                    <div class="video-frame">
+                        <video controls preload="metadata" width="1280" height="720">
+                            <source src="assets/video3.mp4" type="video/mp4">
+                            Your browser cannot play this video. <a href="assets/video3.mp4">Download video 3</a>.
+                        </video>
+                    </div>
+                    <div>
+                        <span class="level-tag">Level 3 · Undergraduate and professional</span>
+                        <h2>How can a robot trust a noisy sensor?</h2>
+                        <p><strong>Who it is for:</strong> university students and engineers who know basic probability.</p>
+                        <p>Real readings are noisy. We model that noise, combine two sensors into one better estimate, and show how this leads to robot localisation.</p>
+                        <a class="btn btn--outline" href="video3.html">Read the Level 3 notes</a>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p>3AXIS Edu · A CSC4702/CCS4702 group project, Semester 1 2026/2027</p>
+            <ul class="footer-links">
+                <li><a href="videos.html">Videos</a></li>
+                <li><a href="interactive.html">Try it</a></li>
+                <li><a href="reflection.html">Reflection</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+
+</html>

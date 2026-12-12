@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 3: How Can a Robot Trust a Noisy Sensor? | 3AXIS Edu</title>
+    <meta name="description" content="Level 3 video for undergraduate and professional audiences: measurement noise, sensor fusion and localisation.">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html">
+                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
+                3AXIS Edu
+            </a>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="videos.html" aria-current="page">Videos</a></li>
+                    <li><a href="interactive.html">Try it</a></li>
+                    <li><a href="reflection.html">Reflection</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="wrap page-head">
+            <span class="level-tag">
+                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
+                Level 3 · Undergraduate and professional
+            </span>
+            <h1>How can a robot trust a noisy sensor?</h1>
+            <p class="lead">Level 2 gave us one number from one echo. Real sensors are noisy, so here we treat each reading as uncertain and combine readings to get a better estimate.</p>
+        </div>
+
+        <!-- TODO: once the video is finished, check that the summary and key ideas match what it actually says. -->
+        <div class="wrap video-layout">
+            <div class="video-main">
+                <div class="video-frame">
+                    <video controls preload="metadata" width="1280" height="720">
+                        <source src="assets/video3.mp4" type="video/mp4">
+                        Your browser cannot play this video. <a href="assets/video3.mp4">Download video 3</a>.
+                    </video>
+                </div>
+
+                <section aria-labelledby="summary-title">
+                    <h2 id="summary-title">Summary</h2>
+                    <p>Point an ultrasonic sensor at the same wall and take ten readings, and you will get ten slightly different numbers. Temperature changes the speed of sound, the echo can reflect at an angle, and the electronics add timing jitter. A robot that trusts any single reading completely will make mistakes.</p>
+                    <p>We model each reading as the true distance plus random noise:</p>
+                    <p class="formula">z = d + ε,&nbsp;&nbsp; ε ~ N(0, σ<sup>2</sup>)</p>
+                    <p>Once noise is described with a variance, we can reason about how much to trust each sensor and combine them in a principled way.</p>
+                </section>
+
+                <section aria-labelledby="ideas-title">
+                    <h2 id="ideas-title">Key ideas</h2>
+                    <ul class="key-ideas">
+                        <li><strong>Averaging helps.</strong> The average of N independent readings has standard deviation σ/√N. Four readings halve the error; a hundred readings cut it to a tenth.</li>
+                        <li>
+                            <strong>Sensor fusion.</strong> Two independent estimates z<sub>1</sub> and z<sub>2</sub> with variances σ<sub>1</sub><sup>2</sup> and σ<sub>2</sub><sup>2</sup> combine by inverse-variance weighting. The more precise sensor gets more weight, and the fused variance is smaller than either input.
+                            <p class="formula">x̂ = (z<sub>1</sub>/σ<sub>1</sub><sup>2</sup> + z<sub>2</sub>/σ<sub>2</sub><sup>2</sup>) ÷ (1/σ<sub>1</sub><sup>2</sup> + 1/σ<sub>2</sub><sup>2</sup>)<br>σ̂<sup>2</sup> = 1 ÷ (1/σ<sub>1</sub><sup>2</sup> + 1/σ<sub>2</sub><sup>2</sup>)</p>
+                            This is exactly the update step of a one-dimensional Kalman filter.
+                        </li>
+                        <li><strong>Localisation.</strong> A robot keeps a <em>belief</em>: a probability distribution over where it might be. Moving spreads the belief out (motion is uncertain too). Sensing narrows it again. Repeating predict and update is the Bayes filter; Kalman filters and particle filters are two ways to compute it.</li>
+                    </ul>
+                </section>
+
+                <section aria-labelledby="try-title">
+                    <h2 id="try-title">Try it yourself</h2>
+                    <p>The <a href="interactive.html#noise-demo">noisy readings demo</a> lets you set σ, take readings, and watch the average close in on the true distance as N grows.</p>
+                </section>
+
+                <nav class="level-pager" aria-label="Levels">
+                    <a class="btn btn--outline" href="video2.html">Back: Level 2</a>
+                    <a class="btn" href="interactive.html">Next: try the demo</a>
+                </nav>
+            </div>
+
+            <aside class="side-panel" aria-label="Extras">
+                <section class="challenge" aria-labelledby="challenge-title">
+                    <h2 id="challenge-title">Mini challenge</h2>
+                    <p>Sensor A reads 102 cm with σ = 4 cm. Sensor B reads 98 cm with σ = 2 cm. What is the fused estimate, and its standard deviation?</p>
+                    <details>
+                        <summary>Show the answer</summary>
+                        <p>Weights: 1/16 = 0.0625 and 1/4 = 0.25.<br>
+                            x̂ = (102 × 0.0625 + 98 × 0.25) ÷ 0.3125 = <strong>98.8 cm</strong>.<br>
+                            σ̂ = √(1 ÷ 0.3125) ≈ <strong>1.8 cm</strong>, better than either sensor alone.</p>
+                    </details>
+                </section>
+
+                <section class="glossary" aria-labelledby="glossary-title">
+                    <h2 id="glossary-title">Glossary</h2>
+                    <dl>
+                        <dt>Noise</dt>
+                        <dd>Random error added to a measurement.</dd>
+                        <dt>Variance (σ<sup>2</sup>)</dt>
+                        <dd>How spread out the noise is. Smaller means a more precise sensor.</dd>
+                        <dt>Sensor fusion</dt>
+                        <dd>Combining readings from several sensors into one better estimate.</dd>
+                        <dt>Belief</dt>
+                        <dd>The robot's probability distribution over its own state, such as its position.</dd>
+                        <dt>Kalman filter</dt>
+                        <dd>A predict-and-update algorithm for fusing measurements when noise is Gaussian.</dd>
+                    </dl>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p>3AXIS Edu · A CSC4702/CCS4702 group project, Semester 1 2026/2027</p>
+            <ul class="footer-links">
+                <li><a href="videos.html">Videos</a></li>
+                <li><a href="interactive.html">Try it</a></li>
+                <li><a href="reflection.html">Reflection</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+
+</html>
