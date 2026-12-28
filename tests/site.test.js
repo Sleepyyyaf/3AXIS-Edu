@@ -54,7 +54,7 @@ test('css follows the design rules', () => {
 
 /* ---------- Every rebuilt page ---------- */
 
-const REBUILT = ['index.html', 'videos.html', 'video1.html', 'video2.html', 'video3.html'];
+const REBUILT = ['index.html', 'videos.html', 'video1.html', 'video2.html', 'video3.html', 'interactive.html'];
 const NAV = [['Home', 'index.html'], ['Videos', 'videos.html'], ['Lab', 'interactive.html'], ['Reflection', 'reflection.html']];
 // Not made yet, or handled by script.js instead of an id on the page
 const KNOWN_GAPS = ['assets/video1.mp4', 'assets/video2.mp4', 'assets/video3.mp4', 'interactive.html#echo', 'interactive.html#noise'];
@@ -157,4 +157,22 @@ test('every page loads the sums before the page script', () => {
   for (const page of REBUILT) {
     assert.match(read(page), /<script src="logic\.js" defer><\/script>\s*<script src="script\.js" defer><\/script>/, page);
   }
+});
+
+/* ---------- Lab ---------- */
+
+test('the lab has every control and result area once', () => {
+  const lab = read('interactive.html');
+  for (const id of ['lab-echo', 'lab-noise', 'stage', 'ruler', 'dist', 'dist-out', 'sigma', 'sigma-out', 'ping-btn',
+    'take-one', 'take-ten', 'clear-readings', 'result-big', 'result-say', 'lab-status', 'about-echo', 'about-noise']) {
+    assert.equal(lab.split(`id="${id}"`).length - 1, 1, id);
+  }
+  assert.match(lab, /<input[^>]*id="dist"[^>]*min="10" max="300" step="1" value="100"/);
+  assert.match(lab, /<input[^>]*id="sigma"[^>]*min="1" max="20" step="1" value="8"/);
+  assert.match(lab, /<noscript>/);
+  assert.doesNotMatch(textOf(lab), /Level [123]/);
+});
+
+test('the old demos are gone', () => {
+  assert.doesNotMatch(read('script.js'), /initPingDemo|initNoiseDemo/);
 });
