@@ -568,7 +568,6 @@ summary {
 }
 
 .video-frame {
-  overflow: hidden;
   border-radius: var(--radius);
   background: var(--white);
 }
@@ -578,24 +577,25 @@ summary {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
 }
 
 .video-frame video {
   background: var(--ink);
 }
 
+/* The drawing sits on top of the "Video coming soon" strip */
+.video-frame img {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
 /* Shown by script.js under the drawing when a video file is missing */
 .video-missing {
   max-width: none;
   padding: 10px 18px;
+  border-radius: 0 0 var(--radius) var(--radius);
   background: var(--ink);
   color: var(--white);
-}
-
-/* The outline would be cut off by the rounded frame, so draw it inside */
-.video-frame video:focus-visible {
-  outline-color: var(--white);
-  outline-offset: -3px;
 }
 
 /* ---------- Level pages ---------- */

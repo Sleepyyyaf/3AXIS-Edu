@@ -6,6 +6,11 @@
 (function () {
   'use strict';
 
+  // A space that can't break, so a phone never puts "6" and "ms" on different lines
+  function keepUnits(text) {
+    return text.replace(/(\d) (cm|ms|m)\b/g, '$1\u00a0$2');
+  }
+
   /* ---------- Checking the "Work it out" answers ---------- */
 
   // The first range that holds the answer picks the message
@@ -156,6 +161,7 @@
   /* ---------- Exports ---------- */
 
   var Axis3 = {
+    keepUnits: keepUnits,
     checkAnswer: checkAnswer,
     echoMs: echoMs,
     tripMs: tripMs,

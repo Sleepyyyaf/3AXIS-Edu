@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
   checkAnswer, echoMs, tripMs, takeReadings, average, giveOrTake,
-  rulerOffset, rulerMarks, GEO, sceneX, signalAt, labFromHash,
+  rulerOffset, rulerMarks, GEO, sceneX, signalAt, labFromHash, keepUnits,
 } = require('../logic.js');
 
 /* ---------- Checking answers ---------- */
@@ -92,4 +92,9 @@ test('the signal goes out, then comes back', () => {
 
 test('links open the right lab', () => {
   assert.deepEqual(['#echo', '#noise', '#noise-demo', '', '#main'].map(labFromHash), [1, 2, 2, null, null]);
+});
+
+test('keepUnits joins a number to its unit and leaves other spaces alone', () => {
+  assert.equal(keepUnits('from 1 m takes under 6 ms, at 100 cm'), 'from 1\u00a0m takes under 6\u00a0ms, at 100\u00a0cm');
+  assert.equal(keepUnits('average of 10 readings, 2 metres'), 'average of 10 readings, 2 metres');
 });

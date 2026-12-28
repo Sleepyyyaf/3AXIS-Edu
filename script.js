@@ -47,7 +47,7 @@
     var result = section.querySelector('#calc-result');
 
     function check() {
-      result.textContent = window.Axis3.checkAnswer(section.dataset.question, input.value);
+      result.textContent = window.Axis3.keepUnits(window.Axis3.checkAnswer(section.dataset.question, input.value));
     }
 
     section.querySelector('.calc-check').addEventListener('click', check);
@@ -118,6 +118,7 @@
 
     function setText(id, text) {
       var el = $(id);
+      text = lab.keepUnits(text);
       if (el.textContent !== text) el.textContent = text;
     }
 

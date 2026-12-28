@@ -196,6 +196,22 @@ test('reflection keeps the comparison, the team and the gaps still to fill', () 
   assert.equal(page.split('class="placeholder"').length - 1, 6);
 });
 
+/* ---------- Found in review ---------- */
+
+test('the focus outline on a video is not cut off or recoloured', () => {
+  const rules = css.match(/\.video-frame[^{}]*\{[^}]*\}/g).join('\n');
+  assert.doesNotMatch(rules, /overflow:\s*hidden|outline/);
+});
+
+test('numbers stay on the same line as their unit', () => {
+  for (const page of REBUILT) {
+    const text = read(page)
+      .replace(/<head>[\s\S]*?<\/head>|<svg[\s\S]*?<\/svg>|<!--[\s\S]*?-->/g, '')
+      .replace(/<(span|strong) class="nowrap">[\s\S]*?<\/\1>/g, '');
+    assert.deepEqual(textOf(text.replaceAll('&nbsp;', '_')).match(/\d (?:cm|ms|m\/s|m|s|°C)(?![\w])/g) || [], [], page);
+  }
+});
+
 /* ---------- Leftovers ---------- */
 
 test('every class in style.css is used', () => {
