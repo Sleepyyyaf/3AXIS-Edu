@@ -1,25 +1,62 @@
 /*
   3AXIS Edu scripts
-  - Shows a "Video coming soon" panel when a video file is missing.
-  - Runs the two demos on interactive.html.
+  - Shows the level's drawing and "Video coming soon" when a video file is missing.
+  - Runs the phone menu and checks the "Work it out" answers.
+  - Runs the two experiments on interactive.html. The sums are in logic.js.
   No libraries, so everything works offline.
 */
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SVG_NS = 'http://www.w3.org/2000/svg';
-
   function $(id) {
     return document.getElementById(id);
   }
 
-  function svgEl(name, attrs) {
-    var el = document.createElementNS(SVG_NS, name);
-    Object.keys(attrs).forEach(function (key) {
-      el.setAttribute(key, attrs[key]);
+  /* ---------- Phone menu ---------- */
+
+  initMenu();
+
+  function initMenu() {
+    var button = document.querySelector('.menu-btn');
+    var nav = $('site-nav');
+    if (!button || !nav) return;
+
+    function setOpen(open) {
+      button.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+    }
+
+    button.addEventListener('click', function () {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
     });
-    return el;
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+
+  /* ---------- "Work it out" questions ---------- */
+
+  document.querySelectorAll('.calc').forEach(initQuestion);
+
+  function initQuestion(section) {
+    var input = section.querySelector('#calc-answer');
+    var result = section.querySelector('#calc-result');
+
+    function check() {
+      result.textContent = window.Axis3.keepUnits(window.Axis3.checkAnswer(section.dataset.question, input.value));
+    }
+
+    section.querySelector('.calc-check').addEventListener('click', check);
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') check();
+    });
+    input.addEventListener('input', function () {
+      result.textContent = '';
+    });
   }
 
   /* ---------- Missing video fallback ---------- */
@@ -34,23 +71,18 @@
       if (replaced) return;
       replaced = true;
 
-      var box = document.createElement('div');
-      box.className = 'video-missing';
-      box.setAttribute('role', 'status');
-
-      var title = document.createElement('p');
-      var strong = document.createElement('strong');
-      strong.textContent = 'Video coming soon';
-      title.appendChild(strong);
+      var picture = document.createElement('img');
+      picture.src = video.getAttribute('poster');
+      picture.alt = '';
+      picture.width = video.width;
+      picture.height = video.height;
 
       var note = document.createElement('p');
-      note.append('Expected file: ');
-      var code = document.createElement('code');
-      code.textContent = source.getAttribute('src');
-      note.appendChild(code);
+      note.className = 'video-missing';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Video coming soon';
 
-      box.append(title, note);
-      video.replaceWith(box);
+      video.replaceWith(picture, note);
     }
 
     source.addEventListener('error', showMissing);
@@ -59,259 +91,381 @@
     }
   });
 
-  /* ---------- Demo 1: ping the wall ---------- */
+  /* ---------- The Lab ---------- */
 
-  if ($('distance-range')) {
-    initPingDemo();
-  }
+  if ($('stage')) initLab();
 
-  function initPingDemo() {
-    var SPEED_OF_SOUND = 343; // m/s, dry air at about 20 °C
-    var MIN_CM = 10;
-    var MAX_CM = 300;
-    var WALL_X_NEAR = 130; // SVG x of the wall face at MIN_CM
-    var WALL_X_FAR = 565; // SVG x of the wall face at MAX_CM
-    var SENSOR_X = 102; // SVG x of the sensor face
+  function initLab() {
+    var lab = window.Axis3;
+    var Y = 193.6; // height of the robot's eyes, where the sound travels
+    var FLOOR = 386;
+    var MARKS = [-40, -20, 0, 20, 40];
 
-    var range = $('distance-range');
-    var output = $('distance-value');
-    var wall = $('ping-wall');
-    var measureLine = $('measure-line');
-    var measureTick = $('measure-tick');
-    var measureLabel = $('measure-label');
-    var pulse = $('ping-pulse');
-    var button = $('ping-btn');
-    var status = $('ping-status');
-    var outDistance = $('ping-distance');
-    var outTime = $('ping-time');
-    var outCalc = $('ping-calc');
+    var narrow = window.matchMedia('(max-width: 899px)');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var dist = $('dist');
+    var sigma = $('sigma');
+    var radios = [$('lab-echo'), $('lab-noise')];
+    var status = $('lab-status');
+    var frameId = 0;
+    var statusTimer = 0;
 
-    var busy = false;
+    // p is the progress of a ping from 0 to 1, or null when nothing moves.
+    // intro marks the ping that plays by itself and locks nothing.
+    var state = { lab: 1, cm: 100, sigma: 8, readings: [], p: null, intro: false };
 
-    function wallX(cm) {
-      return WALL_X_NEAR + ((cm - MIN_CM) / (MAX_CM - MIN_CM)) * (WALL_X_FAR - WALL_X_NEAR);
+    /* ----- Small helpers ----- */
+
+    function setText(id, text) {
+      var el = $(id);
+      text = lab.keepUnits(text);
+      if (el.textContent !== text) el.textContent = text;
     }
 
-    // Round-trip echo time in milliseconds
-    function echoMs(cm) {
-      return ((2 * cm) / 100 / SPEED_OF_SOUND) * 1000;
+    function draw(id, attrs) {
+      var el = $(id);
+      Object.keys(attrs).forEach(function (key) {
+        var value = String(attrs[key]);
+        if (el.getAttribute(key) !== value) el.setAttribute(key, value);
+      });
     }
 
-    function update() {
-      var cm = Number(range.value);
-      var x = wallX(cm);
-      var ms = echoMs(cm);
-
-      wall.setAttribute('x', x);
-      measureLine.setAttribute('x2', x);
-      measureTick.setAttribute('x1', x);
-      measureTick.setAttribute('x2', x);
-      measureLabel.setAttribute('x', (SENSOR_X + x) / 2);
-      measureLabel.textContent = cm + ' cm';
-
-      output.textContent = cm + ' cm';
-      outDistance.textContent = cm + ' cm';
-      outTime.textContent = ms.toFixed(2) + ' ms';
-      outCalc.textContent = '343 × ' + ms.toFixed(2) + ' ms ÷ 2';
+    function round(n) {
+      return n.toFixed(1);
     }
 
-    function report(cm, ms) {
-      status.textContent =
-        'Echo heard after ' + ms.toFixed(2) + ' ms. ' +
-        '343 m/s × ' + (ms / 1000).toFixed(5) + ' s ÷ 2 = ' +
-        (cm / 100).toFixed(2) + ' m, so the wall is ' + cm + ' cm away.';
-    }
-
-    function ping() {
-      if (busy) return;
-
-      var cm = Number(range.value);
-      var ms = echoMs(cm);
-
-      if (reduceMotion) {
-        report(cm, ms);
-        return;
-      }
-
-      busy = true;
-      button.textContent = 'Listening...';
-      status.textContent = 'Ping sent. Listening for the echo...';
-
-      var startX = SENSOR_X + 6;
-      var endX = wallX(cm) - 5;
-      // Slowed down so it can be seen: a real 1 m echo takes under 6 ms.
-      var duration = Math.max(600, ms * 120);
-      var startTime = null;
-
-      pulse.setAttribute('visibility', 'visible');
-
-      function frame(now) {
-        if (startTime === null) startTime = now;
-        var progress = (now - startTime) / duration;
-
-        if (progress >= 1) {
-          pulse.setAttribute('visibility', 'hidden');
-          pulse.setAttribute('class', 'svg-ping');
-          button.textContent = 'Send a ping';
-          busy = false;
-          report(cm, ms);
-          return;
-        }
-
-        var goingOut = progress < 0.5;
-        var t = goingOut ? progress / 0.5 : (1 - progress) / 0.5;
-        var x = startX + (endX - startX) * t;
-
-        pulse.setAttribute('transform', 'translate(' + x + ' 120)' + (goingOut ? '' : ' scale(-1 1)'));
-        pulse.setAttribute('class', goingOut ? 'svg-ping' : 'svg-echo');
-        requestAnimationFrame(frame);
-      }
-
-      requestAnimationFrame(frame);
-    }
-
-    range.addEventListener('input', function () {
-      update();
+    // Read out by screen readers. The short wait makes a repeated result count as new.
+    function announce(text) {
+      clearTimeout(statusTimer);
       status.textContent = '';
-    });
-    button.addEventListener('click', ping);
-    update();
-  }
-
-  /* ---------- Demo 2: noisy readings ---------- */
-
-  if ($('sigma-range')) {
-    initNoiseDemo();
-  }
-
-  function initNoiseDemo() {
-    var TRUE_CM = 100;
-    var AXIS_MIN = 60;
-    var AXIS_MAX = 140;
-    var X_LEFT = 40;
-    var X_RIGHT = 560;
-    var AXIS_Y = 190;
-    var MAX_READINGS = 200;
-
-    var sigmaRange = $('sigma-range');
-    var sigmaOut = $('sigma-value');
-    var dots = $('noise-dots');
-    var meanLine = $('noise-mean');
-    var emptyNote = $('noise-empty');
-    var status = $('noise-status');
-    var takeOne = $('take-one');
-    var takeTen = $('take-ten');
-    var clearBtn = $('clear-readings');
-    var outCount = $('noise-count');
-    var outLatest = $('noise-latest');
-    var outAvg = $('noise-avg');
-    var outExpected = $('noise-expected');
-
-    var readings = [];
-
-    function xOf(cm) {
-      var clamped = Math.min(AXIS_MAX, Math.max(AXIS_MIN, cm));
-      return X_LEFT + ((clamped - AXIS_MIN) / (AXIS_MAX - AXIS_MIN)) * (X_RIGHT - X_LEFT);
+      if (text) statusTimer = setTimeout(function () { status.textContent = text; }, 60);
     }
 
-    // Standard normal random number (Box-Muller)
-    function gaussian() {
-      var u = 0;
-      var v = 0;
-      while (u === 0) u = Math.random();
-      while (v === 0) v = Math.random();
-      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    function locked() {
+      return state.p !== null && !state.intro;
     }
 
-    function drawAxis() {
-      var axis = $('noise-axis');
-      axis.appendChild(svgEl('line', { class: 'svg-axis', x1: X_LEFT, y1: AXIS_Y, x2: X_RIGHT, y2: AXIS_Y }));
-      for (var cm = AXIS_MIN; cm <= AXIS_MAX; cm += 10) {
-        var x = xOf(cm);
-        axis.appendChild(svgEl('line', { class: 'svg-axis', x1: x, y1: AXIS_Y, x2: x, y2: AXIS_Y + 6 }));
-        var label = svgEl('text', { class: 'svg-label', x: x, y: AXIS_Y + 24, 'text-anchor': 'middle' });
-        label.textContent = cm;
-        axis.appendChild(label);
-      }
-      var unit = svgEl('text', { class: 'svg-label', x: X_RIGHT, y: AXIS_Y - 8, 'text-anchor': 'end' });
-      unit.textContent = 'cm';
-      axis.appendChild(unit);
+    /* ----- Shapes ----- */
+
+    // Part of a circle around cx, bulging right (dir 1) or left (dir -1)
+    function arc(cx, r, dir) {
+      if (r < 6) return '';
+      var angle = Math.min(0.75, Math.asin(Math.min(1, 104 / r)));
+      var x = round(cx + dir * r * Math.cos(angle));
+      var dy = r * Math.sin(angle);
+      return 'M' + x + ' ' + round(Y - dy) + 'A' + round(r) + ' ' + round(r) + ' 0 0 ' +
+        (dir > 0 ? 1 : 0) + ' ' + x + ' ' + round(Y + dy);
     }
+
+    // Straight bar from x0 to x1, with an arrow head at x1 when it is finished
+    function bar(x0, x1, y, m, head) {
+      if (Math.abs(x1 - x0) < 2) return '';
+      var neck = head ? x1 - Math.sign(x1 - x0) * 24 * m : x1;
+      var tip = head
+        ? 'V' + round(y - 16 * m) + 'L' + round(x1) + ' ' + round(y) + 'L' + round(neck) + ' ' + round(y + 16 * m)
+        : '';
+      return 'M' + round(x0) + ' ' + round(y - 5 * m) + 'H' + round(neck) + tip +
+        'V' + round(y + 5 * m) + 'H' + round(x0) + 'Z';
+    }
+
+    function dot(x, y) {
+      return 'M' + round(x - 8) + ' ' + y + 'a8 8 0 1 0 16 0a8 8 0 1 0 -16 0';
+    }
+
+    /* ----- Drawing ----- */
 
     function render() {
-      var n = readings.length;
-      var sigma = Number(sigmaRange.value);
+      var geo = narrow.matches ? lab.GEO.narrow : lab.GEO.wide;
+      var noise = state.lab === 2;
+      var avg = lab.average(state.readings);
 
-      while (dots.firstChild) dots.removeChild(dots.firstChild);
+      drawControls(noise);
+      drawScene(geo, noise);
+      drawReadings(geo, noise ? avg : null);
+      if (noise) drawRuler(geo, avg);
 
-      readings.forEach(function (value, i) {
-        dots.appendChild(svgEl('circle', {
-          class: 'svg-dot',
-          cx: xOf(value),
-          cy: 40 + ((i * 53) % 140),
-          r: 5
-        }));
+      var result = resultText(avg);
+      setText('result-big', result.big);
+      setText('result-say', result.say);
+    }
+
+    function drawControls(noise) {
+      var lock = locked();
+
+      document.querySelectorAll('[data-lab]').forEach(function (el) {
+        el.hidden = el.dataset.lab !== String(state.lab);
+      });
+      radios[0].checked = !noise;
+      radios[1].checked = noise;
+      setText('dist-out', state.cm + ' cm');
+      setText('sigma-out', state.sigma + ' cm');
+      setText('ping-btn', lock ? 'Listening' : 'Send a ping');
+      $('clear-readings').disabled = state.readings.length === 0;
+      radios.concat(dist, $('ping-btn')).forEach(function (el) {
+        if (lock) el.setAttribute('aria-disabled', 'true');
+        else el.removeAttribute('aria-disabled');
+      });
+    }
+
+    function drawScene(geo, noise) {
+      var face = lab.FACE_X;
+      var gapToWall = state.cm * geo.perCm;
+      var wall = face + gapToWall;
+      var middle = round((face + wall) / 2);
+      var moving = state.p !== null;
+      var s = moving ? lab.signalAt(state.p, state.cm, geo) : { ping: 0, echo: 0, dent: 0, hear: 0 };
+
+      draw('stage', {
+        viewBox: '0 0 ' + geo.width + ' 420',
+        'aria-label': 'Robot facing a wall ' + state.cm + ' cm away. ' +
+          (noise ? 'Each dot is one reading.' : 'One arrow goes out to the wall and one comes back.')
+      });
+      draw('air-rect', { width: round(gapToWall - 5) });
+      draw('wall', {
+        d: 'M' + geo.width + ' 70H' + round(wall) + 'Q' + round(wall + 2 * s.dent) + ' ' + Y + ' ' +
+          round(wall) + ' ' + FLOOR + 'H' + geo.width + 'Z',
+        opacity: noise ? 0.35 : 1
       });
 
-      outCount.textContent = n;
-      emptyNote.hidden = n > 0;
-      clearBtn.disabled = n === 0;
+      // The moving signal: one bold arc with two thinner ones behind it
+      var k = Math.min(1, gapToWall / geo.waveRef);
+      geo.widths.forEach(function (width, i) {
+        var behind = i * geo.gap * k;
+        var stroke = round(width * Math.max(0.35, k));
+        draw('ping-arc-' + (i + 1), { d: s.ping ? arc(face, s.ping - behind, 1) : '', 'stroke-width': stroke });
+        draw('echo-arc-' + (i + 1), { d: s.echo ? arc(wall + gapToWall, s.echo - behind, -1) : '', 'stroke-width': stroke });
+      });
+      draw('hear', { r: round(12 + 26 * s.hear), opacity: s.hear ? round(1 - s.hear) : 0 });
 
-      if (n === 0) {
-        meanLine.setAttribute('visibility', 'hidden');
-        outLatest.textContent = 'none';
-        outAvg.textContent = 'none';
-        outExpected.textContent = 'none';
+      // Each arrow grows behind the signal, and both stay when it is done
+      var m = Math.min(1, gapToWall / 130);
+      var near = face + 14 * m;
+      var far = wall - 12 * m;
+      var outTo = s.ping ? Math.max(near, Math.min(far, face + s.ping)) : far;
+      var backTo = near;
+      if (moving) backTo = s.echo ? Math.min(far, Math.max(near, wall + gapToWall - s.echo)) : far;
+      draw('arrow-out', { d: noise ? '' : bar(near, outTo, Y - 34, m, outTo === far), opacity: s.echo ? 0.3 : 1 });
+      draw('arrow-back', { d: noise ? '' : bar(far, backTo, Y + 34, m, backTo === near) });
+
+      var labels = !noise && !moving && gapToWall > geo.labelMin;
+      draw('ping-label', { x: middle });
+      draw('echo-label', { x: middle });
+      setText('ping-label', labels ? 'Ping' : '');
+      setText('echo-label', labels ? 'Echo' : '');
+
+      draw('measure', {
+        d: noise ? '' : 'M' + face + ' 50H' + round(wall) + 'M' + face + ' 38V62M' + round(wall) + ' 38V62'
+      });
+      if (!noise) {
+        draw('measure-label', { x: middle });
+        setText('measure-label', state.cm + ' cm');
+      }
+    }
+
+    function drawReadings(geo, avg) {
+      var some = avg !== null;
+      draw('dots', {
+        d: some ? state.readings.map(function (value, i) {
+          return dot(lab.sceneX(geo, value), 92 + (i * 61) % 272);
+        }).join('') : ''
+      });
+      draw('mean', { d: some ? 'M' + round(lab.sceneX(geo, avg)) + ' 56V' + FLOOR : '' });
+      if (state.lab === 2) {
+        draw('measure-label', { x: some ? round(Math.min(geo.labelMax, lab.sceneX(geo, avg))) : 0 });
+        setText('measure-label', some ? 'average ' + round(avg) + ' cm' : '');
+      }
+    }
+
+    function drawRuler(geo, avg) {
+      var isNarrow = geo === lab.GEO.narrow;
+      function x(offset) {
+        return round(geo.rulerMid + offset * geo.rulerPerCm);
+      }
+
+      draw('ruler', { viewBox: isNarrow ? '0 0 640 150' : '0 0 1152 132' });
+      draw('ruler-axis', {
+        d: 'M' + x(-40) + ' 96H' + x(40) + MARKS.map(function (offset) { return 'M' + x(offset) + ' 96V104'; }).join('')
+      });
+      draw('ruler-wall', { d: 'M' + x(0) + ' 8V96' });
+      draw('ruler-dots', {
+        d: state.readings.map(function (value, i) {
+          return dot(Number(x(lab.rulerOffset(value, state.cm))), 20 + (i * 29) % 62);
+        }).join('')
+      });
+      draw('ruler-mean', { d: avg === null ? '' : 'M' + x(lab.rulerOffset(avg, state.cm)) + ' 4V96' });
+
+      var marks = lab.rulerMarks(state.cm);
+      Array.from($('ruler-marks').children).forEach(function (text, i) {
+        text.setAttribute('x', x(MARKS[i]));
+        text.setAttribute('y', isNarrow ? 140 : 124);
+        text.textContent = marks[i] === null ? '' : marks[i];
+      });
+    }
+
+    function resultText(avg) {
+      var n = state.readings.length;
+
+      if (state.p !== null) {
+        return {
+          big: lab.signalAt(state.p, state.cm, lab.GEO.wide).phase === 'out' ? 'Ping going out' : 'Echo coming back',
+          say: 'Slowed down so you can see it. A real echo from 1 m takes under 6 ms.'
+        };
+      }
+      if (state.lab === 1) {
+        var ms = lab.echoMs(state.cm);
+        var metres = (state.cm / 100).toFixed(2) + ' m';
+        return {
+          big: metres + ' away',
+          say: 'The echo took ' + ms.toFixed(2) + ' ms. Halve that, because the sound went there and back: 343 × ' +
+            (ms / 1000).toFixed(5) + ' ÷ 2 = ' + metres + '.'
+        };
+      }
+      if (avg === null) {
+        return { big: 'No readings yet', say: 'Take some readings and watch the average settle on the wall.' };
+      }
+      return {
+        big: round(avg) + ' cm, give or take ' + round(lab.giveOrTake(state.sigma, n)),
+        say: 'The average of ' + n + (n === 1 ? ' reading' : ' readings') + '. The wall is really at ' + state.cm + ' cm.' +
+          (n === lab.MAX_READINGS ? ' Keeping the latest ' + lab.MAX_READINGS + ' readings.' : '')
+      };
+    }
+
+    function announceResult() {
+      var result = resultText(lab.average(state.readings));
+      announce(result.big + '. ' + result.say);
+    }
+
+    /* ----- The ping ----- */
+
+    function stopPing() {
+      cancelAnimationFrame(frameId);
+      state.p = null;
+      state.intro = false;
+    }
+
+    function ping(intro) {
+      stopPing();
+      if (reduceMotion.matches) {
+        if (!intro) announceResult();
+        render();
         return;
       }
 
-      var sum = readings.reduce(function (a, b) { return a + b; }, 0);
-      var avg = sum / n;
-      var mx = xOf(avg);
+      var start = null;
+      state.p = 0;
+      state.intro = intro;
+      if (!intro) announce('');
+      render();
 
-      meanLine.setAttribute('x1', mx);
-      meanLine.setAttribute('x2', mx);
-      meanLine.setAttribute('visibility', 'visible');
-
-      outLatest.textContent = readings[n - 1].toFixed(1) + ' cm';
-      outAvg.textContent = avg.toFixed(1) + ' cm';
-      outExpected.textContent = '± ' + (sigma / Math.sqrt(n)).toFixed(1) + ' cm';
-
-      var message = 'Average of ' + n + (n === 1 ? ' reading' : ' readings') + ' is ' +
-        avg.toFixed(1) + ' cm, which is ' + Math.abs(avg - TRUE_CM).toFixed(1) +
-        ' cm from the true distance.';
-      if (n === MAX_READINGS) {
-        message += ' Showing the latest ' + MAX_READINGS + ' readings.';
-      }
-      status.textContent = message;
+      frameId = requestAnimationFrame(function frame(now) {
+        if (start === null) start = now;
+        state.p = (now - start) / lab.tripMs(state.cm);
+        if (state.p < 1) {
+          frameId = requestAnimationFrame(frame);
+        } else {
+          stopPing();
+          if (!intro) announceResult();
+        }
+        render();
+      });
     }
+
+    $('ping-btn').addEventListener('click', function () {
+      if (!locked()) ping(false);
+    });
+
+    /* ----- Sliders and lab switch ----- */
+
+    // Old readings used the previous distance and noise, so they no longer match
+    function clearOldReadings() {
+      state.readings = [];
+      announce('');
+    }
+
+    dist.addEventListener('input', function () {
+      if (locked()) {
+        dist.value = state.cm;
+        return;
+      }
+      stopPing();
+      state.cm = Number(dist.value);
+      clearOldReadings();
+      render();
+    });
+
+    sigma.addEventListener('input', function () {
+      state.sigma = Number(sigma.value);
+      clearOldReadings();
+      render();
+    });
+
+    function openLab(number) {
+      stopPing();
+      state.lab = number;
+      announce('');
+      render();
+    }
+
+    radios.forEach(function (radio) {
+      // Cancelling the click also stops the arrow keys and keeps the old choice
+      radio.addEventListener('click', function (event) {
+        if (locked()) event.preventDefault();
+      });
+      radio.addEventListener('change', function () {
+        openLab(Number(radio.value));
+        // Keep the address in step, so Back and Reload return to the same lab
+        try {
+          history.replaceState(null, '', radio.value === '1' ? '#echo' : '#noise');
+        } catch (error) {
+          // Some browsers refuse this for files opened from a folder. The lab still works.
+        }
+      });
+    });
+
+    /* ----- Readings ----- */
 
     function take(count) {
-      var sigma = Number(sigmaRange.value);
-      for (var i = 0; i < count; i++) {
-        readings.push(TRUE_CM + sigma * gaussian());
-      }
-      if (readings.length > MAX_READINGS) {
-        readings = readings.slice(-MAX_READINGS);
-      }
+      state.readings = lab.takeReadings(state.readings, count, state.cm, state.sigma);
+      render();
+      announceResult();
+    }
+
+    $('take-one').addEventListener('click', function () { take(1); });
+    $('take-ten').addEventListener('click', function () { take(10); });
+    $('clear-readings').addEventListener('click', function () {
+      state.readings = [];
+      $('take-one').focus(); // Clear is about to be disabled, which would drop the focus
+      render();
+      announce('Readings cleared.');
+    });
+
+    /* ----- Starting, and coming back to the page ----- */
+
+    // Browsers may put back old slider and radio values, so the page follows the inputs
+    function readInputs() {
+      var cm = Number(dist.value);
+      var noise = Number(sigma.value);
+      if (cm !== state.cm || noise !== state.sigma) state.readings = [];
+      state.cm = cm;
+      state.sigma = noise;
+      state.lab = lab.labFromHash(location.hash) || (radios[1].checked ? 2 : 1);
       render();
     }
 
-    sigmaRange.addEventListener('input', function () {
-      sigmaOut.textContent = sigmaRange.value + ' cm';
-      if (readings.length) render();
+    window.addEventListener('hashchange', function () {
+      var number = lab.labFromHash(location.hash);
+      if (number) openLab(number);
     });
 
-    takeOne.addEventListener('click', function () { take(1); });
-    takeTen.addEventListener('click', function () { take(10); });
-    clearBtn.addEventListener('click', function () {
-      readings = [];
-      render();
-      status.textContent = 'Readings cleared.';
-      takeOne.focus(); // the Clear button is now disabled, so keep keyboard focus in the demo
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted || state.p !== null) return; // nothing was reset
+      readInputs();
+      if (state.lab === 1) ping(true);
     });
 
-    drawAxis();
-    render();
+    // A running ping carries on, because its progress doesn't depend on the drawing size
+    narrow.addEventListener('change', render);
+
+    readInputs();
   }
 })();

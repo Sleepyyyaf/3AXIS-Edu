@@ -6,125 +6,173 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reflection and Acknowledgements | 3AXIS Edu</title>
     <meta name="description" content="Why we made this project, how we adapted it for three audiences, and who helped.">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.className = 'js';</script>
+    <script src="logic.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <svg class="visually-hidden" aria-hidden="true"><symbol id="robot" overflow="visible">
+    <path d="M84 -28L76 -54" stroke="#242B38" stroke-width="5" fill="none"/>
+    <circle cx="75" cy="-58" r="9" fill="#E9846A"/>
+    <rect x="72" y="36" width="24" height="30" fill="#242B38"/>
+    <path d="M112 78Q138 84 143 62" stroke="#242B38" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <circle cx="144" cy="58" r="10" fill="#E9846A"/>
+    <path d="M64 56H104A20 20 0 0 1 124 76V92A20 20 0 0 1 104 112H64A20 20 0 0 1 44 92V76A20 20 0 0 1 64 56Z" fill="#4A5A78"/>
+    <path d="M48 76Q22 80 18 104" stroke="#242B38" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <circle cx="18" cy="108" r="10" fill="#E9846A"/>
+    <circle cx="84" cy="127" r="25" fill="#242B38"/>
+    <circle cx="84" cy="127" r="26" fill="none" stroke="#242B38" stroke-width="6" stroke-dasharray="5.83"/>
+    <circle cx="84" cy="127" r="12.8" fill="#E9846A"/>
+    <circle cx="84" cy="127" r="4.6" fill="#FFFFFF"/>
+    <rect x="34" y="-32" width="116" height="80" rx="26" fill="#4A5A78"/>
+    <rect x="62" y="-16" width="88" height="48" rx="22" fill="#242B38"/>
+    <circle cx="88" cy="8" r="14" fill="#FFFFFF"/>
+    <circle cx="91.1" cy="8" r="6.7" fill="#242B38"/>
+    <circle cx="125" cy="8" r="14" fill="#FFFFFF"/>
+    <circle cx="128.1" cy="8" r="6.7" fill="#242B38"/>
+    <circle cx="36" cy="8" r="17" fill="#242B38"/>
+    <circle cx="36" cy="8" r="9" fill="#E9846A"/>
+    </symbol></svg>
 
     <header class="site-header">
-        <div class="wrap header-inner">
-            <a class="brand" href="index.html">
-                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
-                3AXIS Edu
-            </a>
-            <nav aria-label="Main">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="videos.html">Videos</a></li>
-                    <li><a href="interactive.html">Try it</a></li>
-                    <li><a href="reflection.html" aria-current="page">Reflection</a></li>
-                </ul>
-            </nav>
-        </div>
+        <a class="brand" href="index.html">
+            <svg class="logo" viewBox="0 1 48 44" aria-hidden="true">
+            <path d="M24 29L24.0 13.5" stroke="#242B38" stroke-width="6.8"/>
+            <path d="M30.6 13.5L24.0 4.0L17.4 13.5Z" fill="#242B38" stroke="#242B38" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 29L37.4 36.8" stroke="#E9846A" stroke-width="6.8"/>
+            <path d="M34.1 42.5L45.7 41.5L40.7 31.0Z" fill="#E9846A" stroke="#E9846A" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 29L10.6 36.8" stroke="#4A5A78" stroke-width="6.8"/>
+            <path d="M7.3 31.0L2.3 41.5L13.9 42.5Z" fill="#4A5A78" stroke="#4A5A78" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="24" cy="29" r="6.6" fill="#242B38"/>
+            <circle cx="24" cy="29" r="2.5" fill="#FFFFFF"/>
+            </svg>
+            3AXIS Edu
+        </a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="videos.html">Videos</a></li>
+                <li><a href="interactive.html">Lab</a></li>
+                <li><a href="reflection.html" aria-current="page">Reflection</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main id="main">
-        <div class="wrap page-head">
-            <h1>Reflection and acknowledgements</h1>
-            <p class="lead">Why we made this, how we changed the explanation for each audience, and who helped.</p>
+        <div class="reflection-head">
+            <div class="stack">
+                <h1>Reflection and acknowledgements</h1>
+                <p class="lead">Why we made this, how we changed the explanation for each audience, and who helped.</p>
+            </div>
+            <svg class="standing-robot" viewBox="0 -70 160 226" aria-hidden="true">
+                <use href="#robot"/>
+            </svg>
         </div>
 
-        <section class="section section--surface" aria-labelledby="intent-title">
-            <div class="wrap prose">
-                <h2 id="intent-title">Why we made this</h2>
+        <section class="reading reading--first" aria-labelledby="intent-title">
+            <h2 id="intent-title">Why we made this</h2>
+            <div class="stack">
                 <p>Robotics is often taught by jumping straight into equations, which can put younger learners off before they see why the ideas matter. We wanted to show that one idea, a robot measuring how far away something is, can make sense at any age.</p>
                 <p>A 13-year-old can understand it as an echo. A high school student can calculate it. An undergraduate can ask how much to trust that number. By keeping the same sensor and the same question across all three levels, each audience can see where their understanding fits and what comes next.</p>
             </div>
         </section>
 
-        <section class="section" aria-labelledby="adapt-title">
-            <div class="wrap">
-                <h2 id="adapt-title">How we adapted for each audience</h2>
-                <p class="section-intro">The topic stays the same. What changes is the language, the amount of maths, and the kind of activity.</p>
-
-                <div class="table-wrap">
-                    <table>
-                        <caption class="visually-hidden">How the explanation changes across the three levels</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">Level</th>
-                                <th scope="col">Language</th>
-                                <th scope="col">Maths</th>
-                                <th scope="col">Activity</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">1 · Junior school</th>
-                                <td>Everyday comparisons: robot senses, bats, echoes. Every new word explained in a word list.</td>
-                                <td>None. "Quick echo means near" is the whole idea.</td>
-                                <td>Clap near a wall; send a ping in the demo.</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">2 · High school</th>
-                                <td>Time of flight, speed of sound, infrared, reflectance.</td>
-                                <td>distance = speed × time ÷ 2, unit conversion from ms to s.</td>
-                                <td>Worked example and a mini challenge; check demo values with the formula.</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">3 · Undergraduate</th>
-                                <td>Noise model, variance, belief, Kalman filter.</td>
-                                <td>Gaussian noise, σ/√N, inverse-variance weighting.</td>
-                                <td>Noisy readings demo; fusing two sensors by hand.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+        <section class="reading" aria-labelledby="adapt-title">
+            <h2 id="adapt-title">How we adapted for each audience</h2>
+            <p>The topic stays the same. What changes is the language, the amount of maths, and the kind of activity.</p>
         </section>
 
-        <section class="section section--surface" aria-labelledby="learned-title">
-            <div class="wrap prose">
-                <h2 id="learned-title">What we learned</h2>
-                <!-- TODO: write this in your own words as a team. -->
-                <p><span class="placeholder">[Team reflection: 2 to 4 sentences. What was hardest to simplify for Level 1? What feedback did you get from viewers? What would you change next time?]</span></p>
-            </div>
+        <div class="audiences">
+            <section class="audience tint-1">
+                <h3>Level 1, ages 13 to 15</h3>
+                <dl>
+                    <div>
+                        <dt>Language</dt>
+                        <dd>Everyday comparisons: robot senses, bats, echoes. Every new word explained in a word list.</dd>
+                    </div>
+                    <div>
+                        <dt>Maths</dt>
+                        <dd>None. "Quick echo means near" is the whole idea.</dd>
+                    </div>
+                    <div>
+                        <dt>Activity</dt>
+                        <dd>Clap near a wall; send a ping in the lab.</dd>
+                    </div>
+                </dl>
+            </section>
+            <section class="audience tint-2">
+                <h3>Level 2, high school</h3>
+                <dl>
+                    <div>
+                        <dt>Language</dt>
+                        <dd>Time of flight, speed of sound, infrared, reflectance.</dd>
+                    </div>
+                    <div>
+                        <dt>Maths</dt>
+                        <dd>distance = speed × time ÷ 2, unit conversion from ms to s.</dd>
+                    </div>
+                    <div>
+                        <dt>Activity</dt>
+                        <dd>Worked example and a mini challenge; check lab values with the formula.</dd>
+                    </div>
+                </dl>
+            </section>
+            <section class="audience tint-3">
+                <h3>Level 3, undergraduate</h3>
+                <dl>
+                    <div>
+                        <dt>Language</dt>
+                        <dd>Noise model, variance, belief, Kalman filter.</dd>
+                    </div>
+                    <div>
+                        <dt>Maths</dt>
+                        <dd>Gaussian noise, <span class="nowrap">σ/√N</span>, inverse-variance weighting.</dd>
+                    </div>
+                    <div>
+                        <dt>Activity</dt>
+                        <dd>Noisy readings lab; fusing two sensors by hand.</dd>
+                    </div>
+                </dl>
+            </section>
+        </div>
+
+        <section class="reading" aria-labelledby="learned-title">
+            <h2 id="learned-title">What we learned</h2>
+            <!-- TODO: write this in your own words as a team. -->
+            <p><span class="placeholder">[Team reflection: 2 to 4 sentences. What was hardest to simplify for Level 1? What feedback did you get from viewers? What would you change next time?]</span></p>
         </section>
 
-        <section class="section" aria-labelledby="ack-title">
-            <div class="wrap prose">
+        <div class="credits tint-3">
+            <section class="stack" aria-labelledby="ack-title">
                 <h2 id="ack-title">Acknowledgements</h2>
-                <!-- TODO: fill in names and contributions. Keep this list in sync with the team section on the home page. -->
-                <ul>
-                    <li><span class="placeholder">[Member 1 name]</span>: <span class="placeholder">[contribution]</span></li>
-                    <li><span class="placeholder">[Member 2 name]</span>: <span class="placeholder">[contribution]</span></li>
-                    <li><span class="placeholder">[Member 3 name]</span>: <span class="placeholder">[contribution]</span></li>
-                    <li><span class="placeholder">[Member 4 name]</span>: <span class="placeholder">[contribution]</span></li>
+                <!-- TODO: fill in the contributions. Keep this list in step with the team section on the home page. -->
+                <ul class="plain-list">
+                    <li><strong>Hanif</strong>: <span class="placeholder">[contribution]</span></li>
+                    <li><strong>Xiyi</strong>: <span class="placeholder">[contribution]</span></li>
+                    <li><strong>Nurzhaina</strong>: <span class="placeholder">[contribution]</span></li>
                 </ul>
                 <p>Thanks to <span class="placeholder">[lecturer name]</span> and the CSC4702/CCS4702 course team for the project brief and guidance.</p>
+            </section>
 
+            <section class="stack" aria-labelledby="refs-title">
                 <h2 id="refs-title">References</h2>
-                <ol class="references">
+                <ol class="spaced-list">
                     <li>Thrun, S., Burgard, W., &amp; Fox, D. (2005). <cite>Probabilistic Robotics</cite>. MIT Press.</li>
                     <li>Siciliano, B., &amp; Khatib, O. (Eds.). (2016). <cite>Springer Handbook of Robotics</cite> (2nd ed.). Springer.</li>
                     <li>CSC4702/CCS4702 Semester 1 2026/2027. <cite>Group Project Brief: Community Engagement through Robotics Education</cite>.</li>
                     <li><span class="placeholder">[Add any other sources used in your videos]</span></li>
                 </ol>
-            </div>
-        </section>
+            </section>
+        </div>
     </main>
 
     <footer class="site-footer">
-        <div class="wrap footer-inner">
-            <p>3AXIS Edu · A CSC4702/CCS4702 group project, Semester 1 2026/2027</p>
-            <ul class="footer-links">
-                <li><a href="videos.html">Videos</a></li>
-                <li><a href="interactive.html">Try it</a></li>
-                <li><a href="reflection.html">Reflection</a></li>
-            </ul>
-        </div>
+        <p>3AXIS Edu. A CSC4702/CCS4702 group project, Semester 1 2026/2027.</p>
     </footer>
 </body>
 

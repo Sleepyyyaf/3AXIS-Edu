@@ -6,80 +6,174 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Level 1: How Do Robots Know What Is Around Them? | 3AXIS Edu</title>
     <meta name="description" content="Level 1 video for ages 13 to 15: what a sensor is and how an ultrasonic sensor uses an echo.">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.className = 'js';</script>
+    <script src="logic.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <svg class="visually-hidden" aria-hidden="true"><symbol id="robot" overflow="visible">
+    <path d="M84 -28L76 -54" stroke="#242B38" stroke-width="5" fill="none"/>
+    <circle cx="75" cy="-58" r="9" fill="#E9846A"/>
+    <rect x="72" y="36" width="24" height="30" fill="#242B38"/>
+    <path d="M112 78Q138 84 143 62" stroke="#242B38" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <circle cx="144" cy="58" r="10" fill="#E9846A"/>
+    <path d="M64 56H104A20 20 0 0 1 124 76V92A20 20 0 0 1 104 112H64A20 20 0 0 1 44 92V76A20 20 0 0 1 64 56Z" fill="#4A5A78"/>
+    <path d="M48 76Q22 80 18 104" stroke="#242B38" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <circle cx="18" cy="108" r="10" fill="#E9846A"/>
+    <circle cx="84" cy="127" r="25" fill="#242B38"/>
+    <circle cx="84" cy="127" r="26" fill="none" stroke="#242B38" stroke-width="6" stroke-dasharray="5.83"/>
+    <circle cx="84" cy="127" r="12.8" fill="#E9846A"/>
+    <circle cx="84" cy="127" r="4.6" fill="#FFFFFF"/>
+    <rect x="34" y="-32" width="116" height="80" rx="26" fill="#4A5A78"/>
+    <rect x="62" y="-16" width="88" height="48" rx="22" fill="#242B38"/>
+    <circle cx="88" cy="8" r="14" fill="#FFFFFF"/>
+    <circle cx="91.1" cy="8" r="6.7" fill="#242B38"/>
+    <circle cx="125" cy="8" r="14" fill="#FFFFFF"/>
+    <circle cx="128.1" cy="8" r="6.7" fill="#242B38"/>
+    <circle cx="36" cy="8" r="17" fill="#242B38"/>
+    <circle cx="36" cy="8" r="9" fill="#E9846A"/>
+    </symbol></svg>
 
     <header class="site-header">
-        <div class="wrap header-inner">
-            <a class="brand" href="index.html">
-                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
-                3AXIS Edu
-            </a>
-            <nav aria-label="Main">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="videos.html" aria-current="page">Videos</a></li>
-                    <li><a href="interactive.html">Try it</a></li>
-                    <li><a href="reflection.html">Reflection</a></li>
-                </ul>
-            </nav>
-        </div>
+        <a class="brand" href="index.html">
+            <svg class="logo" viewBox="0 1 48 44" aria-hidden="true">
+            <path d="M24 29L24.0 13.5" stroke="#242B38" stroke-width="6.8"/>
+            <path d="M30.6 13.5L24.0 4.0L17.4 13.5Z" fill="#242B38" stroke="#242B38" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 29L37.4 36.8" stroke="#E9846A" stroke-width="6.8"/>
+            <path d="M34.1 42.5L45.7 41.5L40.7 31.0Z" fill="#E9846A" stroke="#E9846A" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 29L10.6 36.8" stroke="#4A5A78" stroke-width="6.8"/>
+            <path d="M7.3 31.0L2.3 41.5L13.9 42.5Z" fill="#4A5A78" stroke="#4A5A78" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="24" cy="29" r="6.6" fill="#242B38"/>
+            <circle cx="24" cy="29" r="2.5" fill="#FFFFFF"/>
+            </svg>
+            3AXIS Edu
+        </a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="videos.html" aria-current="true">Videos</a></li>
+                <li><a href="interactive.html">Lab</a></li>
+                <li><a href="reflection.html">Reflection</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main id="main">
-        <div class="wrap page-head">
-            <span class="level-tag">
-                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/></svg>
-                Level 1 · Junior school, ages 13 to 15
-            </span>
-            <h1>How do robots know what is around them?</h1>
-            <p class="lead">No maths needed. We find out what a sensor is, and how a robot can "hear" a wall before it bumps into it.</p>
-        </div>
-
-        <!-- TODO: once the video is finished, check that the summary and key ideas match what it actually says. -->
-        <div class="wrap video-layout">
-            <div class="video-main">
+        <section class="level-hero tint-1">
+            <nav class="level-links" aria-label="Levels">
+                <ul>
+                    <li><a href="video1.html" aria-current="page">Level 1</a></li>
+                    <li><a href="video2.html">Level 2</a></li>
+                    <li><a href="video3.html">Level 3</a></li>
+                </ul>
+            </nav>
+            <div class="level-top">
+                <div class="stack">
+                    <h1>How do robots know what is around them?</h1>
+                    <p class="lead">No maths needed. We find out what a sensor is, and how a robot can "hear" a wall before it bumps into it.</p>
+                </div>
                 <div class="video-frame">
-                    <video controls preload="metadata" width="1280" height="720">
+                    <video controls preload="metadata" width="1280" height="720" poster="assets/images/poster1.svg">
                         <source src="assets/video1.mp4" type="video/mp4">
                         Your browser cannot play this video. <a href="assets/video1.mp4">Download video 1</a>.
                     </video>
                 </div>
+            </div>
+        </section>
 
-                <section aria-labelledby="summary-title">
+        <section class="picture" aria-labelledby="picture-title">
+            <h2 id="picture-title">A quick echo means a near wall</h2>
+            <div class="trips">
+                <div class="trip">
+                    <svg viewBox="0 0 560 290" role="img" aria-label="A robot close to a wall">
+                    <defs><clipPath id="nr">
+                    <rect x="174" y="0" width="98" height="256"/></clipPath></defs>
+                    <g clip-path="url(#nr)" fill="none">
+                    <g stroke="#4A5A78" class="ink-mix">
+                    <path d="M188.8 90.5A27.2 27.2 0 0 1 188.8 125.5" stroke-width="10.4"/>
+                    <path d="M214.9 68.7A61.2 61.2 0 0 1 214.9 147.3" stroke-width="8.5"/>
+                    <path d="M240.9 46.8A95.2 95.2 0 0 1 240.9 169.2" stroke-width="6.5"/></g>
+                    <g stroke="#E9846A" class="ink-mix">
+                    <path d="M283.3 185.8A121.0 121.0 0 0 1 283.3 30.2" stroke-width="8.0"/>
+                    <path d="M257.3 207.6A155.0 155.0 0 0 1 257.3 8.4" stroke-width="6.6"/>
+                    <path d="M231.2 229.5A189.0 189.0 0 0 1 231.2 -13.5" stroke-width="5.3"/></g></g>
+                    <rect x="272" y="0" width="288" height="256" fill="#E9846A"/>
+                    <rect x="0" y="256" width="560" height="34" fill="#F3F4F7"/>
+                    <rect x="0" y="256" width="560" height="5" fill="#242B38"/>
+                    <use href="#robot" transform="translate(18.0 100.0) scale(1)"/>
+                    </svg>
+                    <div class="trip-track"><div class="trip-time trip-time--near"><span>out</span><span>back</span></div></div>
+                    <h3>Near wall, short wait</h3>
+                    <p>The sound has a short trip, so the echo comes back quickly.</p>
+                </div>
+                <div class="trip">
+                    <svg viewBox="0 0 560 290" role="img" aria-label="A robot far from a wall">
+                    <defs><clipPath id="fr">
+                    <rect x="174" y="0" width="342" height="256"/></clipPath></defs>
+                    <g clip-path="url(#fr)" fill="none">
+                    <g stroke="#4A5A78" class="ink-mix">
+                    <path d="M203.5 78.2A46.4 46.4 0 0 1 203.5 137.8" stroke-width="11.2"/>
+                    <path d="M248.0 40.9A104.4 104.4 0 0 1 248.0 175.1" stroke-width="10.2"/>
+                    <path d="M292.4 3.6A162.4 162.4 0 0 1 292.4 212.4" stroke-width="9.2"/>
+                    <path d="M336.8 -33.7A220.4 220.4 0 0 1 336.8 249.7" stroke-width="8.2"/>
+                    <path d="M381.3 -71.0A278.4 278.4 0 0 1 381.3 287.0" stroke-width="7.2"/>
+                    <path d="M425.7 -108.2A336.4 336.4 0 0 1 425.7 324.2" stroke-width="6.2"/></g>
+                    <g stroke="#E9846A" class="ink-mix">
+                    <path d="M575.2 350.3A377.0 377.0 0 0 1 575.2 -134.3" stroke-width="8.3"/>
+                    <path d="M530.8 387.6A435.0 435.0 0 0 1 530.8 -171.6" stroke-width="7.6"/>
+                    <path d="M486.3 424.9A493.0 493.0 0 0 1 486.3 -208.9" stroke-width="6.9"/>
+                    <path d="M441.9 462.2A551.0 551.0 0 0 1 441.9 -246.2" stroke-width="6.3"/>
+                    <path d="M397.5 499.5A609.0 609.0 0 0 1 397.5 -283.5" stroke-width="5.6"/>
+                    <path d="M353.0 536.7A667.0 667.0 0 0 1 353.0 -320.7" stroke-width="4.9"/></g></g>
+                    <rect x="516" y="0" width="44" height="256" fill="#E9846A"/>
+                    <rect x="0" y="256" width="560" height="34" fill="#F3F4F7"/>
+                    <rect x="0" y="256" width="560" height="5" fill="#242B38"/>
+                    <use href="#robot" transform="translate(18.0 100.0) scale(1)"/>
+                    </svg>
+                    <div class="trip-track"><div class="trip-time "><span>out</span><span>back</span></div></div>
+                    <h3>Far wall, long wait</h3>
+                    <p>The sound has a long trip, so the robot waits longer.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TODO: once the video is finished, check that the summary and key ideas match what it actually says. -->
+        <div class="notes two-col">
+            <div class="stack">
+                <section class="stack" aria-labelledby="summary-title">
                     <h2 id="summary-title">Summary</h2>
                     <p>People use their senses to understand the world: we see with our eyes, hear with our ears and feel with our skin. A robot does not have any of these, so engineers give it <strong>sensors</strong> instead. A sensor notices something in the world and passes the information to the robot's computer.</p>
                     <p>One of the most common robot sensors is the <strong>ultrasonic sensor</strong>. It looks like a pair of eyes, but it actually works like a bat. One side makes a very short, very high sound. The other side listens for the echo bouncing back off a wall.</p>
                 </section>
 
-                <section aria-labelledby="ideas-title">
+                <section class="stack" aria-labelledby="ideas-title">
                     <h2 id="ideas-title">Key ideas</h2>
-                    <ul class="key-ideas">
-                        <li><strong>A sensor is a robot's sense.</strong> A camera is like an eye, a microphone is like an ear, and a bump switch is like touch.</li>
-                        <li><strong>Robots need sensors to react.</strong> Without them, a robot could not stop before a wall, follow a line or find an object.</li>
-                        <li><strong>Ultrasonic means "too high to hear".</strong> The sensor's sound is so high-pitched that people cannot hear it.</li>
-                        <li><strong>A quick echo means a near wall.</strong> If the echo takes longer to come back, the wall is further away.</li>
-                    </ul>
+                    <div class="key-idea">
+                        <h3>A sensor is a robot's sense</h3>
+                        <p>A camera is like an eye, a microphone is like an ear, and a bump switch is like touch.</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>Robots need sensors to react</h3>
+                        <p>Without them, a robot could not stop before a wall, follow a line or find an object.</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>Ultrasonic means "too high to hear"</h3>
+                        <p>The sensor's sound is so high-pitched that people cannot hear it.</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>A quick echo means a near wall</h3>
+                        <p>If the echo takes longer to come back, the wall is further away.</p>
+                    </div>
                 </section>
-
-                <section aria-labelledby="try-title">
-                    <h2 id="try-title">Try it yourself</h2>
-                    <p>Stand far away from a large wall, such as the side of your school building, and clap once. Listen for the echo. Now walk closer and clap again. The echo comes back sooner, which is exactly what the robot's sensor notices.</p>
-                    <p>Then go to the <a href="interactive.html">sensor demo</a> and move the wall to see the robot's ping in action.</p>
-                </section>
-
-                <nav class="level-pager" aria-label="Levels">
-                    <a class="btn btn--outline" href="videos.html">All videos</a>
-                    <a class="btn" href="video2.html">Next: Level 2</a>
-                </nav>
             </div>
 
-            <aside class="side-panel" aria-label="Extras">
-                <section class="challenge" aria-labelledby="challenge-title">
+            <aside class="stack" aria-label="Extras">
+                <section class="challenge stack tint-1" aria-labelledby="challenge-title">
                     <h2 id="challenge-title">Mini challenge</h2>
                     <p>A robot sends out a ping. The echo comes back very, very quickly. Is the wall near or far?</p>
                     <details>
@@ -88,30 +182,41 @@
                     </details>
                 </section>
 
-                <section class="glossary" aria-labelledby="glossary-title">
-                    <h2 id="glossary-title">Word list</h2>
-                    <dl>
-                        <dt>Sensor</dt>
-                        <dd>A part that lets a robot notice something about the world, like light, sound or distance.</dd>
-                        <dt>Ultrasonic</dt>
-                        <dd>Sound that is too high-pitched for people to hear.</dd>
-                        <dt>Echo</dt>
-                        <dd>Sound that bounces off something and comes back to you.</dd>
+                <section class="stack" aria-labelledby="words-title">
+                    <h2 id="words-title">Word list</h2>
+                    <dl class="word-list">
+                        <div>
+                            <dt>Sensor</dt>
+                            <dd>A part that lets a robot notice something about the world, like light, sound or distance.</dd>
+                        </div>
+                        <div>
+                            <dt>Ultrasonic</dt>
+                            <dd>Sound that is too high-pitched for people to hear.</dd>
+                        </div>
+                        <div>
+                            <dt>Echo</dt>
+                            <dd>Sound that bounces off something and comes back to you.</dd>
+                        </div>
                     </dl>
                 </section>
             </aside>
         </div>
+
+        <section class="band two-col try-band tint-3" aria-labelledby="try-title">
+            <div class="stack">
+                <h2 id="try-title">Try it yourself</h2>
+                <p>Stand far away from a large wall, such as the side of your school building, and clap once. Listen for the echo. Now walk closer and clap again. The echo comes back sooner, which is exactly what the robot's sensor notices.</p>
+                <p>Then open Lab 1 and move the wall to see the robot's ping in action.</p>
+            </div>
+            <div class="btn-row">
+                <a class="btn btn--line" href="interactive.html#echo">Open Lab 1</a>
+                <a class="btn" href="video2.html">Next: Level 2</a>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
-        <div class="wrap footer-inner">
-            <p>3AXIS Edu · A CSC4702/CCS4702 group project, Semester 1 2026/2027</p>
-            <ul class="footer-links">
-                <li><a href="videos.html">Videos</a></li>
-                <li><a href="interactive.html">Try it</a></li>
-                <li><a href="reflection.html">Reflection</a></li>
-            </ul>
-        </div>
+        <p>3AXIS Edu. A CSC4702/CCS4702 group project, Semester 1 2026/2027.</p>
     </footer>
 </body>
 

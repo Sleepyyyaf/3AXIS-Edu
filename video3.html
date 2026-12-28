@@ -6,7 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Level 3: How Can a Robot Trust a Noisy Sensor? | 3AXIS Edu</title>
     <meta name="description" content="Level 3 video for undergraduate and professional audiences: measurement noise, sensor fusion and localisation.">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.className = 'js';</script>
+    <script src="logic.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
@@ -14,114 +17,221 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-        <div class="wrap header-inner">
-            <a class="brand" href="index.html">
-                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
-                3AXIS Edu
-            </a>
-            <nav aria-label="Main">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="videos.html" aria-current="page">Videos</a></li>
-                    <li><a href="interactive.html">Try it</a></li>
-                    <li><a href="reflection.html">Reflection</a></li>
-                </ul>
-            </nav>
-        </div>
+        <a class="brand" href="index.html">
+            <svg class="logo" viewBox="0 1 48 44" aria-hidden="true">
+            <path d="M24 29L24.0 13.5" stroke="#242B38" stroke-width="6.8"/>
+            <path d="M30.6 13.5L24.0 4.0L17.4 13.5Z" fill="#242B38" stroke="#242B38" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 29L37.4 36.8" stroke="#E9846A" stroke-width="6.8"/>
+            <path d="M34.1 42.5L45.7 41.5L40.7 31.0Z" fill="#E9846A" stroke="#E9846A" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 29L10.6 36.8" stroke="#4A5A78" stroke-width="6.8"/>
+            <path d="M7.3 31.0L2.3 41.5L13.9 42.5Z" fill="#4A5A78" stroke="#4A5A78" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="24" cy="29" r="6.6" fill="#242B38"/>
+            <circle cx="24" cy="29" r="2.5" fill="#FFFFFF"/>
+            </svg>
+            3AXIS Edu
+        </a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="videos.html" aria-current="true">Videos</a></li>
+                <li><a href="interactive.html">Lab</a></li>
+                <li><a href="reflection.html">Reflection</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main id="main">
-        <div class="wrap page-head">
-            <span class="level-tag">
-                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
-                Level 3 · Undergraduate and professional
-            </span>
-            <h1>How can a robot trust a noisy sensor?</h1>
-            <p class="lead">Level 2 gave us one number from one echo. Real sensors are noisy, so here we treat each reading as uncertain and combine readings to get a better estimate.</p>
-        </div>
-
-        <!-- TODO: once the video is finished, check that the summary and key ideas match what it actually says. -->
-        <div class="wrap video-layout">
-            <div class="video-main">
+        <section class="level-hero tint-3">
+            <nav class="level-links" aria-label="Levels">
+                <ul>
+                    <li><a href="video1.html">Level 1</a></li>
+                    <li><a href="video2.html">Level 2</a></li>
+                    <li><a href="video3.html" aria-current="page">Level 3</a></li>
+                </ul>
+            </nav>
+            <div class="level-top">
+                <div class="stack">
+                    <h1>How can a robot trust a noisy sensor?</h1>
+                    <p class="lead">Level 2 gave us one number from one echo. Real sensors are noisy, so here we treat each reading as uncertain and combine readings to get a better estimate.</p>
+                </div>
                 <div class="video-frame">
-                    <video controls preload="metadata" width="1280" height="720">
+                    <video controls preload="metadata" width="1280" height="720" poster="assets/images/poster3.svg">
                         <source src="assets/video3.mp4" type="video/mp4">
                         Your browser cannot play this video. <a href="assets/video3.mp4">Download video 3</a>.
                     </video>
                 </div>
+            </div>
+        </section>
 
-                <section aria-labelledby="summary-title">
+        <section class="picture" aria-labelledby="picture-title">
+            <h2 id="picture-title">Two doubtful readings make one better one</h2>
+            <div class="curves">
+                <figure>
+                    <svg viewBox="0 0 720 378" role="img" aria-label="Three bell curves. Sensor A is wide and centred on 104 cm, sensor B is narrower and centred on 98 cm, and the combined estimate is narrowest, at 99.2 cm">
+                    <g class="ink-mix">
+                    <path d="M20.0 365.5L24.5 365.4L28.9 365.3L33.4 365.2L37.9 365.1L42.4 365.0L46.8 364.8L51.3 364.7L55.8 364.5L60.3 364.3L64.7 364.1L69.2 363.8L73.7 363.6L78.2 363.3L82.6 362.9L87.1 362.6L91.6 362.2L96.1 361.7L100.5 361.2L105.0 360.7L109.5 360.1L113.9 359.5L118.4 358.8L122.9 358.0L127.4 357.2L131.8 356.3L136.3 355.3L140.8 354.3L145.3 353.2L149.7 352.0L154.2 350.7L158.7 349.3L163.2 347.8L167.6 346.3L172.1 344.6L176.6 342.9L181.1 341.0L185.5 339.0L190.0 337.0L194.5 334.8L198.9 332.5L203.4 330.2L207.9 327.7L212.4 325.1L216.8 322.4L221.3 319.7L225.8 316.8L230.3 313.9L234.7 310.8L239.2 307.7L243.7 304.6L248.2 301.3L252.6 298.1L257.1 294.7L261.6 291.4L266.1 288.0L270.5 284.6L275.0 281.2L279.5 277.9L283.9 274.5L288.4 271.2L292.9 267.9L297.4 264.7L301.8 261.6L306.3 258.6L310.8 255.6L315.3 252.8L319.7 250.1L324.2 247.6L328.7 245.2L333.2 243.0L337.6 240.9L342.1 239.1L346.6 237.4L351.1 236.0L355.5 234.7L360.0 233.7L364.5 232.9L368.9 232.3L373.4 232.0L377.9 231.8L382.4 232.0L386.8 232.3L391.3 232.9L395.8 233.7L400.3 234.7L404.7 236.0L409.2 237.4L413.7 239.1L418.2 240.9L422.6 243.0L427.1 245.2L431.6 247.6L436.1 250.1L440.5 252.8L445.0 255.6L449.5 258.6L453.9 261.6L458.4 264.7L462.9 267.9L467.4 271.2L471.8 274.5L476.3 277.9L480.8 281.2L485.3 284.6L489.7 288.0L494.2 291.4L498.7 294.7L503.2 298.1L507.6 301.3L512.1 304.6L516.6 307.7L521.1 310.8L525.5 313.9L530.0 316.8L534.5 319.7L538.9 322.4L543.4 325.1L547.9 327.7L552.4 330.2L556.8 332.5L561.3 334.8L565.8 337.0L570.3 339.0L574.7 341.0L579.2 342.9L583.7 344.6L588.2 346.3L592.6 347.8L597.1 349.3L601.6 350.7L606.1 352.0L610.5 353.2L615.0 354.3L619.5 355.3L623.9 356.3L628.4 357.2L632.9 358.0L637.4 358.8L641.8 359.5L646.3 360.1L650.8 360.7L655.3 361.2L659.7 361.7L664.2 362.2L668.7 362.6L673.2 362.9L677.6 363.3L682.1 363.6L686.6 363.8L691.1 364.1L695.5 364.3L700.0 364.5L700.0 366L20.0 366Z" fill="#E9846A" opacity=".45"/></g>
+                    <g class="ink-mix">
+                    <path d="M20.0 366.0L24.5 366.0L28.9 366.0L33.4 366.0L37.9 366.0L42.4 366.0L46.8 366.0L51.3 365.9L55.8 365.9L60.3 365.9L64.7 365.8L69.2 365.8L73.7 365.7L78.2 365.6L82.6 365.4L87.1 365.2L91.6 365.0L96.1 364.6L100.5 364.2L105.0 363.7L109.5 363.0L113.9 362.2L118.4 361.2L122.9 359.9L127.4 358.3L131.8 356.5L136.3 354.2L140.8 351.5L145.3 348.4L149.7 344.7L154.2 340.3L158.7 335.4L163.2 329.7L167.6 323.2L172.1 316.0L176.6 308.0L181.1 299.1L185.5 289.4L190.0 278.9L194.5 267.6L198.9 255.7L203.4 243.2L207.9 230.1L212.4 216.8L216.8 203.3L221.3 189.7L225.8 176.4L230.3 163.5L234.7 151.1L239.2 139.7L243.7 129.2L248.2 120.0L252.6 112.2L257.1 105.9L261.6 101.4L266.1 98.6L270.5 97.7L275.0 98.6L279.5 101.4L283.9 105.9L288.4 112.2L292.9 120.0L297.4 129.2L301.8 139.7L306.3 151.1L310.8 163.5L315.3 176.4L319.7 189.7L324.2 203.3L328.7 216.8L333.2 230.1L337.6 243.2L342.1 255.7L346.6 267.6L351.1 278.9L355.5 289.4L360.0 299.1L364.5 308.0L368.9 316.0L373.4 323.2L377.9 329.7L382.4 335.4L386.8 340.3L391.3 344.7L395.8 348.4L400.3 351.5L404.7 354.2L409.2 356.5L413.7 358.3L418.2 359.9L422.6 361.2L427.1 362.2L431.6 363.0L436.1 363.7L440.5 364.2L445.0 364.6L449.5 365.0L453.9 365.2L458.4 365.4L462.9 365.6L467.4 365.7L471.8 365.8L476.3 365.8L480.8 365.9L485.3 365.9L489.7 365.9L494.2 366.0L498.7 366.0L503.2 366.0L507.6 366.0L512.1 366.0L516.6 366.0L521.1 366.0L525.5 366.0L530.0 366.0L534.5 366.0L538.9 366.0L543.4 366.0L547.9 366.0L552.4 366.0L556.8 366.0L561.3 366.0L565.8 366.0L570.3 366.0L574.7 366.0L579.2 366.0L583.7 366.0L588.2 366.0L592.6 366.0L597.1 366.0L601.6 366.0L606.1 366.0L610.5 366.0L615.0 366.0L619.5 366.0L623.9 366.0L628.4 366.0L632.9 366.0L637.4 366.0L641.8 366.0L646.3 366.0L650.8 366.0L655.3 366.0L659.7 366.0L664.2 366.0L668.7 366.0L673.2 366.0L677.6 366.0L682.1 366.0L686.6 366.0L691.1 366.0L695.5 366.0L700.0 366.0L700.0 366L20.0 366Z" fill="#E9846A" opacity=".7"/></g>
+                    <path d="M20.0 365.5L24.5 365.4L28.9 365.3L33.4 365.2L37.9 365.1L42.4 365.0L46.8 364.8L51.3 364.7L55.8 364.5L60.3 364.3L64.7 364.1L69.2 363.8L73.7 363.6L78.2 363.3L82.6 362.9L87.1 362.6L91.6 362.2L96.1 361.7L100.5 361.2L105.0 360.7L109.5 360.1L113.9 359.5L118.4 358.8L122.9 358.0L127.4 357.2L131.8 356.3L136.3 355.3L140.8 354.3L145.3 353.2L149.7 352.0L154.2 350.7L158.7 349.3L163.2 347.8L167.6 346.3L172.1 344.6L176.6 342.9L181.1 341.0L185.5 339.0L190.0 337.0L194.5 334.8L198.9 332.5L203.4 330.2L207.9 327.7L212.4 325.1L216.8 322.4L221.3 319.7L225.8 316.8L230.3 313.9L234.7 310.8L239.2 307.7L243.7 304.6L248.2 301.3L252.6 298.1L257.1 294.7L261.6 291.4L266.1 288.0L270.5 284.6L275.0 281.2L279.5 277.9L283.9 274.5L288.4 271.2L292.9 267.9L297.4 264.7L301.8 261.6L306.3 258.6L310.8 255.6L315.3 252.8L319.7 250.1L324.2 247.6L328.7 245.2L333.2 243.0L337.6 240.9L342.1 239.1L346.6 237.4L351.1 236.0L355.5 234.7L360.0 233.7L364.5 232.9L368.9 232.3L373.4 232.0L377.9 231.8L382.4 232.0L386.8 232.3L391.3 232.9L395.8 233.7L400.3 234.7L404.7 236.0L409.2 237.4L413.7 239.1L418.2 240.9L422.6 243.0L427.1 245.2L431.6 247.6L436.1 250.1L440.5 252.8L445.0 255.6L449.5 258.6L453.9 261.6L458.4 264.7L462.9 267.9L467.4 271.2L471.8 274.5L476.3 277.9L480.8 281.2L485.3 284.6L489.7 288.0L494.2 291.4L498.7 294.7L503.2 298.1L507.6 301.3L512.1 304.6L516.6 307.7L521.1 310.8L525.5 313.9L530.0 316.8L534.5 319.7L538.9 322.4L543.4 325.1L547.9 327.7L552.4 330.2L556.8 332.5L561.3 334.8L565.8 337.0L570.3 339.0L574.7 341.0L579.2 342.9L583.7 344.6L588.2 346.3L592.6 347.8L597.1 349.3L601.6 350.7L606.1 352.0L610.5 353.2L615.0 354.3L619.5 355.3L623.9 356.3L628.4 357.2L632.9 358.0L637.4 358.8L641.8 359.5L646.3 360.1L650.8 360.7L655.3 361.2L659.7 361.7L664.2 362.2L668.7 362.6L673.2 362.9L677.6 363.3L682.1 363.6L686.6 363.8L691.1 364.1L695.5 364.3L700.0 364.5" fill="none" stroke="#242B38" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>
+                    <path d="M20.0 366.0L24.5 366.0L28.9 366.0L33.4 366.0L37.9 366.0L42.4 366.0L46.8 366.0L51.3 365.9L55.8 365.9L60.3 365.9L64.7 365.8L69.2 365.8L73.7 365.7L78.2 365.6L82.6 365.4L87.1 365.2L91.6 365.0L96.1 364.6L100.5 364.2L105.0 363.7L109.5 363.0L113.9 362.2L118.4 361.2L122.9 359.9L127.4 358.3L131.8 356.5L136.3 354.2L140.8 351.5L145.3 348.4L149.7 344.7L154.2 340.3L158.7 335.4L163.2 329.7L167.6 323.2L172.1 316.0L176.6 308.0L181.1 299.1L185.5 289.4L190.0 278.9L194.5 267.6L198.9 255.7L203.4 243.2L207.9 230.1L212.4 216.8L216.8 203.3L221.3 189.7L225.8 176.4L230.3 163.5L234.7 151.1L239.2 139.7L243.7 129.2L248.2 120.0L252.6 112.2L257.1 105.9L261.6 101.4L266.1 98.6L270.5 97.7L275.0 98.6L279.5 101.4L283.9 105.9L288.4 112.2L292.9 120.0L297.4 129.2L301.8 139.7L306.3 151.1L310.8 163.5L315.3 176.4L319.7 189.7L324.2 203.3L328.7 216.8L333.2 230.1L337.6 243.2L342.1 255.7L346.6 267.6L351.1 278.9L355.5 289.4L360.0 299.1L364.5 308.0L368.9 316.0L373.4 323.2L377.9 329.7L382.4 335.4L386.8 340.3L391.3 344.7L395.8 348.4L400.3 351.5L404.7 354.2L409.2 356.5L413.7 358.3L418.2 359.9L422.6 361.2L427.1 362.2L431.6 363.0L436.1 363.7L440.5 364.2L445.0 364.6L449.5 365.0L453.9 365.2L458.4 365.4L462.9 365.6L467.4 365.7L471.8 365.8L476.3 365.8L480.8 365.9L485.3 365.9L489.7 365.9L494.2 366.0L498.7 366.0L503.2 366.0L507.6 366.0L512.1 366.0L516.6 366.0L521.1 366.0L525.5 366.0L530.0 366.0L534.5 366.0L538.9 366.0L543.4 366.0L547.9 366.0L552.4 366.0L556.8 366.0L561.3 366.0L565.8 366.0L570.3 366.0L574.7 366.0L579.2 366.0L583.7 366.0L588.2 366.0L592.6 366.0L597.1 366.0L601.6 366.0L606.1 366.0L610.5 366.0L615.0 366.0L619.5 366.0L623.9 366.0L628.4 366.0L632.9 366.0L637.4 366.0L641.8 366.0L646.3 366.0L650.8 366.0L655.3 366.0L659.7 366.0L664.2 366.0L668.7 366.0L673.2 366.0L677.6 366.0L682.1 366.0L686.6 366.0L691.1 366.0L695.5 366.0L700.0 366.0" fill="none" stroke="#242B38" stroke-width="2.5" stroke-dasharray="14 7"/>
+                    <path d="M20.0 366.0L24.5 366.0L28.9 366.0L33.4 366.0L37.9 366.0L42.4 366.0L46.8 366.0L51.3 366.0L55.8 366.0L60.3 366.0L64.7 366.0L69.2 366.0L73.7 366.0L78.2 366.0L82.6 366.0L87.1 366.0L91.6 366.0L96.1 365.9L100.5 365.9L105.0 365.8L109.5 365.8L113.9 365.7L118.4 365.6L122.9 365.4L127.4 365.2L131.8 364.8L136.3 364.4L140.8 363.9L145.3 363.2L149.7 362.3L154.2 361.1L158.7 359.6L163.2 357.8L167.6 355.5L172.1 352.7L176.6 349.3L181.1 345.2L185.5 340.3L190.0 334.6L194.5 327.9L198.9 320.1L203.4 311.3L207.9 301.3L212.4 290.2L216.8 277.9L221.3 264.5L225.8 250.1L230.3 234.7L234.7 218.7L239.2 202.1L243.7 185.2L248.2 168.3L252.6 151.6L257.1 135.6L261.6 120.6L266.1 106.8L270.5 94.5L275.0 84.2L279.5 76.0L283.9 70.2L288.4 66.8L292.9 66.1L297.4 67.9L301.8 72.2L306.3 79.0L310.8 88.1L315.3 99.2L319.7 112.1L324.2 126.4L328.7 141.9L333.2 158.2L337.6 175.0L342.1 192.0L346.6 208.8L351.1 225.2L355.5 241.0L360.0 255.9L364.5 270.0L368.9 282.9L373.4 294.8L377.9 305.4L382.4 315.0L386.8 323.3L391.3 330.7L395.8 337.0L400.3 342.4L404.7 346.9L409.2 350.8L413.7 353.9L418.2 356.5L422.6 358.6L427.1 360.3L431.6 361.6L436.1 362.7L440.5 363.5L445.0 364.1L449.5 364.6L453.9 365.0L458.4 365.3L462.9 365.5L467.4 365.6L471.8 365.7L476.3 365.8L480.8 365.9L485.3 365.9L489.7 365.9L494.2 366.0L498.7 366.0L503.2 366.0L507.6 366.0L512.1 366.0L516.6 366.0L521.1 366.0L525.5 366.0L530.0 366.0L534.5 366.0L538.9 366.0L543.4 366.0L547.9 366.0L552.4 366.0L556.8 366.0L561.3 366.0L565.8 366.0L570.3 366.0L574.7 366.0L579.2 366.0L583.7 366.0L588.2 366.0L592.6 366.0L597.1 366.0L601.6 366.0L606.1 366.0L610.5 366.0L615.0 366.0L619.5 366.0L623.9 366.0L628.4 366.0L632.9 366.0L637.4 366.0L641.8 366.0L646.3 366.0L650.8 366.0L655.3 366.0L659.7 366.0L664.2 366.0L668.7 366.0L673.2 366.0L677.6 366.0L682.1 366.0L686.6 366.0L691.1 366.0L695.5 366.0L700.0 366.0" fill="none" stroke="#242B38" stroke-width="7" stroke-linejoin="round"/>
+                    <path d="M20 366H700" stroke="#242B38" stroke-width="3"/>
+                    <path d="M127 366V375" stroke="#242B38" stroke-width="2"/>
+                    <path d="M306 366V375" stroke="#242B38" stroke-width="2"/>
+                    <path d="M485 366V375" stroke="#242B38" stroke-width="2"/>
+                    <path d="M664 366V375" stroke="#242B38" stroke-width="2"/>
+                    </svg>
+                    <div class="curve-scale" aria-hidden="true">
+                        <span style="left: 17.69%">90</span>
+                        <span style="left: 42.54%">100</span>
+                        <span style="left: 67.4%">110</span>
+                        <span style="left: 92.25%">120</span>
+                    </div>
+                    <figcaption>Distance in cm</figcaption>
+                </figure>
+                <ul class="curve-legend">
+                    <li>
+                        <svg class="curve-key" viewBox="0 0 58 28" aria-hidden="true">
+                        <path d="M3 14H55" stroke="#242B38" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
+                        </svg>
+                        <div>
+                            <h3>Sensor A: <span class="nowrap">104 cm</span>, <span class="nowrap">σ = 6</span></h3>
+                            <p>Wide curve, so the robot trusts it less.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <svg class="curve-key" viewBox="0 0 58 28" aria-hidden="true">
+                        <path d="M3 14H55" stroke="#242B38" stroke-width="3" stroke-dasharray="14 7"/>
+                        </svg>
+                        <div>
+                            <h3>Sensor B: <span class="nowrap">98 cm</span>, <span class="nowrap">σ = 3</span></h3>
+                            <p>Narrower curve, so it gets four times the weight.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <svg class="curve-key" viewBox="0 0 58 28" aria-hidden="true">
+                        <path d="M3 14H55" stroke="#242B38" stroke-width="7" />
+                        </svg>
+                        <div>
+                            <h3>Together: <span class="nowrap">99.2 cm</span>, <span class="nowrap">σ = 2.7</span></h3>
+                            <p>Sharper than either sensor alone.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <p class="formula formula--mid">x̂ = <span class="nowrap">(104/36 + 98/9)</span> ÷ <span class="nowrap">(1/36 + 1/9)</span> = <span class="nowrap">99.2 cm</span></p>
+        </section>
+
+        <!-- TODO: once the video is finished, check that the summary and key ideas match what it actually says. -->
+        <div class="notes two-col">
+            <div class="stack">
+                <section class="stack" aria-labelledby="summary-title">
                     <h2 id="summary-title">Summary</h2>
                     <p>Point an ultrasonic sensor at the same wall and take ten readings, and you will get ten slightly different numbers. Temperature changes the speed of sound, the echo can reflect at an angle, and the electronics add timing jitter. A robot that trusts any single reading completely will make mistakes.</p>
                     <p>We model each reading as the true distance plus random noise:</p>
-                    <p class="formula">z = d + ε,&nbsp;&nbsp; ε ~ N(0, σ<sup>2</sup>)</p>
+                    <p class="formula"><span class="nowrap">z = d + ε,</span> <span class="nowrap">ε ~ N(0, σ<sup>2</sup>)</span></p>
                     <p>Once noise is described with a variance, we can reason about how much to trust each sensor and combine them in a principled way.</p>
                 </section>
 
-                <section aria-labelledby="ideas-title">
+                <section class="stack" aria-labelledby="ideas-title">
                     <h2 id="ideas-title">Key ideas</h2>
-                    <ul class="key-ideas">
-                        <li><strong>Averaging helps.</strong> The average of N independent readings has standard deviation σ/√N. Four readings halve the error; a hundred readings cut it to a tenth.</li>
-                        <li>
-                            <strong>Sensor fusion.</strong> Two independent estimates z<sub>1</sub> and z<sub>2</sub> with variances σ<sub>1</sub><sup>2</sup> and σ<sub>2</sub><sup>2</sup> combine by inverse-variance weighting. The more precise sensor gets more weight, and the fused variance is smaller than either input.
-                            <p class="formula">x̂ = (z<sub>1</sub>/σ<sub>1</sub><sup>2</sup> + z<sub>2</sub>/σ<sub>2</sub><sup>2</sup>) ÷ (1/σ<sub>1</sub><sup>2</sup> + 1/σ<sub>2</sub><sup>2</sup>)<br>σ̂<sup>2</sup> = 1 ÷ (1/σ<sub>1</sub><sup>2</sup> + 1/σ<sub>2</sub><sup>2</sup>)</p>
-                            This is exactly the update step of a one-dimensional Kalman filter.
-                        </li>
-                        <li><strong>Localisation.</strong> A robot keeps a <em>belief</em>: a probability distribution over where it might be. Moving spreads the belief out (motion is uncertain too). Sensing narrows it again. Repeating predict and update is the Bayes filter; Kalman filters and particle filters are two ways to compute it.</li>
-                    </ul>
+                    <div class="key-idea">
+                        <h3>Averaging helps</h3>
+                        <p>The average of N independent readings has standard deviation <span class="nowrap">σ/√N</span>. Four readings halve the error; a hundred readings cut it to a tenth.</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>Sensor fusion</h3>
+                        <p>Two independent estimates z<sub>1</sub> and z<sub>2</sub> with variances <span class="nowrap">σ<sub>1</sub><sup>2</sup></span> and <span class="nowrap">σ<sub>2</sub><sup>2</sup></span> combine by inverse-variance weighting. The more precise sensor gets more weight, and the fused variance is smaller than either input.</p>
+                        <p class="formula">x̂ = <span class="nowrap">(z<sub>1</sub>/σ<sub>1</sub><sup>2</sup> + z<sub>2</sub>/σ<sub>2</sub><sup>2</sup>)</span> ÷ <span class="nowrap">(1/σ<sub>1</sub><sup>2</sup> + 1/σ<sub>2</sub><sup>2</sup>)</span></p>
+                        <p class="formula">σ̂<sup>2</sup> = 1 ÷ <span class="nowrap">(1/σ<sub>1</sub><sup>2</sup> + 1/σ<sub>2</sub><sup>2</sup>)</span></p>
+                        <p>This is exactly the update step of a one-dimensional Kalman filter.</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>Localisation</h3>
+                        <p>A robot keeps a <em>belief</em>: a probability distribution over where it might be. Moving spreads the belief out (motion is uncertain too). Sensing narrows it again. Repeating predict and update is the Bayes filter; Kalman filters and particle filters are two ways to compute it.</p>
+                    </div>
                 </section>
-
-                <section aria-labelledby="try-title">
-                    <h2 id="try-title">Try it yourself</h2>
-                    <p>The <a href="interactive.html#noise-demo">noisy readings demo</a> lets you set σ, take readings, and watch the average close in on the true distance as N grows.</p>
-                </section>
-
-                <nav class="level-pager" aria-label="Levels">
-                    <a class="btn btn--outline" href="video2.html">Back: Level 2</a>
-                    <a class="btn" href="interactive.html">Next: try the demo</a>
-                </nav>
             </div>
 
-            <aside class="side-panel" aria-label="Extras">
-                <section class="challenge" aria-labelledby="challenge-title">
+            <aside class="stack" aria-label="Extras">
+                <section class="challenge stack tint-1" aria-labelledby="challenge-title">
                     <h2 id="challenge-title">Mini challenge</h2>
-                    <p>Sensor A reads 102 cm with σ = 4 cm. Sensor B reads 98 cm with σ = 2 cm. What is the fused estimate, and its standard deviation?</p>
+                    <p>Sensor A reads <span class="nowrap">102 cm</span> with <span class="nowrap">σ = 4 cm</span>. Sensor B reads <span class="nowrap">98 cm</span> with <span class="nowrap">σ = 2 cm</span>. What is the fused estimate, and its standard deviation?</p>
                     <details>
                         <summary>Show the answer</summary>
-                        <p>Weights: 1/16 = 0.0625 and 1/4 = 0.25.<br>
-                            x̂ = (102 × 0.0625 + 98 × 0.25) ÷ 0.3125 = <strong>98.8 cm</strong>.<br>
-                            σ̂ = √(1 ÷ 0.3125) ≈ <strong>1.8 cm</strong>, better than either sensor alone.</p>
+                        <p>Weights: <span class="nowrap">1/16 = 0.0625</span> and <span class="nowrap">1/4 = 0.25</span>.</p>
+                        <p>x̂ = <span class="nowrap">(102 × 0.0625 + 98 × 0.25)</span> ÷ <span class="nowrap">0.3125</span> = <strong class="nowrap">98.8 cm</strong>.</p>
+                        <p>σ̂ = <span class="nowrap">√(1 ÷ 0.3125)</span> ≈ <strong class="nowrap">1.8 cm</strong>, better than either sensor alone.</p>
                     </details>
                 </section>
 
-                <section class="glossary" aria-labelledby="glossary-title">
-                    <h2 id="glossary-title">Glossary</h2>
-                    <dl>
-                        <dt>Noise</dt>
-                        <dd>Random error added to a measurement.</dd>
-                        <dt>Variance (σ<sup>2</sup>)</dt>
-                        <dd>How spread out the noise is. Smaller means a more precise sensor.</dd>
-                        <dt>Sensor fusion</dt>
-                        <dd>Combining readings from several sensors into one better estimate.</dd>
-                        <dt>Belief</dt>
-                        <dd>The robot's probability distribution over its own state, such as its position.</dd>
-                        <dt>Kalman filter</dt>
-                        <dd>A predict-and-update algorithm for fusing measurements when noise is Gaussian.</dd>
+                <section class="stack" aria-labelledby="words-title">
+                    <h2 id="words-title">Word list</h2>
+                    <dl class="word-list">
+                        <div>
+                            <dt>Noise</dt>
+                            <dd>Random error added to a measurement.</dd>
+                        </div>
+                        <div>
+                            <dt>Variance (σ<sup>2</sup>)</dt>
+                            <dd>How spread out the noise is. Smaller means a more precise sensor.</dd>
+                        </div>
+                        <div>
+                            <dt>Sensor fusion</dt>
+                            <dd>Combining readings from several sensors into one better estimate.</dd>
+                        </div>
+                        <div>
+                            <dt>Belief</dt>
+                            <dd>The robot's probability distribution over its own state, such as its position.</dd>
+                        </div>
+                        <div>
+                            <dt>Kalman filter</dt>
+                            <dd>A predict-and-update algorithm for fusing measurements when noise is Gaussian.</dd>
+                        </div>
                     </dl>
                 </section>
             </aside>
         </div>
+
+        <section class="calc two-col" data-question="readings" aria-labelledby="calc-title">
+            <div class="stack">
+                <h2 id="calc-title">Work it out</h2>
+                <p>One reading from a sensor has a standard deviation of <strong class="nowrap">σ = 6 cm</strong>. The robot needs its average to have a standard deviation of <strong class="nowrap">1.5 cm</strong>. The readings are independent.</p>
+            </div>
+            <div class="calc-work">
+                <label for="calc-answer">How many readings must it average?</label>
+                <div class="calc-entry">
+                    <input id="calc-answer" type="text" inputmode="decimal" autocomplete="off" aria-describedby="calc-result">
+                    <span class="calc-unit">readings</span>
+                    <button type="button" class="btn calc-check">Check my answer</button>
+                </div>
+                <p id="calc-result" class="calc-result" role="status"></p>
+                <details>
+                    <summary>Show the working</summary>
+                    <ol class="spaced-list">
+                        <li>The average of N readings has standard deviation <span class="nowrap">σ/√N</span>, so <span class="nowrap">6 ÷ √N = 1.5</span>.</li>
+                        <li>Rearrange: <span class="nowrap">√N = 6 ÷ 1.5 = 4</span>.</li>
+                        <li>Square both sides: <span class="nowrap">N = 4²</span> = <strong class="nowrap">16 readings</strong>.</li>
+                    </ol>
+                </details>
+            </div>
+        </section>
+
+        <section class="band two-col try-band tint-3" aria-labelledby="try-title">
+            <div class="stack">
+                <h2 id="try-title">Try it yourself</h2>
+                <p>Set the noise in Lab 2, take readings, and watch the average close in on the true distance as N grows.</p>
+            </div>
+            <div class="btn-row">
+                <a class="btn btn--line" href="video2.html">Back: Level 2</a>
+                <a class="btn" href="interactive.html#noise">Open Lab 2</a>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
-        <div class="wrap footer-inner">
-            <p>3AXIS Edu · A CSC4702/CCS4702 group project, Semester 1 2026/2027</p>
-            <ul class="footer-links">
-                <li><a href="videos.html">Videos</a></li>
-                <li><a href="interactive.html">Try it</a></li>
-                <li><a href="reflection.html">Reflection</a></li>
-            </ul>
-        </div>
+        <p>3AXIS Edu. A CSC4702/CCS4702 group project, Semester 1 2026/2027.</p>
     </footer>
 </body>
 

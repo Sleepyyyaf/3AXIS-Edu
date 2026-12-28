@@ -6,7 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Level 2: How Does a Robot Measure Distance? | 3AXIS Edu</title>
     <meta name="description" content="Level 2 video for high school students: time of flight, the speed of sound and line sensors.">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.className = 'js';</script>
+    <script src="logic.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
@@ -14,106 +17,166 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-        <div class="wrap header-inner">
-            <a class="brand" href="index.html">
-                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
-                3AXIS Edu
-            </a>
-            <nav aria-label="Main">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="videos.html" aria-current="page">Videos</a></li>
-                    <li><a href="interactive.html">Try it</a></li>
-                    <li><a href="reflection.html">Reflection</a></li>
-                </ul>
-            </nav>
-        </div>
+        <a class="brand" href="index.html">
+            <svg class="logo" viewBox="0 1 48 44" aria-hidden="true">
+            <path d="M24 29L24.0 13.5" stroke="#242B38" stroke-width="6.8"/>
+            <path d="M30.6 13.5L24.0 4.0L17.4 13.5Z" fill="#242B38" stroke="#242B38" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 29L37.4 36.8" stroke="#E9846A" stroke-width="6.8"/>
+            <path d="M34.1 42.5L45.7 41.5L40.7 31.0Z" fill="#E9846A" stroke="#E9846A" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 29L10.6 36.8" stroke="#4A5A78" stroke-width="6.8"/>
+            <path d="M7.3 31.0L2.3 41.5L13.9 42.5Z" fill="#4A5A78" stroke="#4A5A78" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="24" cy="29" r="6.6" fill="#242B38"/>
+            <circle cx="24" cy="29" r="2.5" fill="#FFFFFF"/>
+            </svg>
+            3AXIS Edu
+        </a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="videos.html" aria-current="true">Videos</a></li>
+                <li><a href="interactive.html">Lab</a></li>
+                <li><a href="reflection.html">Reflection</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main id="main">
-        <div class="wrap page-head">
-            <span class="level-tag">
-                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/></svg>
-                Level 2 · High school and pre-university
-            </span>
-            <h1>How does a robot measure distance?</h1>
-            <p class="lead">In Level 1 the robot listened for an echo. Now we turn that echo into an actual number, using speed, distance and time.</p>
-        </div>
-
-        <!-- TODO: once the video is finished, check that the summary and key ideas match what it actually says. -->
-        <div class="wrap video-layout">
-            <div class="video-main">
+        <section class="level-hero tint-2">
+            <nav class="level-links" aria-label="Levels">
+                <ul>
+                    <li><a href="video1.html">Level 1</a></li>
+                    <li><a href="video2.html" aria-current="page">Level 2</a></li>
+                    <li><a href="video3.html">Level 3</a></li>
+                </ul>
+            </nav>
+            <div class="level-top">
+                <div class="stack">
+                    <h1>How does a robot measure distance?</h1>
+                    <p class="lead">In Level 1 the robot listened for an echo. Now we turn that echo into an actual number, using speed, distance and time.</p>
+                </div>
                 <div class="video-frame">
-                    <video controls preload="metadata" width="1280" height="720">
+                    <video controls preload="metadata" width="1280" height="720" poster="assets/images/poster2.svg">
                         <source src="assets/video2.mp4" type="video/mp4">
                         Your browser cannot play this video. <a href="assets/video2.mp4">Download video 2</a>.
                     </video>
                 </div>
+            </div>
+        </section>
 
-                <section aria-labelledby="summary-title">
+        <section class="picture" aria-labelledby="picture-title">
+            <h2 id="picture-title">Why we divide by two</h2>
+            <div class="two-way">
+                <div class="two-way-out">Out to the wall, 1&nbsp;m</div>
+                <div class="two-way-back">Back to the robot, 1&nbsp;m</div>
+                <div class="two-way-total">The sensor times the whole trip: <span class="nowrap">5.83 ms</span></div>
+            </div>
+            <p class="formula formula--big"><span class="nowrap">343 m/s</span> × <span class="nowrap">0.00583 s</span> ÷ 2 = <span class="nowrap">1.00 m</span></p>
+        </section>
+
+        <!-- TODO: once the video is finished, check that the summary and key ideas match what it actually says. -->
+        <div class="notes two-col">
+            <div class="stack">
+                <section class="stack" aria-labelledby="summary-title">
                     <h2 id="summary-title">Summary</h2>
                     <p>An ultrasonic sensor does not measure distance directly. It measures <strong>time</strong>: how long it takes from sending the ping to hearing the echo. This is called the <strong>time of flight</strong>. Because we know how fast sound travels, the robot can turn that time into a distance.</p>
                     <p>There is one catch. The sound goes to the wall <em>and back</em>, so it travels twice the distance we want. That is why the formula divides by two.</p>
-                    <p class="formula">distance = speed of sound × time ÷ 2</p>
+                    <p class="formula">distance = <span class="nowrap">speed of sound</span> × <span class="nowrap">time ÷ 2</span></p>
                 </section>
 
-                <section aria-labelledby="ideas-title">
+                <section class="stack" aria-labelledby="ideas-title">
                     <h2 id="ideas-title">Key ideas</h2>
-                    <ul class="key-ideas">
-                        <li><strong>Speed of sound.</strong> In air at 20 °C, sound travels at about 343 m/s. It is a little faster in warm air and slower in cold air (roughly 331 + 0.6 × temperature in °C).</li>
-                        <li><strong>Worked example.</strong> The echo returns after 5.83 ms (0.00583 s). Distance = 343 × 0.00583 ÷ 2 ≈ 1.00 m.</li>
-                        <li><strong>Units matter.</strong> Sensors report time in microseconds or milliseconds, so convert to seconds before multiplying by 343 m/s.</li>
-                        <li><strong>Light works too.</strong> A line sensor shines infrared light at the floor. A white floor reflects much more light back than a black line, so the robot can tell which one it is over.</li>
-                    </ul>
+                    <div class="key-idea">
+                        <h3>Speed of sound</h3>
+                        <p>In air at <span class="nowrap">20 °C</span>, sound travels at about <span class="nowrap">343 m/s</span>. It is a little faster in warm air and slower in cold air (roughly <span class="nowrap">331 + 0.6</span> × temperature in °C).</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>Worked example</h3>
+                        <p>The echo returns after <span class="nowrap">5.83 ms</span> (<span class="nowrap">0.00583 s</span>). Distance = <span class="nowrap">343 × 0.00583 ÷ 2 ≈ 1.00 m</span>.</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>Units matter</h3>
+                        <p>Sensors report time in microseconds or milliseconds, so convert to seconds before multiplying by <span class="nowrap">343 m/s</span>.</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>Light works too</h3>
+                        <p>A line sensor shines infrared light at the floor. A white floor reflects much more light back than a black line, so the robot can tell which one it is over.</p>
+                    </div>
                 </section>
-
-                <section aria-labelledby="try-title">
-                    <h2 id="try-title">Try it yourself</h2>
-                    <p>In the <a href="interactive.html">sensor demo</a>, move the wall and watch the echo time change. Check a few of the values with the formula above.</p>
-                </section>
-
-                <nav class="level-pager" aria-label="Levels">
-                    <a class="btn btn--outline" href="video1.html">Back: Level 1</a>
-                    <a class="btn" href="video3.html">Next: Level 3</a>
-                </nav>
             </div>
 
-            <aside class="side-panel" aria-label="Extras">
-                <section class="challenge" aria-labelledby="challenge-title">
+            <aside class="stack" aria-label="Extras">
+                <section class="challenge stack tint-1" aria-labelledby="challenge-title">
                     <h2 id="challenge-title">Mini challenge</h2>
-                    <p>A robot's ultrasonic sensor hears the echo 2.9 ms after the ping. How far away is the wall? Use 343 m/s.</p>
+                    <p>A robot's ultrasonic sensor hears the echo <span class="nowrap">2.9 ms</span> after the ping. How far away is the wall? Use <span class="nowrap">343 m/s</span>.</p>
                     <details>
                         <summary>Show the answer</summary>
-                        <p>343 × 0.0029 ÷ 2 ≈ 0.50 m, so the wall is about <strong>50 cm</strong> away.</p>
+                        <p><span class="nowrap">343 × 0.0029 ÷ 2 ≈ 0.50 m</span>, so the wall is about <strong class="nowrap">50 cm</strong> away.</p>
                     </details>
                 </section>
 
-                <section class="glossary" aria-labelledby="glossary-title">
-                    <h2 id="glossary-title">Word list</h2>
-                    <dl>
-                        <dt>Time of flight</dt>
-                        <dd>The time a signal takes to travel to an object and back.</dd>
-                        <dt>Speed of sound</dt>
-                        <dd>How fast sound moves through air: about 343 m/s at 20 °C.</dd>
-                        <dt>Infrared</dt>
-                        <dd>Light just beyond red that our eyes cannot see.</dd>
-                        <dt>Reflectance</dt>
-                        <dd>How much light a surface bounces back. White is high, black is low.</dd>
+                <section class="stack" aria-labelledby="words-title">
+                    <h2 id="words-title">Word list</h2>
+                    <dl class="word-list">
+                        <div>
+                            <dt>Time of flight</dt>
+                            <dd>The time a signal takes to travel to an object and back.</dd>
+                        </div>
+                        <div>
+                            <dt>Speed of sound</dt>
+                            <dd>How fast sound moves through air: about <span class="nowrap">343 m/s</span> at <span class="nowrap">20 °C</span>.</dd>
+                        </div>
+                        <div>
+                            <dt>Infrared</dt>
+                            <dd>Light just beyond red that our eyes cannot see.</dd>
+                        </div>
+                        <div>
+                            <dt>Reflectance</dt>
+                            <dd>How much light a surface bounces back. White is high, black is low.</dd>
+                        </div>
                     </dl>
                 </section>
             </aside>
         </div>
+
+        <section class="calc two-col" data-question="drive" aria-labelledby="calc-title">
+            <div class="stack">
+                <h2 id="calc-title">Work it out</h2>
+                <p>A robot sends a ping towards a wall and hears the echo <strong class="nowrap">12 ms</strong> later. It has to stop <strong class="nowrap">50 cm</strong> before the wall. Sound travels at <span class="nowrap">343 m/s</span>.</p>
+            </div>
+            <div class="calc-work">
+                <label for="calc-answer">How far can the robot drive?</label>
+                <div class="calc-entry">
+                    <input id="calc-answer" type="text" inputmode="decimal" autocomplete="off" aria-describedby="calc-result">
+                    <span class="calc-unit">metres</span>
+                    <button type="button" class="btn calc-check">Check my answer</button>
+                </div>
+                <p id="calc-result" class="calc-result" role="status"></p>
+                <details>
+                    <summary>Show the working</summary>
+                    <ol class="spaced-list">
+                        <li>Change the time to seconds: <span class="nowrap">12 ms = 0.012 s</span>.</li>
+                        <li>Find the distance to the wall: <span class="nowrap">343 × 0.012 ÷ 2 = 2.058 m</span>.</li>
+                        <li>Leave the <span class="nowrap">50 cm</span> gap: <span class="nowrap">2.058 − 0.50 = 1.558 m</span>, or about <strong class="nowrap">1.56 m</strong>.</li>
+                    </ol>
+                </details>
+            </div>
+        </section>
+
+        <section class="band two-col try-band tint-3" aria-labelledby="try-title">
+            <div class="stack">
+                <h2 id="try-title">Try it yourself</h2>
+                <p>Move the wall in Lab 1 and watch the echo time change. Check a few of the values with the formula above.</p>
+            </div>
+            <div class="btn-row">
+                <a class="btn btn--line" href="interactive.html#echo">Open Lab 1</a>
+                <a class="btn" href="video3.html">Next: Level 3</a>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
-        <div class="wrap footer-inner">
-            <p>3AXIS Edu · A CSC4702/CCS4702 group project, Semester 1 2026/2027</p>
-            <ul class="footer-links">
-                <li><a href="videos.html">Videos</a></li>
-                <li><a href="interactive.html">Try it</a></li>
-                <li><a href="reflection.html">Reflection</a></li>
-            </ul>
-        </div>
+        <p>3AXIS Edu. A CSC4702/CCS4702 group project, Semester 1 2026/2027.</p>
     </footer>
 </body>
 
