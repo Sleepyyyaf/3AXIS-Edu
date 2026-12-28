@@ -54,7 +54,7 @@ test('css follows the design rules', () => {
 
 /* ---------- Every rebuilt page ---------- */
 
-const REBUILT = ['index.html'];
+const REBUILT = ['index.html', 'videos.html'];
 const NAV = [['Home', 'index.html'], ['Videos', 'videos.html'], ['Lab', 'interactive.html'], ['Reflection', 'reflection.html']];
 // Not made yet, or handled by script.js instead of an id on the page
 const KNOWN_GAPS = ['assets/video1.mp4', 'assets/video2.mp4', 'assets/video3.mp4', 'interactive.html#echo', 'interactive.html#noise'];
@@ -114,4 +114,15 @@ test('home names the team and explains the colours', () => {
   const team = (home.match(/<ul class="team">[\s\S]*?<\/ul>/) || [''])[0];
   assert.deepEqual([...team.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), ['Hanif', 'Xiyi', 'Nurzhaina']);
   assert.match(home, /Blue-grey is the ping going out\. Coral is the echo coming back\./);
+});
+
+/* ---------- Videos ---------- */
+
+test('each video in the gallery has its drawing, file and notes link', () => {
+  const page = read('videos.html');
+  for (const n of [1, 2, 3]) {
+    assert.ok(page.includes(`poster="assets/images/poster${n}.svg"`), `poster ${n}`);
+    assert.ok(page.includes(`src="assets/video${n}.mp4"`), `video ${n}`);
+    assert.ok(linksIn(page).some(([text, href]) => text === `Read the Level ${n} notes` && href === `video${n}.html`), `notes ${n}`);
+  }
 });

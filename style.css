@@ -523,6 +523,73 @@ summary {
   border-top: 3px solid var(--slate);
 }
 
+/* ---------- Videos ---------- */
+
+.page-head {
+  align-items: flex-end;
+  gap: 20px 72px;
+  padding: 40px var(--pad) 48px;
+}
+
+.page-head h1 {
+  font-size: clamp(2.875rem, 7vw, 5.75rem);
+  line-height: 0.94;
+}
+
+.gallery {
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-item {
+  align-items: center;
+  max-width: none;
+}
+
+.gallery-item .stack {
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.gallery-item h2 {
+  font-size: clamp(1.875rem, 3.2vw, 2.625rem);
+}
+
+.gallery-item .btn {
+  margin-top: 8px;
+}
+
+.video-frame {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.video-frame video,
+.video-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.video-frame video {
+  background: var(--ink);
+}
+
+/* Shown by script.js under the drawing when a video file is missing */
+.video-missing {
+  max-width: none;
+  padding: 10px 18px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* The outline would be cut off by the rounded frame, so draw it inside */
+.video-frame video:focus-visible {
+  outline-color: var(--white);
+  outline-offset: -3px;
+}
+
 /* ---------- Motion preferences ---------- */
 
 @media (prefers-reduced-motion: reduce) {

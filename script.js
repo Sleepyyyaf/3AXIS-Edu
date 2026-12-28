@@ -1,6 +1,6 @@
 /*
   3AXIS Edu scripts
-  - Shows a "Video coming soon" panel when a video file is missing.
+  - Shows the level's drawing and "Video coming soon" when a video file is missing.
   - Runs the two demos on interactive.html.
   No libraries, so everything works offline.
 */
@@ -60,23 +60,18 @@
       if (replaced) return;
       replaced = true;
 
-      var box = document.createElement('div');
-      box.className = 'video-missing';
-      box.setAttribute('role', 'status');
-
-      var title = document.createElement('p');
-      var strong = document.createElement('strong');
-      strong.textContent = 'Video coming soon';
-      title.appendChild(strong);
+      var picture = document.createElement('img');
+      picture.src = video.getAttribute('poster');
+      picture.alt = '';
+      picture.width = video.width;
+      picture.height = video.height;
 
       var note = document.createElement('p');
-      note.append('Expected file: ');
-      var code = document.createElement('code');
-      code.textContent = source.getAttribute('src');
-      note.appendChild(code);
+      note.className = 'video-missing';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Video coming soon';
 
-      box.append(title, note);
-      video.replaceWith(box);
+      video.replaceWith(picture, note);
     }
 
     source.addEventListener('error', showMissing);
