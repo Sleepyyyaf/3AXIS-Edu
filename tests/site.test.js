@@ -54,7 +54,7 @@ test('css follows the design rules', () => {
 
 /* ---------- Every rebuilt page ---------- */
 
-const REBUILT = ['index.html', 'videos.html', 'video1.html', 'video2.html', 'video3.html', 'interactive.html'];
+const REBUILT = ['index.html', 'videos.html', 'video1.html', 'video2.html', 'video3.html', 'interactive.html', 'reflection.html'];
 const NAV = [['Home', 'index.html'], ['Videos', 'videos.html'], ['Lab', 'interactive.html'], ['Reflection', 'reflection.html']];
 // Not made yet, or handled by script.js instead of an id on the page
 const KNOWN_GAPS = ['assets/video1.mp4', 'assets/video2.mp4', 'assets/video3.mp4', 'interactive.html#echo', 'interactive.html#noise'];
@@ -175,4 +175,38 @@ test('the lab has every control and result area once', () => {
 
 test('the old demos are gone', () => {
   assert.doesNotMatch(read('script.js'), /initPingDemo|initNoiseDemo/);
+});
+
+/* ---------- Reflection ---------- */
+
+test('reflection keeps the comparison, the team and the gaps still to fill', () => {
+  const page = read('reflection.html');
+  assert.doesNotMatch(page, /<table/);
+
+  const panels = page.match(/<section class="audience[\s\S]*?<\/section>/g) || [];
+  assert.equal(panels.length, 3);
+  for (const panel of panels) {
+    assert.deepEqual([...panel.matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => m[1]), ['Language', 'Maths', 'Activity']);
+  }
+
+  const thanks = page.slice(page.indexOf('id="ack-title"'), page.indexOf('id="refs-title"'));
+  for (const name of ['Hanif', 'Xiyi', 'Nurzhaina']) assert.ok(thanks.includes(name), name);
+
+  // Three contributions, the team reflection, the lecturer's name and other sources
+  assert.equal(page.split('class="placeholder"').length - 1, 6);
+});
+
+/* ---------- Leftovers ---------- */
+
+test('every class in style.css is used', () => {
+  const used = REBUILT.map(read).join('\n') + read('script.js');
+  const classes = new Set([...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.([a-z][\w-]*)(?=[^{}]*\{)/g)].map((m) => m[1]));
+  assert.ok(classes.size > 50, 'the class search is broken');
+  const unused = [...classes].filter((name) => !new RegExp(`(class="[^"]*|className = '|classList\\.\\w+\\('|querySelector\\w*\\('\\.)(?<![\\w-])${name}(?![\\w-])`).test(used));
+  assert.deepEqual(unused, []);
+});
+
+test('no old colours are left', () => {
+  const all = REBUILT.map(read).join('\n') + css + read('script.js');
+  assert.doesNotMatch(all, /#c2410c|#0f766e|#faf7f2|#1f2a44/i);
 });

@@ -283,11 +283,6 @@ summary {
   white-space: nowrap;
 }
 
-.math {
-  font-family: var(--font-math);
-  font-weight: 500;
-}
-
 /* Text the team still has to write */
 .placeholder {
   border-bottom: 2px dashed var(--slate);
@@ -1158,6 +1153,106 @@ html:not(.js) .lab-switch {
   font-size: 1.3125rem;
   font-weight: 700;
   line-height: 1.45;
+}
+
+/* ---------- Reflection ---------- */
+
+/* The bottom border is the floor the robot stands on */
+.reflection-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 64px;
+  padding: 40px var(--pad) 0;
+  border-bottom: 5px solid var(--ink);
+}
+
+.reflection-head .stack {
+  flex: 1 1 min(520px, 100%);
+  min-width: 0;
+  padding-bottom: 44px;
+}
+
+/* Small enough at 320px for "acknowledgements" to fit on one line */
+.reflection-head h1 {
+  font-size: clamp(1.9375rem, 9vw, 4.875rem);
+  line-height: 0.96;
+}
+
+.standing-robot {
+  width: 168px;
+  height: auto;
+}
+
+/* Heading on the left, text on the right */
+.reading,
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 64px;
+  padding: 0 var(--pad) 64px;
+}
+
+.reading--first {
+  padding-top: 64px;
+}
+
+.reading > *,
+.credits > * {
+  flex: 3 1 min(480px, 100%);
+  min-width: 0;
+}
+
+.reading > :first-child,
+.credits > :first-child {
+  flex: 2 1 min(320px, 100%);
+}
+
+.reading h2,
+.credits h2 {
+  font-size: clamp(1.875rem, 8.8vw, 2.375rem);
+}
+
+.audiences {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  margin-top: -28px;
+  padding: 0 var(--pad) 72px;
+}
+
+.audience {
+  padding: 30px 28px 34px;
+}
+
+.audience h3 {
+  margin-bottom: 18px;
+  font-size: 1.6875rem;
+  font-weight: 800;
+}
+
+.audience dl {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.audience dt {
+  font-weight: 700;
+}
+
+.credits {
+  gap: 44px 64px;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.plain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
 }
 
 /* ---------- Motion preferences ---------- */
