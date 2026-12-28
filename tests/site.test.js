@@ -51,3 +51,67 @@ test('css follows the design rules', () => {
   assert.doesNotMatch(css, /box-shadow|gradient\(|https?:/);
   assert.doesNotMatch(css, /[^-]color:\s*var\(--coral\)/);
 });
+
+/* ---------- Every rebuilt page ---------- */
+
+const REBUILT = ['index.html'];
+const NAV = [['Home', 'index.html'], ['Videos', 'videos.html'], ['Lab', 'interactive.html'], ['Reflection', 'reflection.html']];
+// Not made yet, or handled by script.js instead of an id on the page
+const KNOWN_GAPS = ['assets/video1.mp4', 'assets/video2.mp4', 'assets/video3.mp4', 'interactive.html#echo', 'interactive.html#noise'];
+
+const textOf = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const navOf = (html) => (html.match(/<nav id="site-nav"[\s\S]*?<\/nav>/) || [''])[0];
+const linksIn = (html) => [...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [textOf(m[2]), m[1]]);
+
+for (const page of REBUILT) {
+  const html = read(page);
+
+  test(`${page}: has the shared header`, () => {
+    assert.deepEqual(linksIn(navOf(html)), NAV);
+    assert.equal((navOf(html).match(/aria-current=/g) || []).length, 1);
+    assert.match(html, /<button[^>]*class="menu-btn"[^>]*aria-expanded="false"[^>]*aria-controls="site-nav"/);
+  });
+
+  test(`${page}: has the basics of a complete page`, () => {
+    assert.match(html, /<html lang="en">/);
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
+    assert.match(html, /rel="icon" href="assets\/images\/favicon\.svg"/);
+    assert.match(html, /<main id="main">/);
+  });
+
+  test(`${page}: has no old wording and loads nothing from the internet`, () => {
+    assert.doesNotMatch(html, /—|Try it<|\[Member|noise-demo/);
+    assert.doesNotMatch(html.replaceAll('http://www.w3.org/2000/svg', ''), /https?:/);
+  });
+
+  test(`${page}: every local link and file exists`, () => {
+    for (const [, target] of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)) {
+      if (KNOWN_GAPS.includes(target)) continue;
+      const [file, id] = target.split('#');
+      assert.ok(existsSync(path.join(ROOT, file || page)), target);
+      if (id) assert.match(read(file || page), new RegExp(`id="${id}"`), target);
+    }
+  });
+
+  test(`${page}: ids are not repeated`, () => {
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(ids, [...new Set(ids)]);
+  });
+}
+
+test('every page has its own title and description', () => {
+  for (const pattern of [/<title>([^<]+)<\/title>/, /<meta name="description" content="([^"]+)"/]) {
+    const found = REBUILT.map((page) => (read(page).match(pattern) || [])[1]);
+    assert.ok(found.every(Boolean));
+    assert.equal(new Set(found).size, REBUILT.length);
+  }
+});
+
+/* ---------- Home ---------- */
+
+test('home names the team and explains the colours', () => {
+  const home = read('index.html');
+  const team = (home.match(/<ul class="team">[\s\S]*?<\/ul>/) || [''])[0];
+  assert.deepEqual([...team.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), ['Hanif', 'Xiyi', 'Nurzhaina']);
+  assert.match(home, /Blue-grey is the ping going out\. Coral is the echo coming back\./);
+});

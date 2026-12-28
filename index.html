@@ -6,179 +6,293 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How Robots Sense the World | 3AXIS Edu</title>
     <meta name="description" content="A robotics outreach project explaining robot sensors at three levels: junior school, high school and undergraduate.">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.className = 'js';</script>
     <script src="script.js" defer></script>
 </head>
 
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <svg class="visually-hidden" aria-hidden="true"><symbol id="robot" overflow="visible">
+    <path d="M84 -28L76 -54" stroke="#242B38" stroke-width="5" fill="none"/>
+    <circle cx="75" cy="-58" r="9" fill="#E9846A"/>
+    <rect x="72" y="36" width="24" height="30" fill="#242B38"/>
+    <path d="M112 78Q138 84 143 62" stroke="#242B38" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <circle cx="144" cy="58" r="10" fill="#E9846A"/>
+    <path d="M64 56H104A20 20 0 0 1 124 76V92A20 20 0 0 1 104 112H64A20 20 0 0 1 44 92V76A20 20 0 0 1 64 56Z" fill="#4A5A78"/>
+    <path d="M48 76Q22 80 18 104" stroke="#242B38" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <circle cx="18" cy="108" r="10" fill="#E9846A"/>
+    <circle cx="84" cy="127" r="25" fill="#242B38"/>
+    <circle cx="84" cy="127" r="26" fill="none" stroke="#242B38" stroke-width="6" stroke-dasharray="5.83"/>
+    <circle cx="84" cy="127" r="12.8" fill="#E9846A"/>
+    <circle cx="84" cy="127" r="4.6" fill="#FFFFFF"/>
+    <rect x="34" y="-32" width="116" height="80" rx="26" fill="#4A5A78"/>
+    <rect x="62" y="-16" width="88" height="48" rx="22" fill="#242B38"/>
+    <circle cx="88" cy="8" r="14" fill="#FFFFFF"/>
+    <circle cx="91.1" cy="8" r="6.7" fill="#242B38"/>
+    <circle cx="125" cy="8" r="14" fill="#FFFFFF"/>
+    <circle cx="128.1" cy="8" r="6.7" fill="#242B38"/>
+    <circle cx="36" cy="8" r="17" fill="#242B38"/>
+    <circle cx="36" cy="8" r="9" fill="#E9846A"/>
+    </symbol></svg>
 
     <header class="site-header">
-        <div class="wrap header-inner">
-            <a class="brand" href="index.html">
-                <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
-                3AXIS Edu
-            </a>
-            <nav aria-label="Main">
-                <ul>
-                    <li><a href="index.html" aria-current="page">Home</a></li>
-                    <li><a href="videos.html">Videos</a></li>
-                    <li><a href="interactive.html">Try it</a></li>
-                    <li><a href="reflection.html">Reflection</a></li>
-                </ul>
-            </nav>
-        </div>
+        <a class="brand" href="index.html">
+            <svg class="logo" viewBox="0 1 48 44" aria-hidden="true">
+            <path d="M24 29L24.0 13.5" stroke="#242B38" stroke-width="6.8"/>
+            <path d="M30.6 13.5L24.0 4.0L17.4 13.5Z" fill="#242B38" stroke="#242B38" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 29L37.4 36.8" stroke="#E9846A" stroke-width="6.8"/>
+            <path d="M34.1 42.5L45.7 41.5L40.7 31.0Z" fill="#E9846A" stroke="#E9846A" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 29L10.6 36.8" stroke="#4A5A78" stroke-width="6.8"/>
+            <path d="M7.3 31.0L2.3 41.5L13.9 42.5Z" fill="#4A5A78" stroke="#4A5A78" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="24" cy="29" r="6.6" fill="#242B38"/>
+            <circle cx="24" cy="29" r="2.5" fill="#FFFFFF"/>
+            </svg>
+            3AXIS Edu
+        </a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="videos.html">Videos</a></li>
+                <li><a href="interactive.html">Lab</a></li>
+                <li><a href="reflection.html">Reflection</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main id="main">
-        <section class="hero">
-            <div class="wrap hero-grid">
-                <div>
-                    <h1>How robots sense the world</h1>
-                    <p class="lead">One topic, explained three ways. Start with echoes and finish with sensor fusion, at the level that suits you.</p>
-                    <div class="hero-actions">
-                        <a href="videos.html" class="btn">Watch the videos</a>
-                        <a href="interactive.html" class="btn btn--outline">Try the sensor demo</a>
-                    </div>
-                    <p class="hero-meta">A robotics outreach project by group AXIS 3 for CSC4702/CCS4702 Robotic System Development, Semester 1 2026/2027.</p>
-                </div>
-
-                <figure class="hero-figure">
-                    <svg viewBox="0 0 420 280" role="img" aria-labelledby="hero-fig-title">
-                        <title id="hero-fig-title">A robot's ultrasonic sensor sends a sound ping towards a wall and hears the echo come back</title>
-                        <line class="svg-floor" x1="20" y1="252" x2="400" y2="252"/>
-                        <!-- robot -->
-                        <line x1="80" y1="130" x2="80" y2="104" stroke="#1f2a44" stroke-width="4"/>
-                        <circle cx="80" cy="98" r="8" fill="#c2410c"/>
-                        <rect class="svg-ink" x="36" y="128" width="132" height="98" rx="16"/>
-                        <rect class="svg-teal" x="150" y="146" width="42" height="64" rx="7"/>
-                        <circle cx="171" cy="163" r="11" fill="#faf7f2" stroke="#1f2a44" stroke-width="3"/>
-                        <circle cx="171" cy="193" r="11" fill="#faf7f2" stroke="#1f2a44" stroke-width="3"/>
-                        <circle cx="68" cy="234" r="18" fill="#1f2a44" stroke="#faf7f2" stroke-width="4"/>
-                        <circle cx="138" cy="234" r="18" fill="#1f2a44" stroke="#faf7f2" stroke-width="4"/>
-                        <!-- outgoing ping -->
-                        <path class="svg-ping" d="M215 158.7 A30 30 0 0 1 215 197.3"/>
-                        <path class="svg-ping" d="M238 139.4 A60 60 0 0 1 238 216.6"/>
-                        <path class="svg-ping" d="M261 120.1 A90 90 0 0 1 261 235.9"/>
-                        <text class="svg-label-strong" x="222" y="112">ping</text>
-                        <!-- echo -->
-                        <path class="svg-echo" d="M318.2 166.4 A18 18 0 0 0 318.2 189.6" stroke-dasharray="5 5"/>
-                        <path class="svg-echo" d="M304.4 154.9 A36 36 0 0 0 304.4 201.1" stroke-dasharray="5 5"/>
-                        <text class="svg-label-strong" x="290" y="232" style="fill:#0f766e">echo</text>
-                        <!-- wall -->
-                        <rect class="svg-wall" x="332" y="56" width="28" height="196"/>
-                        <text class="svg-label" x="326" y="46">wall</text>
-                    </svg>
-                    <figcaption>An ultrasonic sensor works like a bat: it sends out a sound and times the echo.</figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <section class="section section--surface" aria-labelledby="topic-title">
-            <div class="wrap overview-grid">
-                <div>
-                    <h2 id="topic-title">The topic: robot sensors</h2>
-                    <p>A sensor turns something in the world, such as light, sound, touch or distance, into a signal a robot's computer can read. Without sensors a robot cannot react. It would drive into walls and drop whatever it tries to pick up.</p>
-                    <p>We follow one sensor through all three levels: the <strong>ultrasonic distance sensor</strong>. It sends out a short burst of sound, too high for people to hear, then times how long the echo takes to come back.</p>
-                    <p>The question stays the same at every level (how far away is that wall?), but the answer gets deeper: from "listen for the echo", to "calculate it from the speed of sound", to "how sure can the robot be?".</p>
-                </div>
-
-                <div class="objectives">
-                    <h3>Project objectives</h3>
-                    <ol>
-                        <li>Explain what a sensor is and why robots need one, with no maths, for junior learners.</li>
-                        <li>Show how a robot works out distance from an echo using speed and time, for high school students.</li>
-                        <li>Introduce measurement noise, sensor fusion and localisation for undergraduate and professional audiences.</li>
-                        <li>Let visitors test the ideas themselves with a hands-on demo.</li>
-                    </ol>
+        <section class="hero two-col">
+            <h1>How robots sense the world</h1>
+            <div class="stack">
+                <p class="lead">A robot shouts, then listens for the echo. See that one idea explained three ways, from a clap at a wall to sensor fusion.</p>
+                <div class="btn-row">
+                    <a class="btn" href="interactive.html">Send a ping</a>
+                    <a class="btn btn--line" href="videos.html">Watch the videos</a>
                 </div>
             </div>
         </section>
 
-        <section class="section" aria-labelledby="levels-title">
-            <div class="wrap">
-                <h2 id="levels-title">Pick your level</h2>
-                <p class="section-intro">Each video builds on the one before. Start where you feel comfortable, or follow all three in order.</p>
+        <figure>
+            <svg class="only-wide" viewBox="0 0 1280 440" role="img" aria-label="A robot sends a sound wave to a wall, and the echo comes back in a second colour">
+            <defs><clipPath id="hero">
+            <rect x="296" y="0" width="824" height="406"/></clipPath></defs>
+            <g clip-path="url(#hero)" fill="none">
+            <g stroke="#4A5A78" class="ink-mix">
+            <path d="M343.1 130.6A65.6 65.6 0 0 1 343.1 207.8" stroke-width="16.3"/>
+            <path d="M409.4 82.4A147.6 147.6 0 0 1 409.4 256.0" stroke-width="15.5"/>
+            <path d="M475.8 34.2A229.6 229.6 0 0 1 475.8 304.2" stroke-width="14.6"/>
+            <path d="M542.1 -14.0A311.6 311.6 0 0 1 542.1 352.4" stroke-width="13.8"/>
+            <path d="M608.4 -62.2A393.6 393.6 0 0 1 608.4 400.6" stroke-width="13.0"/>
+            <path d="M674.8 -110.4A475.6 475.6 0 0 1 674.8 448.8" stroke-width="12.1"/>
+            <path d="M741.1 -158.5A557.6 557.6 0 0 1 741.1 496.9" stroke-width="11.3"/>
+            <path d="M807.4 -206.7A639.6 639.6 0 0 1 807.4 545.1" stroke-width="10.4"/>
+            <path d="M873.8 -254.9A721.6 721.6 0 0 1 873.8 593.3" stroke-width="9.6"/>
+            <path d="M940.1 -303.1A803.6 803.6 0 0 1 940.1 641.5" stroke-width="8.8"/></g>
+            <g stroke="#E9846A" class="ink-mix">
+            <path d="M1245.3 681.2A871.0 871.0 0 0 1 1245.3 -342.8" stroke-width="12.0"/>
+            <path d="M1179.0 729.4A953.0 953.0 0 0 1 1179.0 -391.0" stroke-width="11.4"/>
+            <path d="M1112.7 777.6A1035.0 1035.0 0 0 1 1112.7 -439.2" stroke-width="10.8"/>
+            <path d="M1046.3 825.8A1117.0 1117.0 0 0 1 1046.3 -487.4" stroke-width="10.2"/>
+            <path d="M980.0 874.0A1199.0 1199.0 0 0 1 980.0 -535.6" stroke-width="9.7"/>
+            <path d="M913.6 922.2A1281.0 1281.0 0 0 1 913.6 -583.8" stroke-width="9.1"/>
+            <path d="M847.3 970.4A1363.0 1363.0 0 0 1 847.3 -632.0" stroke-width="8.5"/>
+            <path d="M781.0 1018.5A1445.0 1445.0 0 0 1 781.0 -680.1" stroke-width="8.0"/>
+            <path d="M714.6 1066.7A1527.0 1527.0 0 0 1 714.6 -728.3" stroke-width="7.4"/>
+            <path d="M648.3 1114.9A1609.0 1609.0 0 0 1 648.3 -776.5" stroke-width="6.8"/></g></g>
+            <rect x="1120" y="0" width="160" height="406" fill="#E9846A"/>
+            <rect x="0" y="406" width="1280" height="34" fill="#F3F4F7"/>
+            <rect x="0" y="406" width="1280" height="5" fill="#242B38"/>
+            <use href="#robot" transform="translate(50.0 156.4) scale(1.6)"/>
+            </svg>
+            <svg class="only-narrow" viewBox="0 0 390 330" role="img" aria-label="A robot sends a sound wave to a wall, and the echo comes back in a second colour">
+            <defs><clipPath id="ph">
+            <rect x="128" y="0" width="212" height="296"/></clipPath></defs>
+            <g clip-path="url(#ph)" fill="none">
+            <g stroke="#4A5A78" class="ink-mix">
+            <path d="M143.9 168.3A30.4 30.4 0 0 1 143.9 210.6" stroke-width="9.3"/>
+            <path d="M171.2 141.9A68.4 68.4 0 0 1 171.2 237.0" stroke-width="8.4"/>
+            <path d="M198.5 115.5A106.4 106.4 0 0 1 198.5 263.4" stroke-width="7.6"/>
+            <path d="M225.9 89.1A144.4 144.4 0 0 1 225.9 289.7" stroke-width="6.7"/>
+            <path d="M253.2 62.7A182.4 182.4 0 0 1 253.2 316.1" stroke-width="5.8"/></g>
+            <g stroke="#E9846A" class="ink-mix">
+            <path d="M387.5 354.1A237.0 237.0 0 0 1 387.5 24.8" stroke-width="6.9"/>
+            <path d="M360.2 380.5A275.0 275.0 0 0 1 360.2 -1.6" stroke-width="6.3"/>
+            <path d="M332.8 406.9A313.0 313.0 0 0 1 332.8 -28.0" stroke-width="5.7"/>
+            <path d="M305.5 433.3A351.0 351.0 0 0 1 305.5 -54.4" stroke-width="5.1"/>
+            <path d="M278.2 459.7A389.0 389.0 0 0 1 278.2 -80.8" stroke-width="4.5"/></g></g>
+            <rect x="340" y="0" width="50" height="296" fill="#E9846A"/>
+            <rect x="0" y="296" width="390" height="34" fill="#F3F4F7"/>
+            <rect x="0" y="296" width="390" height="5" fill="#242B38"/>
+            <use href="#robot" transform="translate(14.0 183.7) scale(0.72)"/>
+            </svg>
+            <figcaption class="scene-caption">Blue-grey is the ping going out. Coral is the echo coming back. The colours mean the same thing on every page.</figcaption>
+        </figure>
 
-                <ol class="levels">
-                    <li>
-                        <a class="level-link" href="video1.html">
-                            <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/></svg>
-                            <div>
-                                <span class="level-tag">Level 1 · Junior school, ages 13 to 15</span>
-                                <h3>How do robots know what is around them?</h3>
-                                <p>Robot senses, and how a sensor can "hear" a wall with an echo.</p>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="level-link" href="video2.html">
-                            <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/></svg>
-                            <div>
-                                <span class="level-tag">Level 2 · High school and pre-university</span>
-                                <h3>How does a robot measure distance?</h3>
-                                <p>Time of flight, the speed of sound, and why we divide by two.</p>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="level-link" href="video3.html">
-                            <svg class="arcs" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="4"/><path d="M14.4 12.3 A10 10 0 0 1 14.4 27.7"/><path d="M18.9 6.9 A17 17 0 0 1 18.9 33.1"/><path d="M22.7 2.4 A23 23 0 0 1 22.7 37.6"/></svg>
-                            <div>
-                                <span class="level-tag">Level 3 · Undergraduate and professional</span>
-                                <h3>How can a robot trust a noisy sensor?</h3>
-                                <p>Noise models, sensor fusion, and how robots work out where they are.</p>
-                            </div>
-                        </a>
-                    </li>
+        <section class="levels" aria-labelledby="levels-title">
+            <div class="levels-head">
+                <h2 id="levels-title">Same robot, same wall, three depths</h2>
+                <p>Each level redraws the scene with more in it. Start where you are comfortable.</p>
+            </div>
+            <ul class="level-panels">
+                <li>
+                    <a class="level-panel tint-1" href="video1.html">
+                        <svg viewBox="0 0 420 250" aria-hidden="true">
+                        <path d="M212.5 66.6A62.0 62.0 0 0 1 212.5 146.3" stroke="#4A5A78" stroke-width="16" fill="none"/>
+                        <path d="M315.8 152.8A72.0 72.0 0 0 1 315.8 60.2" stroke="#E9846A" stroke-width="13" fill="none"/>
+                        <rect x="352" y="66" width="68" height="150" fill="#E9846A"/>
+                        <rect y="216" width="420" height="4" fill="#242B38"/>
+                        <use href="#robot" transform="translate(54.0 100.6) scale(0.74)"/>
+                        </svg>
+                        <span class="level-tag">Level 1, ages 13 to 15</span>
+                        <h3>How do robots know what is around them?</h3>
+                        <p>Hear the echo. No maths.</p>
+                    </a>
+                </li>
+                <li>
+                    <a class="level-panel tint-2" href="video2.html">
+                        <svg viewBox="0 0 420 250" aria-hidden="true">
+                        <path d="M191.0 91.5A30.0 30.0 0 0 1 191.0 121.5" stroke="#4A5A78" stroke-width="3.5" fill="none"/>
+                        <path d="M213.5 78.5A56.0 56.0 0 0 1 213.5 134.5" stroke="#4A5A78" stroke-width="3.5" fill="none"/>
+                        <path d="M236.0 65.5A82.0 82.0 0 0 1 236.0 147.5" stroke="#4A5A78" stroke-width="3.5" fill="none"/>
+                        <path d="M268.3 74.9A108.0 108.0 0 0 1 268.3 138.1" stroke="#4A5A78" stroke-width="3.5" fill="none"/>
+                        <path d="M293.1 67.3A134.0 134.0 0 0 1 293.1 145.7" stroke="#4A5A78" stroke-width="3.5" fill="none"/>
+                        <path d="M318.0 59.7A160.0 160.0 0 0 1 318.0 153.3" stroke="#4A5A78" stroke-width="3.5" fill="none"/>
+                        <path d="M342.9 52.1A186.0 186.0 0 0 1 342.9 160.9" stroke="#4A5A78" stroke-width="3.5" fill="none"/>
+                        <path d="M165 46H352M165 36V56M352 36V56" stroke="#242B38" stroke-width="2.5" fill="none"/>
+                        <text x="258" y="34" text-anchor="middle" fill="#242B38" style="font-family: var(--font-display); font-weight: 700; font-size: 30px">1.00 m</text>
+                        <rect x="352" y="66" width="68" height="150" fill="#E9846A"/>
+                        <rect y="216" width="420" height="4" fill="#242B38"/>
+                        <use href="#robot" transform="translate(54.0 100.6) scale(0.74)"/>
+                        </svg>
+                        <span class="level-tag">Level 2, high school</span>
+                        <h3>How does a robot measure distance?</h3>
+                        <p>Time the echo and turn it into metres.</p>
+                    </a>
+                </li>
+                <li>
+                    <a class="level-panel tint-3" href="video3.html">
+                        <svg viewBox="0 0 420 250" aria-hidden="true">
+                        <circle cx="327" cy="147" r="4.4" fill="#4A5A78"/>
+                        <circle cx="339" cy="123" r="4.4" fill="#E9846A"/>
+                        <circle cx="351" cy="198" r="4.4" fill="#4A5A78"/>
+                        <circle cx="337" cy="186" r="4.4" fill="#E9846A"/>
+                        <circle cx="328" cy="161" r="4.4" fill="#4A5A78"/>
+                        <circle cx="307" cy="135" r="4.4" fill="#E9846A"/>
+                        <circle cx="332" cy="129" r="4.4" fill="#4A5A78"/>
+                        <circle cx="337" cy="199" r="4.4" fill="#E9846A"/>
+                        <circle cx="349" cy="186" r="4.4" fill="#4A5A78"/>
+                        <circle cx="283" cy="127" r="4.4" fill="#E9846A"/>
+                        <circle cx="312" cy="180" r="4.4" fill="#4A5A78"/>
+                        <circle cx="361" cy="192" r="4.4" fill="#E9846A"/>
+                        <circle cx="334" cy="167" r="4.4" fill="#4A5A78"/>
+                        <circle cx="318" cy="174" r="4.4" fill="#E9846A"/>
+                        <circle cx="309" cy="154" r="4.4" fill="#4A5A78"/>
+                        <circle cx="325" cy="117" r="4.4" fill="#E9846A"/>
+                        <circle cx="376" cy="162" r="4.4" fill="#4A5A78"/>
+                        <circle cx="304" cy="137" r="4.4" fill="#E9846A"/>
+                        <circle cx="356" cy="194" r="4.4" fill="#4A5A78"/>
+                        <circle cx="307" cy="191" r="4.4" fill="#E9846A"/>
+                        <circle cx="298" cy="167" r="4.4" fill="#4A5A78"/>
+                        <circle cx="325" cy="150" r="4.4" fill="#E9846A"/>
+                        <circle cx="338" cy="188" r="4.4" fill="#4A5A78"/>
+                        <circle cx="346" cy="112" r="4.4" fill="#E9846A"/>
+                        <circle cx="362" cy="135" r="4.4" fill="#4A5A78"/>
+                        <circle cx="337" cy="160" r="4.4" fill="#E9846A"/>
+                        <circle cx="302" cy="206" r="4.4" fill="#4A5A78"/>
+                        <circle cx="330" cy="127" r="4.4" fill="#E9846A"/>
+                        <circle cx="310" cy="170" r="4.4" fill="#4A5A78"/>
+                        <circle cx="335" cy="135" r="4.4" fill="#E9846A"/>
+                        <circle cx="298" cy="139" r="4.4" fill="#4A5A78"/>
+                        <circle cx="361" cy="163" r="4.4" fill="#E9846A"/>
+                        <circle cx="336" cy="114" r="4.4" fill="#4A5A78"/>
+                        <circle cx="319" cy="130" r="4.4" fill="#E9846A"/>
+                        <circle cx="330" cy="131" r="4.4" fill="#4A5A78"/>
+                        <circle cx="289" cy="140" r="4.4" fill="#E9846A"/>
+                        <circle cx="339" cy="112" r="4.4" fill="#4A5A78"/>
+                        <circle cx="353" cy="176" r="4.4" fill="#E9846A"/>
+                        <circle cx="379" cy="180" r="4.4" fill="#4A5A78"/>
+                        <circle cx="285" cy="202" r="4.4" fill="#E9846A"/>
+                        <circle cx="348" cy="203" r="4.4" fill="#4A5A78"/>
+                        <circle cx="329" cy="184" r="4.4" fill="#E9846A"/>
+                        <circle cx="271" cy="169" r="4.4" fill="#4A5A78"/>
+                        <circle cx="361" cy="188" r="4.4" fill="#E9846A"/>
+                        <circle cx="321" cy="152" r="4.4" fill="#4A5A78"/>
+                        <circle cx="343" cy="121" r="4.4" fill="#E9846A"/>
+                        <circle cx="275" cy="140" r="4.4" fill="#4A5A78"/>
+                        <circle cx="373" cy="109" r="4.4" fill="#E9846A"/>
+                        <circle cx="342" cy="185" r="4.4" fill="#4A5A78"/>
+                        <circle cx="331" cy="144" r="4.4" fill="#E9846A"/>
+                        <circle cx="323" cy="204" r="4.4" fill="#4A5A78"/>
+                        <circle cx="338" cy="150" r="4.4" fill="#E9846A"/>
+                        <circle cx="328" cy="113" r="4.4" fill="#4A5A78"/>
+                        <circle cx="335" cy="125" r="4.4" fill="#E9846A"/>
+                        <circle cx="319" cy="112" r="4.4" fill="#4A5A78"/>
+                        <circle cx="312" cy="156" r="4.4" fill="#E9846A"/>
+                        <circle cx="327" cy="120" r="4.4" fill="#4A5A78"/>
+                        <circle cx="400" cy="160" r="4.4" fill="#E9846A"/>
+                        <circle cx="330" cy="205" r="4.4" fill="#4A5A78"/>
+                        <circle cx="299" cy="155" r="4.4" fill="#E9846A"/>
+                        <circle cx="327" cy="112" r="4.4" fill="#4A5A78"/>
+                        <circle cx="354" cy="149" r="4.4" fill="#E9846A"/>
+                        <circle cx="327" cy="189" r="4.4" fill="#4A5A78"/>
+                        <circle cx="383" cy="157" r="4.4" fill="#E9846A"/>
+                        <path d="M232 97.8L236 97.7L240 97.6L244 97.3L248 96.9L252 96.4L256 95.6L260 94.5L264 93.0L268 91.0L272 88.5L276 85.4L280 81.6L284 77.1L288 72.0L292 66.3L296 60.2L300 54.0L304 47.8L308 41.9L312 36.8L316 32.6L320 29.7L324 28.2L328 28.2L332 29.7L336 32.6L340 36.8L344 41.9L348 47.8L352 54.0L356 60.2L360 66.3L364 72.0L368 77.1L372 81.6L376 85.4L380 88.5L384 91.0L388 93.0L392 94.5L396 95.6L400 96.4L404 96.9L408 97.3L412 97.6L416 97.7" stroke="#242B38" stroke-width="3" fill="none"/>
+                        <path d="M326 28V216" stroke="#242B38" stroke-width="2" stroke-dasharray="5 6"/>
+                        <rect y="216" width="420" height="4" fill="#242B38"/>
+                        <use href="#robot" transform="translate(54.0 100.6) scale(0.74)"/>
+                        </svg>
+                        <span class="level-tag">Level 3, undergraduate</span>
+                        <h3>How can a robot trust a noisy sensor?</h3>
+                        <p>Treat every reading as a guess, then combine them.</p>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <div class="band band--tall two-col">
+            <section class="stack" aria-labelledby="topic-title">
+                <h2 id="topic-title">What a sensor does</h2>
+                <p>A sensor turns something in the world, such as light, sound, touch or distance, into a signal a robot's computer can read. Without sensors a robot cannot react. It would drive into walls and drop whatever it tries to pick up.</p>
+                <p>We follow one sensor through all three levels: the <strong>ultrasonic distance sensor</strong>. It sends out a short burst of sound, too high for people to hear, then times how long the echo takes to come back.</p>
+                <p>The question stays the same at every level (how far away is that wall?), but the answer gets deeper: from "listen for the echo", to "calculate it from the speed of sound", to "how sure can the robot be?".</p>
+            </section>
+
+            <section class="stack" aria-labelledby="objectives-title">
+                <h2 id="objectives-title">Project objectives</h2>
+                <ol class="spaced-list">
+                    <li>Explain what a sensor is and why robots need one, with no maths, for junior learners.</li>
+                    <li>Show how a robot works out distance from an echo using speed and time, for high school students.</li>
+                    <li>Introduce measurement noise, sensor fusion and localisation for undergraduate and professional audiences.</li>
+                    <li>Let visitors test the ideas themselves with a <span class="nowrap">hands-on</span> demo.</li>
                 </ol>
-            </div>
-        </section>
+            </section>
+        </div>
 
-        <section class="section section--surface" aria-labelledby="team-title">
-            <div class="wrap">
-                <h2 id="team-title">The team</h2>
-                <p class="course-info">Group AXIS 3 · CSC4702/CCS4702 Robotic System Development · Semester 1 2026/2027</p>
-
-                <!-- TODO: replace each placeholder with the real name and role.
-                     Add or remove <li> blocks so there is one per member (3 to 5).
-                     To use a photo instead of initials, replace the avatar <span> with:
-                     <img class="avatar" src="assets/images/name.jpg" alt="Photo of Name" width="72" height="72"> -->
-                <ul class="team-list">
-                    <li class="member">
-                        <span class="avatar" aria-hidden="true">M1</span>
-                        <h3><span class="placeholder">[Member 1 name]</span></h3>
-                        <p><span class="placeholder">[Role, e.g. Level 1 video]</span></p>
-                    </li>
-                    <li class="member">
-                        <span class="avatar" aria-hidden="true">M2</span>
-                        <h3><span class="placeholder">[Member 2 name]</span></h3>
-                        <p><span class="placeholder">[Role, e.g. Level 2 video]</span></p>
-                    </li>
-                    <li class="member">
-                        <span class="avatar" aria-hidden="true">M3</span>
-                        <h3><span class="placeholder">[Member 3 name]</span></h3>
-                        <p><span class="placeholder">[Role, e.g. Level 3 video]</span></p>
-                    </li>
-                    <li class="member">
-                        <span class="avatar" aria-hidden="true">M4</span>
-                        <h3><span class="placeholder">[Member 4 name]</span></h3>
-                        <p><span class="placeholder">[Role, e.g. website]</span></p>
-                    </li>
-                </ul>
-            </div>
+        <section class="band band--last stack" aria-labelledby="team-title">
+            <h2 id="team-title">The team</h2>
+            <p>Group AXIS 3, CSC4702/CCS4702 Robotic System Development, Semester 1 2026/2027</p>
+            <!-- TODO: replace each [Role] with what that person did, e.g. "Level 1 video". -->
+            <ul class="team">
+                <li>
+                    <h3>Hanif</h3>
+                    <p><span class="placeholder">[Role]</span></p>
+                </li>
+                <li>
+                    <h3>Xiyi</h3>
+                    <p><span class="placeholder">[Role]</span></p>
+                </li>
+                <li>
+                    <h3>Nurzhaina</h3>
+                    <p><span class="placeholder">[Role]</span></p>
+                </li>
+            </ul>
         </section>
     </main>
 
     <footer class="site-footer">
-        <div class="wrap footer-inner">
-            <p>3AXIS Edu · A CSC4702/CCS4702 group project, Semester 1 2026/2027</p>
-            <ul class="footer-links">
-                <li><a href="videos.html">Videos</a></li>
-                <li><a href="interactive.html">Try it</a></li>
-                <li><a href="reflection.html">Reflection</a></li>
-            </ul>
-        </div>
+        <p>3AXIS Edu. A CSC4702/CCS4702 group project, Semester 1 2026/2027.</p>
     </footer>
 </body>
 

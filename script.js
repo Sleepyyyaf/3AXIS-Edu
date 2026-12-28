@@ -22,6 +22,32 @@
     return el;
   }
 
+  /* ---------- Phone menu ---------- */
+
+  initMenu();
+
+  function initMenu() {
+    var button = document.querySelector('.menu-btn');
+    var nav = $('site-nav');
+    if (!button || !nav) return;
+
+    function setOpen(open) {
+      button.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+    }
+
+    button.addEventListener('click', function () {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+
   /* ---------- Missing video fallback ---------- */
 
   document.querySelectorAll('.video-frame video').forEach(function (video) {
@@ -299,7 +325,12 @@
 
     sigmaRange.addEventListener('input', function () {
       sigmaOut.textContent = sigmaRange.value + ' cm';
-      if (readings.length) render();
+      if (readings.length) {
+        // Old readings used the previous noise level, so they no longer match σ
+        readings = [];
+        render();
+        status.textContent = '';
+      }
     });
 
     takeOne.addEventListener('click', function () { take(1); });

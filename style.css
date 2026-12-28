@@ -245,19 +245,18 @@ summary {
 .tint-3 { background: var(--tint-3); }
 
 .two-col {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: 40px 72px;
 }
 
-.two-col > *,
-.stack > * {
+.two-col > * {
+  flex: 2 1 min(340px, 100%);
   min-width: 0;
 }
 
-@media (min-width: 760px) {
-  .two-col {
-    grid-template-columns: 3fr 2fr;
-  }
+.two-col > :first-child {
+  flex: 3 1 min(480px, 100%);
 }
 
 .stack {
@@ -293,6 +292,235 @@ summary {
   .only-narrow {
     display: block;
   }
+}
+
+/* Overlapping sound waves darken each other, like two inks */
+.ink-mix {
+  mix-blend-mode: multiply;
+}
+
+.lead {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.spaced-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.band--tall {
+  padding-top: 84px;
+  padding-bottom: 84px;
+}
+
+.band--last {
+  padding-top: 0;
+  padding-bottom: 84px;
+}
+
+/* ---------- Header and footer ---------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 14px var(--pad);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo {
+  width: 48px;
+  height: 44px;
+}
+
+#site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  padding: 0;
+  list-style: none;
+}
+
+/* The padding widens the touch area, and the margin keeps the text on the page edge */
+#site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 -10px;
+  padding: 0 10px;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 8px;
+}
+
+#site-nav a:hover {
+  text-decoration: underline 2px;
+}
+
+#site-nav a[aria-current] {
+  text-decoration: underline 4px;
+}
+
+.menu-btn {
+  display: none;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.menu-btn:hover {
+  background: var(--slate-dark);
+}
+
+/* Without JavaScript there is no .js class, so the links simply show */
+@media (max-width: 759px) {
+  .js .menu-btn {
+    display: block;
+  }
+
+  .js #site-nav {
+    display: none;
+    flex-basis: 100%;
+  }
+
+  .js #site-nav.is-open {
+    display: block;
+  }
+
+  .js #site-nav ul {
+    flex-direction: column;
+  }
+}
+
+.site-footer {
+  padding: 28px var(--pad);
+  background: var(--ink);
+  color: var(--white);
+  font-size: 1.0625rem;
+}
+
+/* ---------- Home ---------- */
+
+.hero {
+  align-items: flex-end;
+  gap: 28px 72px;
+  padding: 36px var(--pad);
+}
+
+.hero h1 {
+  font-size: clamp(2.875rem, 7vw, 5.75rem);
+  letter-spacing: -0.01em;
+  line-height: 0.94;
+}
+
+.hero .stack {
+  gap: 22px;
+}
+
+.scene-caption {
+  padding: 0 var(--pad) 26px;
+  background: var(--tint-3);
+}
+
+.levels {
+  padding-top: 84px;
+}
+
+.levels-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 64px;
+  padding: 0 var(--pad) 32px;
+}
+
+.levels-head h2 {
+  font-size: clamp(2.125rem, 4.4vw, 3.5rem);
+}
+
+.level-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  padding: 0;
+  list-style: none;
+}
+
+.level-panels li {
+  max-width: none;
+}
+
+.level-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 28px 20px 36px var(--pad);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* The drawing runs edge to edge, so the three floor lines join up */
+.level-panel svg {
+  width: calc(100% + 20px + var(--pad));
+  max-width: none;
+  margin: 0 -20px 14px calc(-1 * var(--pad));
+}
+
+.level-panel h3 {
+  font-size: clamp(1.5625rem, 2.4vw, 1.875rem);
+  font-weight: 800;
+}
+
+.level-panel:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Drawn inside the edge, so the next panel can't cover it */
+.level-panel:focus-visible {
+  outline-offset: -8px;
+}
+
+.level-tag {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 28px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.team li {
+  padding-top: 14px;
+  border-top: 3px solid var(--slate);
 }
 
 /* ---------- Motion preferences ---------- */
