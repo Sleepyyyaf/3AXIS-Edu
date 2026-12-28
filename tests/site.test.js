@@ -54,7 +54,7 @@ test('css follows the design rules', () => {
 
 /* ---------- Every rebuilt page ---------- */
 
-const REBUILT = ['index.html', 'videos.html'];
+const REBUILT = ['index.html', 'videos.html', 'video1.html', 'video2.html', 'video3.html'];
 const NAV = [['Home', 'index.html'], ['Videos', 'videos.html'], ['Lab', 'interactive.html'], ['Reflection', 'reflection.html']];
 // Not made yet, or handled by script.js instead of an id on the page
 const KNOWN_GAPS = ['assets/video1.mp4', 'assets/video2.mp4', 'assets/video3.mp4', 'interactive.html#echo', 'interactive.html#noise'];
@@ -124,5 +124,31 @@ test('each video in the gallery has its drawing, file and notes link', () => {
     assert.ok(page.includes(`poster="assets/images/poster${n}.svg"`), `poster ${n}`);
     assert.ok(page.includes(`src="assets/video${n}.mp4"`), `video ${n}`);
     assert.ok(linksIn(page).some(([text, href]) => text === `Read the Level ${n} notes` && href === `video${n}.html`), `notes ${n}`);
+  }
+});
+
+/* ---------- Level pages ---------- */
+
+test('level pages link to each other and mark the current one', () => {
+  for (const n of [1, 2, 3]) {
+    const levels = (read(`video${n}.html`).match(/<nav class="level-links"[\s\S]*?<\/nav>/) || [''])[0];
+    assert.deepEqual(linksIn(levels), [1, 2, 3].map((i) => [`Level ${i}`, `video${i}.html`]));
+    assert.ok(levels.includes(`<a href="video${n}.html" aria-current="page">`), `level ${n}`);
+  }
+});
+
+test('levels 2 and 3 ask a calculation, and level 1 has no maths', () => {
+  const [level1, level2, level3] = [1, 2, 3].map((n) => read(`video${n}.html`));
+  assert.doesNotMatch(level1, /data-question/);
+  assert.match(level2, /data-question="drive"/);
+  assert.match(level3, /data-question="readings"/);
+  assert.ok(level1.includes('interactive.html#echo') && level2.includes('interactive.html#echo'));
+  assert.ok(level3.includes('interactive.html#noise'));
+  for (const s of ['12 ms', '50 cm', '2.058', '1.56 m']) assert.ok(level2.includes(s), s);
+  for (const s of ['σ = 6 cm', '1.5 cm', '16 readings']) assert.ok(textOf(level3).includes(s), s);
+  for (const page of [level2, level3]) {
+    assert.match(page, /<label for="calc-answer">/);
+    // The working comes after the answer box, so phones don't show the answer first
+    assert.ok(page.indexOf('calc-answer') < page.indexOf('Show the working'));
   }
 });

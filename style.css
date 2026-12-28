@@ -590,6 +590,334 @@ summary {
   outline-offset: -3px;
 }
 
+/* ---------- Level pages ---------- */
+
+.level-hero {
+  padding: 12px var(--pad) 56px;
+}
+
+.level-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-bottom: 26px;
+  padding: 0;
+  list-style: none;
+}
+
+.level-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 8px;
+}
+
+.level-links a:hover {
+  text-decoration: underline 2px;
+}
+
+.level-links a[aria-current] {
+  text-decoration: underline 4px;
+}
+
+.level-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 32px 56px;
+}
+
+.level-top > .stack {
+  flex: 1 1 min(340px, 100%);
+}
+
+.level-top > .video-frame {
+  flex: 2 1 min(560px, 100%);
+}
+
+.picture {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 72px var(--pad);
+}
+
+.picture h2 {
+  font-size: clamp(2rem, 4vw, 3.125rem);
+  line-height: 1.02;
+}
+
+.picture h3 {
+  font-size: 1.5625rem;
+}
+
+/* Formulas wrap between their .nowrap parts, so phones never scroll sideways */
+.formula {
+  max-width: none;
+  font-family: var(--font-math);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.formula--mid {
+  font-size: clamp(1.5625rem, 3vw, 2.375rem);
+  line-height: 1.25;
+}
+
+.formula--big {
+  font-size: clamp(1.5625rem, 3.7vw, 2.875rem);
+  line-height: 1.25;
+}
+
+sub,
+sup {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+/* Level 1: two walls, with bars as long as the waiting time */
+.trips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 48px;
+}
+
+.trip {
+  display: flex;
+  flex: 1 1 min(400px, 100%);
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.trip-track {
+  margin: 12px 0;
+  background: var(--tint-3);
+}
+
+.trip-time {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.trip-time--near {
+  width: 29%;
+}
+
+.trip-time span {
+  min-width: 0;
+  padding: 14px 0;
+  background: var(--coral);
+}
+
+.trip-time span:first-child {
+  background: var(--slate);
+  color: var(--white);
+}
+
+/* Level 2: the trip out and the trip back */
+.two-way {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 2vw, 1.5rem);
+  font-weight: 700;
+}
+
+.two-way > div {
+  min-width: 0;
+  padding: 22px clamp(14px, 2vw, 28px);
+}
+
+.two-way-out {
+  background: var(--slate);
+  color: var(--white);
+}
+
+.two-way-back {
+  background: var(--coral);
+  text-align: right;
+}
+
+.two-way > .two-way-total {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  background: var(--ink);
+  color: var(--white);
+  text-align: center;
+}
+
+/* Level 3: three curves and what each one means */
+.curves {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px 56px;
+}
+
+.curves figure {
+  flex: 3 1 min(480px, 100%);
+  min-width: 0;
+}
+
+.curves figcaption {
+  margin-top: 4px;
+  font-size: 1.0625rem;
+  text-align: center;
+}
+
+.curve-scale {
+  position: relative;
+  height: 26px;
+  font-size: 1.0625rem;
+  line-height: 26px;
+}
+
+.curve-scale span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.curve-legend {
+  display: flex;
+  flex: 2 1 min(320px, 100%);
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.curve-legend li {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.curve-legend h3 {
+  margin-bottom: 4px;
+}
+
+.curve-key {
+  flex: none;
+  width: 58px;
+  height: 28px;
+}
+
+/* Notes, with the challenge and word list beside them */
+.notes {
+  gap: 48px 72px;
+  padding: 0 var(--pad) 64px;
+}
+
+.notes h2 {
+  font-size: clamp(1.875rem, 8.8vw, 2.375rem);
+}
+
+.notes > div,
+.notes > aside {
+  gap: 40px;
+}
+
+.key-idea {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.challenge {
+  gap: 14px;
+  padding: 30px;
+  border-radius: var(--radius);
+}
+
+.notes aside h2 {
+  font-size: 1.875rem;
+}
+
+.word-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.word-list dt {
+  font-weight: 700;
+}
+
+/* A question to work out. script.js checks the answer. */
+.calc {
+  gap: 32px 72px;
+  margin: 0 var(--pad) 72px;
+  padding-top: 36px;
+  border-top: 5px solid var(--ink);
+}
+
+.calc h2,
+.try-band h2 {
+  font-size: clamp(1.875rem, 8.8vw, 2.375rem);
+}
+
+.calc-work {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calc-work label,
+.calc-unit,
+.calc-result {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Checking needs JavaScript. Without it the question and the working still show. */
+.calc-entry,
+.calc-result {
+  display: none;
+}
+
+.js .calc-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Two lines are reserved so the page does not jump when a message appears */
+.js .calc-result {
+  display: block;
+  min-height: 3em;
+}
+
+.calc-entry input {
+  width: 130px;
+  height: 54px;
+  padding: 0 16px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.try-band {
+  align-items: center;
+  gap: 28px 72px;
+}
+
 /* ---------- Motion preferences ---------- */
 
 @media (prefers-reduced-motion: reduce) {
