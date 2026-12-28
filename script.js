@@ -1,6 +1,7 @@
 /*
   3AXIS Edu scripts
   - Shows the level's drawing and "Video coming soon" when a video file is missing.
+  - Runs the phone menu and checks the "Work it out" answers.
   - Runs the two demos on interactive.html.
   No libraries, so everything works offline.
 */
@@ -45,6 +46,27 @@
         setOpen(false);
         button.focus();
       }
+    });
+  }
+
+  /* ---------- "Work it out" questions ---------- */
+
+  document.querySelectorAll('.calc').forEach(initQuestion);
+
+  function initQuestion(section) {
+    var input = section.querySelector('#calc-answer');
+    var result = section.querySelector('#calc-result');
+
+    function check() {
+      result.textContent = window.Axis3.checkAnswer(section.dataset.question, input.value);
+    }
+
+    section.querySelector('.calc-check').addEventListener('click', check);
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') check();
+    });
+    input.addEventListener('input', function () {
+      result.textContent = '';
     });
   }
 

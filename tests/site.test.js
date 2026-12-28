@@ -152,3 +152,9 @@ test('levels 2 and 3 ask a calculation, and level 1 has no maths', () => {
     assert.ok(page.indexOf('calc-answer') < page.indexOf('Show the working'));
   }
 });
+
+test('every page loads the sums before the page script', () => {
+  for (const page of REBUILT) {
+    assert.match(read(page), /<script src="logic\.js" defer><\/script>\s*<script src="script\.js" defer><\/script>/, page);
+  }
+});
