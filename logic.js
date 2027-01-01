@@ -1,5 +1,5 @@
 /*
-  3AXIS Edu sums: no page access, so tests/logic.test.js can check them in Node.
+  3AXIS Edu sums: no page access, so they can be checked in Node.
   script.js uses them as window.Axis3.
 */
 

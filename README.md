@@ -4,18 +4,16 @@ Educational robotics website for CCS4702-2 Robotic System Development by group A
 
 ## Open the site
 
-Double-click `index.html`. Everything it needs is in this folder, so it works without the internet.
+Double-click `index.html`. Everything except the videos works without the internet.
 
-## Add the videos
+## The videos
 
-Save them as `assets/video1.mp4`, `assets/video2.mp4` and `assets/video3.mp4`. Until then each page shows its drawing with "Video coming soon".
+They are on YouTube and must be set to Public or Unlisted there. To change one, replace the ID after `/embed/` in both `videos.html` and that level's page.
 
-## Run the checks
-
-You need Node.js. There is nothing to install.
+YouTube's player only works when the site is on a web server. If you double-click the pages instead, each video becomes a drawing that links to YouTube. To see the players on your own computer, run this and open http://localhost:8000:
 
 ```bash
-node --test tests/*.test.js
+python3 -m http.server
 ```
 
 ## Where things are
@@ -25,6 +23,5 @@ node --test tests/*.test.js
 | `*.html` | The seven pages |
 | `style.css` | All colours, fonts and layout |
 | `logic.js` | The lab sums and answer checking |
-| `script.js` | The menu, missing videos, answer boxes and the lab |
+| `script.js` | The menu, video links, answer boxes and the lab |
 | `assets/fonts/` | The fonts, with their licences |
-| `docs/superpowers/` | The design, the build plan and the mockups |

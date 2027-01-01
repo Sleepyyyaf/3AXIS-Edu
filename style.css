@@ -82,7 +82,7 @@ body {
 
 img,
 svg,
-video {
+iframe {
   display: block;
   max-width: 100%;
 }
@@ -572,7 +572,7 @@ summary {
   background: var(--white);
 }
 
-.video-frame video,
+.video-frame iframe,
 .video-frame img {
   width: 100%;
   height: auto;
@@ -580,18 +580,23 @@ summary {
   border-radius: var(--radius);
 }
 
-.video-frame video {
+.video-frame iframe {
+  border: 0;
   background: var(--ink);
 }
 
-/* The drawing sits on top of the "Video coming soon" strip */
+/* The drawing sits on top of the "Watch on YouTube" strip */
 .video-frame img {
   border-radius: var(--radius) var(--radius) 0 0;
 }
 
-/* Shown by script.js under the drawing when a video file is missing */
-.video-missing {
-  max-width: none;
+/* Made by script.js when the page is opened as a file */
+.video-link {
+  display: block;
+}
+
+.video-link span {
+  display: block;
   padding: 10px 18px;
   border-radius: 0 0 var(--radius) var(--radius);
   background: var(--ink);
@@ -1101,6 +1106,11 @@ html:not(.js) .lab-switch {
 /* Wide enough for both labels, so the button doesn't jump during a ping */
 #ping-btn {
   min-width: 176px;
+}
+
+/* The same for "Start auto ping" and "Stop auto ping" */
+#auto-btn {
+  min-width: 196px;
 }
 
 .lab-result {

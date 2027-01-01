@@ -1,9 +1,9 @@
 /*
   3AXIS Edu scripts
-  - Shows the level's drawing and "Video coming soon" when a video file is missing.
+  - Links to YouTube from the level's drawing when a page is opened as a file.
   - Runs the phone menu and checks the "Work it out" answers.
   - Runs the two experiments on interactive.html. The sums are in logic.js.
-  No libraries, so everything works offline.
+  No libraries, so everything except the videos works offline.
 */
 (function () {
   'use strict';
@@ -59,37 +59,29 @@
     });
   }
 
-  /* ---------- Missing video fallback ---------- */
+  /* ---------- Videos without a web server ---------- */
 
-  document.querySelectorAll('.video-frame video').forEach(function (video) {
-    var source = video.querySelector('source');
-    if (!source) return;
-
-    var replaced = false;
-
-    function showMissing() {
-      if (replaced) return;
-      replaced = true;
+  // YouTube's player shows an error on pages opened as files (file://),
+  // so there the level's drawing links to the video instead.
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('.video-frame iframe').forEach(function (player) {
+      var link = document.createElement('a');
+      link.className = 'video-link';
+      link.href = 'https://www.youtube.com/watch?v=' + player.src.split('/embed/')[1];
 
       var picture = document.createElement('img');
-      picture.src = video.getAttribute('poster');
-      picture.alt = '';
-      picture.width = video.width;
-      picture.height = video.height;
+      picture.src = player.dataset.poster;
+      picture.alt = player.title;
+      picture.width = player.width;
+      picture.height = player.height;
 
-      var note = document.createElement('p');
-      note.className = 'video-missing';
-      note.setAttribute('role', 'status');
-      note.textContent = 'Video coming soon';
+      var label = document.createElement('span');
+      label.textContent = 'Watch on YouTube';
 
-      video.replaceWith(picture, note);
-    }
-
-    source.addEventListener('error', showMissing);
-    if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
-      showMissing();
-    }
-  });
+      link.append(picture, label);
+      player.replaceWith(link);
+    });
+  }
 
   /* ---------- The Lab ---------- */
 
@@ -100,6 +92,8 @@
     var Y = 193.6; // height of the robot's eyes, where the sound travels
     var FLOOR = 386;
     var MARKS = [-40, -20, 0, 20, 40];
+    var AUTO_PAUSE = 2000; // ms between auto pings, long enough to read the result
+    var AUTO_SETTLE = 400; // ms after the wall stops moving before the next auto ping
 
     var narrow = window.matchMedia('(max-width: 899px)');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -109,10 +103,13 @@
     var status = $('lab-status');
     var frameId = 0;
     var statusTimer = 0;
+    var autoTimer = 0;
+    var spokenCm = null; // the last distance auto ping read out
 
     // p is the progress of a ping from 0 to 1, or null when nothing moves.
     // intro marks the ping that plays by itself and locks nothing.
-    var state = { lab: 1, cm: 100, sigma: 8, readings: [], p: null, intro: false };
+    // auto is true while pings repeat. The controls stay open so the wall can move.
+    var state = { lab: 1, cm: 100, sigma: 8, readings: [], p: null, intro: false, auto: false };
 
     /* ----- Small helpers ----- */
 
@@ -142,7 +139,7 @@
     }
 
     function locked() {
-      return state.p !== null && !state.intro;
+      return state.p !== null && !state.intro && !state.auto;
     }
 
     /* ----- Shapes ----- */
@@ -202,9 +199,11 @@
       setText('ping-btn', lock ? 'Listening' : 'Send a ping');
       $('clear-readings').disabled = state.readings.length === 0;
       radios.concat(dist, $('ping-btn')).forEach(function (el) {
-        if (lock) el.setAttribute('aria-disabled', 'true');
+        if (lock || (state.auto && el === $('ping-btn'))) el.setAttribute('aria-disabled', 'true');
         else el.removeAttribute('aria-disabled');
       });
+      setText('auto-btn', state.auto ? 'Stop auto ping' : 'Start auto ping');
+      $('auto-btn').hidden = reduceMotion.matches; // nothing would move, so nothing to repeat
     }
 
     function drawScene(geo, noise) {
@@ -364,14 +363,52 @@
           frameId = requestAnimationFrame(frame);
         } else {
           stopPing();
-          if (!intro) announceResult();
+          if (state.auto) nextAuto();
+          else if (!intro) announceResult();
         }
         render();
       });
     }
 
     $('ping-btn').addEventListener('click', function () {
-      if (!locked()) ping(false);
+      if (!locked() && !state.auto) ping(false);
+    });
+
+    /* ----- Auto ping ----- */
+
+    function queueAuto(wait) {
+      clearTimeout(autoTimer);
+      autoTimer = setTimeout(function () { ping(false); }, wait);
+    }
+
+    // Reads out a result only when the distance is new, so it doesn't repeat itself
+    function nextAuto() {
+      if (state.cm !== spokenCm) announceResult();
+      spokenCm = state.cm;
+      queueAuto(AUTO_PAUSE);
+    }
+
+    function stopAuto() {
+      clearTimeout(autoTimer);
+      state.auto = false;
+    }
+
+    $('auto-btn').addEventListener('click', function () {
+      if (state.auto) {
+        stopAuto();
+        stopPing();
+        render();
+      } else {
+        state.auto = true;
+        spokenCm = null;
+        ping(false);
+      }
+    });
+
+    reduceMotion.addEventListener('change', function () {
+      stopAuto();
+      stopPing();
+      render();
     });
 
     /* ----- Sliders and lab switch ----- */
@@ -389,6 +426,7 @@
       }
       stopPing();
       state.cm = Number(dist.value);
+      if (state.auto) queueAuto(AUTO_SETTLE);
       clearOldReadings();
       render();
     });
@@ -400,6 +438,7 @@
     });
 
     function openLab(number) {
+      stopAuto();
       stopPing();
       state.lab = number;
       announce('');
