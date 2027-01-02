@@ -283,11 +283,6 @@ summary {
   white-space: nowrap;
 }
 
-/* Text the team still has to write */
-.placeholder {
-  border-bottom: 2px dashed var(--slate);
-}
-
 .only-narrow {
   display: none;
 }
@@ -512,6 +507,112 @@ summary {
   outline-offset: -8px;
 }
 
+/* Opens under the three levels. The arrow points up while it is open. */
+.compare {
+  padding: 28px var(--pad) 0;
+}
+
+.compare summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 8px 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.2;
+  text-align: center;
+  list-style: none;
+}
+
+.compare summary::-webkit-details-marker {
+  display: none;
+}
+
+.compare summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.compare summary svg {
+  width: 24px;
+  height: 14px;
+}
+
+.compare[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.compare table {
+  margin-top: 28px;
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.compare th,
+.compare td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--slate);
+  line-height: 1.45;
+  vertical-align: top;
+}
+
+.compare thead th {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+}
+
+.compare th[scope="row"] {
+  padding-left: 0;
+}
+
+@media (max-width: 759px) {
+  .compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .compare table,
+  .compare tbody,
+  .compare tr,
+  .compare tbody th,
+  .compare td {
+    display: block;
+  }
+
+  .compare tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--slate);
+  }
+
+  .compare tbody th {
+    padding: 0 0 6px;
+    border: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  .compare td {
+    padding: 3px 0 3px 76px;
+    border: 0;
+  }
+
+  .compare td::before {
+    content: attr(data-level);
+    display: inline-block;
+    width: 76px;
+    margin-left: -76px;
+    font-weight: 700;
+  }
+}
+
 .level-tag {
   font-size: 1.0625rem;
   font-weight: 700;
@@ -549,8 +650,12 @@ summary {
   list-style: none;
 }
 
+/* The video sits above its text, both in one centred column */
 .gallery-item {
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 880px);
+  justify-content: center;
+  gap: 28px;
   max-width: none;
 }
 
@@ -867,63 +972,146 @@ sup {
   font-weight: 700;
 }
 
-/* A question to work out. script.js checks the answer. */
-.calc {
-  gap: 32px 72px;
-  margin: 0 var(--pad) 72px;
-  padding-top: 36px;
-  border-top: 5px solid var(--ink);
+/* One card, in the level's tint, that holds the whole quiz. script.js shows one question at a time. */
+.quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(880px, 100% - 2 * var(--pad));
+  margin: 0 auto 72px;
+  padding: clamp(22px, 5vw, 48px);
+  border-radius: var(--radius);
 }
 
-.calc h2,
-.try-band h2 {
-  font-size: clamp(1.875rem, 8.8vw, 2.375rem);
+.quiz-intro h2 {
+  font-size: 1.5rem;
 }
 
-.calc-work {
+.quiz-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+.quiz-bar {
+  display: flex;
+  gap: 6px;
+  margin-top: -8px;
+}
+
+.quiz-bar span {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: rgb(74 90 120 / 25%); /* faint slate */
+}
+
+.quiz-bar span[data-on] {
+  background: var(--slate);
+}
+
+.quiz-question,
+.quiz-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.quiz-question h3,
+.quiz-end h3 {
+  margin-top: 12px;
+  font-size: clamp(1.5rem, 3.4vw, 2.125rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Keyboard focus lands on the heading after Next, but it isn't a control */
+.quiz h3:focus {
+  outline: none;
+}
+
+.quiz-options {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  align-self: stretch;
+  padding: 0;
+  counter-reset: option;
+  list-style: none;
 }
 
-.calc-work label,
-.calc-unit,
-.calc-result {
-  font-size: 1.1875rem;
-  font-weight: 700;
-  line-height: 1.5;
+.quiz-options li {
+  counter-increment: option;
 }
 
-/* Checking needs JavaScript. Without it the question and the working still show. */
-.calc-entry,
-.calc-result {
-  display: none;
-}
-
-.js .calc-entry {
+.quiz-option {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-}
-
-/* Two lines are reserved so the page does not jump when a message appears */
-.js .calc-result {
-  display: block;
-  min-height: 3em;
-}
-
-.calc-entry input {
-  width: 130px;
-  height: 54px;
-  padding: 0 16px;
+  gap: 16px;
+  width: 100%;
+  min-height: 62px;
+  padding: 12px 18px;
   border: 2px solid var(--ink);
   border-radius: var(--radius);
   background: var(--white);
   color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1.5rem;
+  font: inherit;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.quiz-option::before {
+  content: counter(option);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--slate);
+  color: var(--white);
+  font-size: 1rem;
   font-weight: 700;
+}
+
+.quiz-option:not([aria-disabled]):hover {
+  background: var(--tint-2);
+}
+
+/* The message below says right or wrong too, so colour is never the only sign */
+.quiz-option[data-mark="right"] {
+  border-color: var(--slate);
+  background: var(--slate);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.quiz-option[data-mark="right"]::before {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.quiz-option[data-mark="wrong"] {
+  background: var(--coral);
+}
+
+.quiz-option[data-mark="wrong"]::before {
+  background: var(--ink);
+}
+
+.quiz-result {
+  font-weight: 700;
+}
+
+/* Takes no space, but stays on the page so screen readers hear it change */
+.quiz-result:empty {
+  margin-top: -18px;
+}
+
+.try-band h2 {
+  font-size: clamp(1.875rem, 8.8vw, 2.375rem);
 }
 
 .try-band {
@@ -1141,6 +1329,92 @@ html:not(.js) .lab-switch {
   }
 }
 
+/* Lab 2: every reading in order, with the average after each one */
+.chart {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  max-width: 720px;
+}
+
+.chart h2 {
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.chart > svg {
+  width: 100%;
+  height: auto;
+  background: var(--white);
+  touch-action: pan-y;
+}
+
+/* While the chart shows, the result is one line and sits under the controls */
+.lab-panel:has(.chart:not([hidden])) .result-big {
+  font-size: 2.25rem;
+}
+
+.lab-panel:has(.chart:not([hidden])) .result-say {
+  min-height: 3em;
+}
+
+/* Two lines on phones, so the chart below doesn't jump */
+@media (max-width: 599px) {
+  .lab-panel:has(.chart:not([hidden])) .result-big {
+    min-height: 2em;
+  }
+}
+
+@media (min-width: 1000px) {
+  .lab-panel:has(.chart:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(54%, 720px);
+    grid-template-rows: auto 1fr;
+  }
+
+  .lab-panel .chart {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+}
+
+.chart-say {
+  font-weight: 700;
+}
+
+.chart-rows text {
+  text-anchor: end;
+}
+
+.chart-axis {
+  max-width: none;
+  text-align: center;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  padding: 0;
+  font-size: 1rem;
+  list-style: none;
+}
+
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-legend svg {
+  flex: none;
+  width: 34px;
+  height: 16px;
+}
+
 .lab-about {
   display: flex;
   flex-wrap: wrap;
@@ -1195,74 +1469,96 @@ html:not(.js) .lab-switch {
   height: auto;
 }
 
-/* Heading on the left, text on the right */
-.reading,
-.credits {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 64px;
-  padding: 0 var(--pad) 64px;
+/* One grid for every section: heading on the left, text on the right */
+.reading {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 28px 64px;
+  padding: 80px var(--pad);
+  font-size: 1.3125rem;
 }
 
-.reading--first {
-  padding-top: 64px;
+.reading h2 {
+  font-size: clamp(2.125rem, 3.6vw, 3rem);
+  line-height: 1.1;
 }
 
-.reading > *,
-.credits > * {
-  flex: 3 1 min(480px, 100%);
-  min-width: 0;
+.reflection-head .lead {
+  font-size: 1.5rem;
 }
 
-.reading > :first-child,
-.credits > :first-child {
-  flex: 2 1 min(320px, 100%);
+/* Larger side margins on wide screens, so the page sits in the middle */
+@media (min-width: 1000px) {
+  .reflection-head,
+  .reading {
+    --pad: max(8vw, (100vw - 1400px) / 2);
+  }
 }
 
-.reading h2,
-.credits h2 {
-  font-size: clamp(1.875rem, 8.8vw, 2.375rem);
-}
-
+/* Uses the whole width, under the heading and the text */
 .audiences {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
-  margin-top: -28px;
-  padding: 0 var(--pad) 72px;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 40px;
+  margin-top: 20px;
 }
 
 .audience {
-  padding: 30px 28px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 2px solid var(--slate);
 }
 
 .audience h3 {
-  margin-bottom: 18px;
-  font-size: 1.6875rem;
+  font-size: 1.75rem;
   font-weight: 800;
 }
 
-.audience dl {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.audience dt {
-  font-weight: 700;
-}
-
-.credits {
-  gap: 44px 64px;
-  padding-top: 56px;
-  padding-bottom: 56px;
-}
-
-.plain-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.members {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 20px 40px;
+  margin-top: 8px;
   padding: 0;
   list-style: none;
+}
+
+.members li {
+  padding-top: 14px;
+  border-top: 2px solid var(--slate);
+}
+
+.members strong {
+  display: block;
+}
+
+/* Lines the numbers up with the text above */
+.references {
+  padding-left: 1.3em;
+}
+
+@media (max-width: 999px) {
+  .reading,
+  .audiences {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reading {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    font-size: 1.25rem;
+  }
+
+  .reading h2 {
+    font-size: clamp(1.875rem, 8.8vw, 2.625rem);
+  }
+
+  .reflection-head .lead {
+    font-size: 1.375rem;
+  }
 }
 
 /* ---------- Motion preferences ---------- */

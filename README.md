@@ -22,6 +22,6 @@ python3 -m http.server
 |---|---|
 | `*.html` | The seven pages |
 | `style.css` | All colours, fonts and layout |
-| `logic.js` | The lab sums and answer checking |
-| `script.js` | The menu, video links, answer boxes and the lab |
+| `logic.js` | The lab sums |
+| `script.js` | The menu, video links, questions and the lab |
 | `assets/fonts/` | The fonts, with their licences |

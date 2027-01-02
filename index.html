@@ -67,7 +67,7 @@
         <section class="hero two-col">
             <h1>How robots sense the world</h1>
             <div class="stack">
-                <p class="lead">A robot shouts, then listens for the echo. See that one idea explained three ways, from a clap at a wall to sensor fusion.</p>
+                <p class="lead">A robot shouts, then listens for the echo. See that idea grow over three levels, from a clap at a wall to sensor fusion.</p>
                 <div class="btn-row">
                     <a class="btn" href="interactive.html">Send a ping</a>
                     <a class="btn btn--line" href="videos.html">Watch the videos</a>
@@ -250,14 +250,75 @@
                     </a>
                 </li>
             </ul>
+            <details class="compare">
+                <summary>
+                    Compare the three videos
+                    <svg viewBox="0 0 24 14" aria-hidden="true"><path d="M3 3L12 11L21 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </summary>
+                <!-- On phones each row becomes a small list. The roles keep it a table for screen readers. -->
+                <table role="table" aria-label="Compare the three videos">
+                    <thead role="rowgroup">
+                        <tr role="row">
+                            <td role="cell"></td>
+                            <th role="columnheader" scope="col" class="tint-1">Level 1</th>
+                            <th role="columnheader" scope="col" class="tint-2">Level 2</th>
+                            <th role="columnheader" scope="col" class="tint-3">Level 3</th>
+                        </tr>
+                    </thead>
+                    <tbody role="rowgroup">
+                        <tr role="row">
+                            <th role="rowheader" scope="row">Made for</th>
+                            <td role="cell" data-level="Level 1">Ages 13 to 15</td>
+                            <td role="cell" data-level="Level 2">High school students</td>
+                            <td role="cell" data-level="Level 3">Undergraduates and engineers</td>
+                        </tr>
+                        <tr role="row">
+                            <th role="rowheader" scope="row">Length</th>
+                            <td role="cell" data-level="Level 1">5&nbsp;min 18&nbsp;s</td>
+                            <td role="cell" data-level="Level 2">4&nbsp;min 21&nbsp;s</td>
+                            <td role="cell" data-level="Level 3">6&nbsp;min 3&nbsp;s</td>
+                        </tr>
+                        <tr role="row">
+                            <th role="rowheader" scope="row">Main question</th>
+                            <td role="cell" data-level="Level 1">How does a robot notice what is around it?</td>
+                            <td role="cell" data-level="Level 2">How far away is the wall?</td>
+                            <td role="cell" data-level="Level 3">Where am I, and how sure can I be?</td>
+                        </tr>
+                        <tr role="row">
+                            <th role="rowheader" scope="row">Sensors</th>
+                            <td role="cell" data-level="Level 1">Ultrasonic, light, touch and balance</td>
+                            <td role="cell" data-level="Level 2">Ultrasonic and light</td>
+                            <td role="cell" data-level="Level 3">Motion sensor (IMU), GPS and LiDAR</td>
+                        </tr>
+                        <tr role="row">
+                            <th role="rowheader" scope="row">Maths</th>
+                            <td role="cell" data-level="Level 1">None</td>
+                            <td role="cell" data-level="Level 2"><span class="nowrap">d = (v × t) ÷ 2</span> and Ohm's law</td>
+                            <td role="cell" data-level="Level 3">Gaussian noise, variance and the Kalman filter</td>
+                        </tr>
+                        <tr role="row">
+                            <th role="rowheader" scope="row">How it explains</th>
+                            <td role="cell" data-level="Level 1">A cartoon story with everyday comparisons</td>
+                            <td role="cell" data-level="Level 2">Drawings and a worked example</td>
+                            <td role="cell" data-level="Level 3">Diagrams and a computer simulation</td>
+                        </tr>
+                        <tr role="row">
+                            <th role="rowheader" scope="row">Try it after</th>
+                            <td role="cell" data-level="Level 1"><a href="interactive.html#echo">Lab 1: Time an echo</a></td>
+                            <td role="cell" data-level="Level 2"><a href="interactive.html#echo">Lab 1: Time an echo</a></td>
+                            <td role="cell" data-level="Level 3"><a href="interactive.html#noise">Lab 2: Average the noise</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </details>
         </section>
 
         <div class="band band--tall two-col">
             <section class="stack" aria-labelledby="topic-title">
                 <h2 id="topic-title">What a sensor does</h2>
                 <p>A sensor turns something in the world, such as light, sound, touch or distance, into a signal a robot's computer can read. Without sensors a robot cannot react. It would drive into walls and drop whatever it tries to pick up.</p>
-                <p>We follow one sensor through all three levels: the <strong>ultrasonic distance sensor</strong>. It sends out a short burst of sound, too high for people to hear, then times how long the echo takes to come back.</p>
-                <p>The question stays the same at every level (how far away is that wall?), but the answer gets deeper: from "listen for the echo", to "calculate it from the speed of sound", to "how sure can the robot be?".</p>
+                <p>Our main example is the <strong>ultrasonic distance sensor</strong>. It sends out a short burst of sound, too high for people to hear, then times how long the echo takes to come back.</p>
+                <p>Level 1 listens for the echo, and Level 2 turns it into a distance. Level 3 adds motion sensors, GPS and LiDAR, and asks a harder question: how sure can a robot be of where it is?</p>
             </section>
 
             <section class="stack" aria-labelledby="objectives-title">
@@ -273,27 +334,26 @@
 
         <section class="band band--last stack" aria-labelledby="team-title">
             <h2 id="team-title">The team</h2>
-            <p>Group AXIS 3, CSC4702/CCS4702 Robotic System Development, Semester 1 2026/2027</p>
-            <!-- TODO: replace each [Role] with what that person did, e.g. "Level 1 video". -->
+            <p>Group AXIS 3, CCS4702 Robotic System Development, Semester 1 2026/2027</p>
             <ul class="team">
                 <li>
                     <h3>Musthafa Hanif Haidar</h3>
-                    <p><span class="placeholder">226941</span></p>
+                    <p>226941</p>
                 </li>
                 <li>
                     <h3>Luo Xiyi</h3>
-                    <p><span class="placeholder">231164</span></p>
+                    <p>231164</p>
                 </li>
                 <li>
                     <h3>Baibekova Nurzhaina</h3>
-                    <p><span class="placeholder">ES06319</span></p>
+                    <p>ES06319</p>
                 </li>
             </ul>
         </section>
     </main>
 
     <footer class="site-footer">
-        <p>3AXIS Edu. A CSC4702/CCS4702 group project, Semester 1 2026/2027.</p>
+        <p>3AXIS Edu. A CCS4702 group project, Semester 1 2026/2027.</p>
     </footer>
 </body>
 

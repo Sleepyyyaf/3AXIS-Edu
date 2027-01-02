@@ -159,6 +159,39 @@
                 <p id="result-big" class="result-big">1.00&nbsp;m away</p>
                 <p id="result-say" class="result-say">The echo took 5.83&nbsp;ms. Halve that, because the sound went there and back: 343 × 0.00583 ÷ 2 = 1.00&nbsp;m.</p>
             </div>
+            <section class="chart" data-lab="2" aria-labelledby="chart-title" hidden>
+                <h2 id="chart-title">Reading chart</h2>
+                <p id="chart-say" class="chart-say"></p>
+                <svg id="chart" viewBox="0 0 1152 360" role="img" aria-label="Chart of each reading and the average so far">
+                    <path id="chart-grid" stroke="#242B38" stroke-opacity="0.15" stroke-width="2"/>
+                    <path id="chart-wall" stroke="#242B38" stroke-width="3" stroke-dasharray="7 6"/>
+                    <path id="chart-dots" class="ink-mix" fill="#4A5A78"/>
+                    <!-- Coral is pale on white, so the average line has a dark edge -->
+                    <path id="chart-edge" stroke="#242B38" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+                    <path id="chart-average" stroke="#E9846A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+                    <path id="chart-pick" stroke="#242B38" stroke-width="2"/>
+                    <circle id="chart-dot" r="11" fill="#4A5A78" stroke="#FFFFFF" stroke-width="3"/>
+                    <g id="chart-rows" class="ruler-marks chart-rows">
+                        <text></text>
+                        <text></text>
+                        <text></text>
+                        <text></text>
+                        <text></text>
+                    </g>
+                    <g id="chart-cols" class="ruler-marks">
+                        <text></text>
+                        <text></text>
+                        <text></text>
+                        <text></text>
+                    </g>
+                </svg>
+                <p class="chart-axis">Reading number. Distances are in cm.</p>
+                <ul class="chart-legend">
+                    <li><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8H33" stroke="#242B38" stroke-width="3" stroke-dasharray="7 6"/></svg>True distance</li>
+                    <li><svg viewBox="0 0 34 16" aria-hidden="true"><circle cx="17" cy="8" r="6" fill="#4A5A78"/></svg>Each reading</li>
+                    <li><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M4 8H30" stroke="#242B38" stroke-width="8" stroke-linecap="round"/><path d="M4 8H30" stroke="#E9846A" stroke-width="4" stroke-linecap="round"/></svg>Average so far</li>
+                </ul>
+            </section>
             <!-- Read out by screen readers when a result is ready -->
             <p id="lab-status" class="visually-hidden" role="status"></p>
         </section>
@@ -189,7 +222,7 @@
                 <h2>Try this</h2>
                 <ol class="spaced-list">
                     <li>Look at the "give or take" number after 10 readings.</li>
-                    <li>Keep pressing Take 10 readings until you have 40.</li>
+                    <li>Keep pressing Take 10 readings until you have 40. In the chart, the average line settles near the dashed line.</li>
                     <li>The number halves. It shrinks with the square root of how many readings you take: <span class="nowrap">σ/√N</span>.</li>
                 </ol>
             </section>
@@ -197,7 +230,7 @@
     </main>
 
     <footer class="site-footer">
-        <p>3AXIS Edu. A CSC4702/CCS4702 group project, Semester 1 2026/2027.</p>
+        <p>3AXIS Edu. A CCS4702 group project, Semester 1 2026/2027.</p>
     </footer>
 </body>
 

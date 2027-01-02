@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Level 3: How Can a Robot Trust a Noisy Sensor? | 3AXIS Edu</title>
-    <meta name="description" content="Level 3 video for undergraduate and professional audiences: measurement noise, sensor fusion and localisation.">
+    <meta name="description" content="Level 3 video for undergraduate and professional audiences: measurement noise, angled walls, drift, sensor fusion and localisation.">
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <script>document.documentElement.className = 'js';</script>
@@ -53,7 +53,7 @@
             <div class="level-top">
                 <div class="stack">
                     <h1>How can a robot trust a noisy sensor?</h1>
-                    <p class="lead">Level 2 gave us one number from one echo. Real sensors are noisy, so here we treat each reading as uncertain and combine readings to get a better estimate.</p>
+                    <p class="lead">Level 2 gave us one number from one echo. Real sensors are noisy, miss angled walls and drift over time. Here we describe those errors, then combine sensors to work out where the robot is.</p>
                 </div>
                 <div class="video-frame">
                     <iframe src="https://www.youtube-nocookie.com/embed/s3waVHbNZmw" title="Level 3 video: How can a robot trust a noisy sensor?"
@@ -65,10 +65,10 @@
         </section>
 
         <section class="picture" aria-labelledby="picture-title">
-            <h2 id="picture-title">Two doubtful readings make one better one</h2>
+            <h2 id="picture-title">Two doubtful estimates make one better one</h2>
             <div class="curves">
                 <figure>
-                    <svg viewBox="0 0 720 378" role="img" aria-label="Three bell curves. Sensor A is wide and centred on 104 cm, sensor B is narrower and centred on 98 cm, and the combined estimate is narrowest, at 99.2 cm">
+                    <svg viewBox="0 0 720 378" role="img" aria-label="Three bell curves. The IMU estimate is wide and centred on 104 cm, the LiDAR reading is narrower and centred on 98 cm, and the combined estimate is narrowest, at 99.2 cm">
                     <g class="ink-mix">
                     <path d="M20.0 365.5L24.5 365.4L28.9 365.3L33.4 365.2L37.9 365.1L42.4 365.0L46.8 364.8L51.3 364.7L55.8 364.5L60.3 364.3L64.7 364.1L69.2 363.8L73.7 363.6L78.2 363.3L82.6 362.9L87.1 362.6L91.6 362.2L96.1 361.7L100.5 361.2L105.0 360.7L109.5 360.1L113.9 359.5L118.4 358.8L122.9 358.0L127.4 357.2L131.8 356.3L136.3 355.3L140.8 354.3L145.3 353.2L149.7 352.0L154.2 350.7L158.7 349.3L163.2 347.8L167.6 346.3L172.1 344.6L176.6 342.9L181.1 341.0L185.5 339.0L190.0 337.0L194.5 334.8L198.9 332.5L203.4 330.2L207.9 327.7L212.4 325.1L216.8 322.4L221.3 319.7L225.8 316.8L230.3 313.9L234.7 310.8L239.2 307.7L243.7 304.6L248.2 301.3L252.6 298.1L257.1 294.7L261.6 291.4L266.1 288.0L270.5 284.6L275.0 281.2L279.5 277.9L283.9 274.5L288.4 271.2L292.9 267.9L297.4 264.7L301.8 261.6L306.3 258.6L310.8 255.6L315.3 252.8L319.7 250.1L324.2 247.6L328.7 245.2L333.2 243.0L337.6 240.9L342.1 239.1L346.6 237.4L351.1 236.0L355.5 234.7L360.0 233.7L364.5 232.9L368.9 232.3L373.4 232.0L377.9 231.8L382.4 232.0L386.8 232.3L391.3 232.9L395.8 233.7L400.3 234.7L404.7 236.0L409.2 237.4L413.7 239.1L418.2 240.9L422.6 243.0L427.1 245.2L431.6 247.6L436.1 250.1L440.5 252.8L445.0 255.6L449.5 258.6L453.9 261.6L458.4 264.7L462.9 267.9L467.4 271.2L471.8 274.5L476.3 277.9L480.8 281.2L485.3 284.6L489.7 288.0L494.2 291.4L498.7 294.7L503.2 298.1L507.6 301.3L512.1 304.6L516.6 307.7L521.1 310.8L525.5 313.9L530.0 316.8L534.5 319.7L538.9 322.4L543.4 325.1L547.9 327.7L552.4 330.2L556.8 332.5L561.3 334.8L565.8 337.0L570.3 339.0L574.7 341.0L579.2 342.9L583.7 344.6L588.2 346.3L592.6 347.8L597.1 349.3L601.6 350.7L606.1 352.0L610.5 353.2L615.0 354.3L619.5 355.3L623.9 356.3L628.4 357.2L632.9 358.0L637.4 358.8L641.8 359.5L646.3 360.1L650.8 360.7L655.3 361.2L659.7 361.7L664.2 362.2L668.7 362.6L673.2 362.9L677.6 363.3L682.1 363.6L686.6 363.8L691.1 364.1L695.5 364.3L700.0 364.5L700.0 366L20.0 366Z" fill="#E9846A" opacity=".45"/></g>
                     <g class="ink-mix">
@@ -88,7 +88,7 @@
                         <span style="left: 67.4%">110</span>
                         <span style="left: 92.25%">120</span>
                     </div>
-                    <figcaption>Distance in cm</figcaption>
+                    <figcaption>Position in cm</figcaption>
                 </figure>
                 <ul class="curve-legend">
                     <li>
@@ -96,8 +96,8 @@
                         <path d="M3 14H55" stroke="#242B38" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
                         </svg>
                         <div>
-                            <h3>Sensor A: <span class="nowrap">104 cm</span>, <span class="nowrap">σ = 6</span></h3>
-                            <p>Wide curve, so the robot trusts it less.</p>
+                            <h3>IMU estimate: <span class="nowrap">104 cm</span>, <span class="nowrap">σ = 6</span></h3>
+                            <p>It has drifted. Wide curve, so the robot trusts it less.</p>
                         </div>
                     </li>
                     <li>
@@ -105,7 +105,7 @@
                         <path d="M3 14H55" stroke="#242B38" stroke-width="3" stroke-dasharray="14 7"/>
                         </svg>
                         <div>
-                            <h3>Sensor B: <span class="nowrap">98 cm</span>, <span class="nowrap">σ = 3</span></h3>
+                            <h3>LiDAR reading: <span class="nowrap">98 cm</span>, <span class="nowrap">σ = 3</span></h3>
                             <p>Narrower curve, so it gets four times the weight.</p>
                         </div>
                     </li>
@@ -115,7 +115,7 @@
                         </svg>
                         <div>
                             <h3>Together: <span class="nowrap">99.2 cm</span>, <span class="nowrap">σ = 2.7</span></h3>
-                            <p>Sharper than either sensor alone.</p>
+                            <p>Sharper than either one alone.</p>
                         </div>
                     </li>
                 </ul>
@@ -123,25 +123,38 @@
             <p class="formula formula--mid">x̂ = <span class="nowrap">(104/36 + 98/9)</span> ÷ <span class="nowrap">(1/36 + 1/9)</span> = <span class="nowrap">99.2 cm</span></p>
         </section>
 
-        <!-- TODO: once the video is finished, check that the summary and key ideas match what it actually says. -->
         <div class="notes two-col">
             <div class="stack">
                 <section class="stack" aria-labelledby="summary-title">
                     <h2 id="summary-title">Summary</h2>
-                    <p>Point an ultrasonic sensor at the same wall and take ten readings, and you will get ten slightly different numbers. Temperature changes the speed of sound, the echo can reflect at an angle, and the electronics add timing jitter. A robot that trusts any single reading completely will make mistakes.</p>
-                    <p>We model each reading as the true distance plus random noise:</p>
-                    <p class="formula"><span class="nowrap">z = d + ε,</span> <span class="nowrap">ε ~ N(0, σ<sup>2</sup>)</span></p>
-                    <p>Once noise is described with a variance, we can reason about how much to trust each sensor and combine them in a principled way.</p>
+                    <p>In a textbook, a sensor gives one exact number. Real sensors fail in three ways:</p>
+                    <ul class="spaced-list">
+                        <li><strong>Noise:</strong> random jitter changes every reading a little.</li>
+                        <li><strong>Angled walls:</strong> the signal bounces away and never comes back.</li>
+                        <li><strong>Drift:</strong> tiny errors in a motion sensor add up over time.</li>
+                    </ul>
+                    <p>So a robot treats its location as a best guess based on probability. Noise is the easiest part to model. Each reading is what a perfect sensor would say, plus a random error:</p>
+                    <p class="formula"><span class="nowrap">z<sub>t</sub> = h(x<sub>t</sub>) + v<sub>t</sub>,</span> <span class="nowrap">v<sub>t</sub> ~ N(0, R)</span></p>
+                    <p>Here z<sub>t</sub> is the reading, x<sub>t</sub> is the true position, and h(x<sub>t</sub>) is the perfect reading from there. R is the variance of the noise, the same thing as <span class="nowrap">σ<sup>2</sup></span>. A small R means a precise sensor.</p>
                 </section>
 
                 <section class="stack" aria-labelledby="ideas-title">
                     <h2 id="ideas-title">Key ideas</h2>
                     <div class="key-idea">
-                        <h3>Averaging helps</h3>
-                        <p>The average of N independent readings has standard deviation <span class="nowrap">σ/√N</span>. Four readings halve the error; a hundred readings cut it to a tenth.</p>
+                        <h3>Averaging helps with noise</h3>
+                        <p>The average of N independent readings has standard deviation <span class="nowrap">σ/√N</span>. Four readings halve the error; a hundred readings cut it to a tenth. Averaging cannot fix a missed echo or drift.</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>Angled walls look like open space</h3>
+                        <p>A signal leaves a smooth wall at the same angle it arrived. If that angle is too steep, it misses the receiver. The sensor then reports its maximum range, so a solid wall looks like empty space.</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>Motion sensors drift</h3>
+                        <p>An inertial measurement unit (IMU) measures acceleration, not position. The robot has to integrate twice to get position, so even a tiny constant error grows with the square of time.</p>
                     </div>
                     <div class="key-idea">
                         <h3>Sensor fusion</h3>
+                        <p>An IMU is fast and smooth, and angled walls cannot fool it, but it drifts. GPS and LiDAR are slower and noisier, but their errors do not build up. Together, each covers the other's weak spot.</p>
                         <p>Two independent estimates z<sub>1</sub> and z<sub>2</sub> with variances <span class="nowrap">σ<sub>1</sub><sup>2</sup></span> and <span class="nowrap">σ<sub>2</sub><sup>2</sup></span> combine by inverse-variance weighting. The more precise sensor gets more weight, and the fused variance is smaller than either input.</p>
                         <p class="formula">x̂ = <span class="nowrap">(z<sub>1</sub>/σ<sub>1</sub><sup>2</sup> + z<sub>2</sub>/σ<sub>2</sub><sup>2</sup>)</span> ÷ <span class="nowrap">(1/σ<sub>1</sub><sup>2</sup> + 1/σ<sub>2</sub><sup>2</sup>)</span></p>
                         <p class="formula">σ̂<sup>2</sup> = 1 ÷ <span class="nowrap">(1/σ<sub>1</sub><sup>2</sup> + 1/σ<sub>2</sub><sup>2</sup>)</span></p>
@@ -149,7 +162,8 @@
                     </div>
                     <div class="key-idea">
                         <h3>Localisation</h3>
-                        <p>A robot keeps a <em>belief</em>: a probability distribution over where it might be. Moving spreads the belief out (motion is uncertain too). Sensing narrows it again. Repeating predict and update is the Bayes filter; Kalman filters and particle filters are two ways to compute it.</p>
+                        <p>A robot keeps a <em>belief</em>: a probability distribution over where it might be. The IMU predicts the next position, which spreads the belief out. GPS and LiDAR then correct it, which narrows it again.</p>
+                        <p>A Kalman filter repeats these two steps. In the video's simulation the IMU alone drifts away, while the filter stays close to the true path. Its shaded band is <span class="nowrap">±2σ</span>, so the filter is about 95% confident the robot is inside it.</p>
                     </div>
                 </section>
             </div>
@@ -157,12 +171,12 @@
             <aside class="stack" aria-label="Extras">
                 <section class="challenge stack tint-1" aria-labelledby="challenge-title">
                     <h2 id="challenge-title">Mini challenge</h2>
-                    <p>Sensor A reads <span class="nowrap">102 cm</span> with <span class="nowrap">σ = 4 cm</span>. Sensor B reads <span class="nowrap">98 cm</span> with <span class="nowrap">σ = 2 cm</span>. What is the fused estimate, and its standard deviation?</p>
+                    <p>An IMU estimate puts the robot at <span class="nowrap">102 cm</span> with <span class="nowrap">σ = 4 cm</span>. A LiDAR reading says <span class="nowrap">98 cm</span> with <span class="nowrap">σ = 2 cm</span>. What is the fused estimate, and its standard deviation?</p>
                     <details>
                         <summary>Show the answer</summary>
                         <p>Weights: <span class="nowrap">1/16 = 0.0625</span> and <span class="nowrap">1/4 = 0.25</span>.</p>
                         <p>x̂ = <span class="nowrap">(102 × 0.0625 + 98 × 0.25)</span> ÷ <span class="nowrap">0.3125</span> = <strong class="nowrap">98.8 cm</strong>.</p>
-                        <p>σ̂ = <span class="nowrap">√(1 ÷ 0.3125)</span> ≈ <strong class="nowrap">1.8 cm</strong>, better than either sensor alone.</p>
+                        <p>σ̂ = <span class="nowrap">√(1 ÷ 0.3125)</span> ≈ <strong class="nowrap">1.8 cm</strong>, better than either one alone.</p>
                     </details>
                 </section>
 
@@ -174,8 +188,20 @@
                             <dd>Random error added to a measurement.</dd>
                         </div>
                         <div>
-                            <dt>Variance (σ<sup>2</sup>)</dt>
+                            <dt>Variance (σ<sup>2</sup> or R)</dt>
                             <dd>How spread out the noise is. Smaller means a more precise sensor.</dd>
+                        </div>
+                        <div>
+                            <dt>IMU</dt>
+                            <dd>Inertial measurement unit. It senses acceleration and rotation.</dd>
+                        </div>
+                        <div>
+                            <dt>LiDAR</dt>
+                            <dd>A sensor that measures distance with laser light.</dd>
+                        </div>
+                        <div>
+                            <dt>Dead reckoning</dt>
+                            <dd>Working out position only from your own movement, with nothing outside to correct it.</dd>
                         </div>
                         <div>
                             <dt>Sensor fusion</dt>
@@ -194,26 +220,75 @@
             </aside>
         </div>
 
-        <section class="calc two-col" data-question="readings" aria-labelledby="calc-title">
-            <div class="stack">
-                <h2 id="calc-title">Work it out</h2>
-                <p>One reading from a sensor has a standard deviation of <strong class="nowrap">σ = 6 cm</strong>. The robot needs its average to have a standard deviation of <strong class="nowrap">1.5 cm</strong>. The readings are independent.</p>
+        <!-- data-right marks the correct option. data-say is the message shown when an option is picked. script.js adds the score, progress and buttons. -->
+        <section class="quiz tint-3" aria-labelledby="quiz-title">
+            <div class="quiz-intro">
+                <h2 id="quiz-title">Work it out</h2>
+                <p>Five questions about this level. Only first tries count towards your score.</p>
             </div>
-            <div class="calc-work">
-                <label for="calc-answer">How many readings must it average?</label>
-                <div class="calc-entry">
-                    <input id="calc-answer" type="text" inputmode="decimal" autocomplete="off" aria-describedby="calc-result">
-                    <span class="calc-unit">readings</span>
-                    <button type="button" class="btn calc-check">Check my answer</button>
-                </div>
-                <p id="calc-result" class="calc-result" role="status"></p>
+            <div class="quiz-question">
+                <h3>Which problem gets smaller when you average many readings?</h3>
+                <ol class="quiz-options">
+                    <li data-say="Not quite. Drift pushes the estimate the same way each time, so averaging keeps it.">Drift in an IMU</li>
+                    <li data-say="Not quite. There is no good reading to average.">An echo lost to an angled wall</li>
+                    <li data-right data-say="Correct. Errors that are too high and too low cancel out.">Random noise</li>
+                    <li data-say="Not quite. Only one of them is random from reading to reading.">All three</li>
+                </ol>
                 <details>
                     <summary>Show the working</summary>
-                    <ol class="spaced-list">
-                        <li>The average of N readings has standard deviation <span class="nowrap">σ/√N</span>, so <span class="nowrap">6 ÷ √N = 1.5</span>.</li>
-                        <li>Rearrange: <span class="nowrap">√N = 6 ÷ 1.5 = 4</span>.</li>
-                        <li>Square both sides: <span class="nowrap">N = 4²</span> = <strong class="nowrap">16 readings</strong>.</li>
-                    </ol>
+                    <p>Random noise. Its errors are as likely to be too high as too low, so they cancel. Drift and lost echoes do not.</p>
+                </details>
+            </div>
+            <div class="quiz-question">
+                <h3>One reading has a standard deviation of <span class="nowrap">σ = 6 cm</span>. How many independent readings must you average to bring it down to <span class="nowrap">1.5 cm</span>?</h3>
+                <ol class="quiz-options">
+                    <li data-say="Close. That is √N. Square it to get N.">4 readings</li>
+                    <li data-say="Not quite. 6 ÷ √8 is about 2.1 cm.">8 readings</li>
+                    <li data-say="Not quite. That is σ², the variance. Set 6 ÷ √N equal to 1.5.">36 readings</li>
+                    <li data-right data-say="Correct. Sixteen readings make the average four times more precise.">16 readings</li>
+                </ol>
+                <details>
+                    <summary>Show the working</summary>
+                    <p>The average has standard deviation <span class="nowrap">σ/√N</span>, so <span class="nowrap">6 ÷ √N = 1.5</span>. That gives <span class="nowrap">√N = 4</span> and <span class="nowrap">N = 16</span>.</p>
+                </details>
+            </div>
+            <div class="quiz-question">
+                <h3>A beam hits a smooth wall at a steep angle and never comes back. What does the sensor report?</h3>
+                <ol class="quiz-options">
+                    <li data-right data-say="Correct. No echo looks the same as no wall.">Its maximum range, like open space</li>
+                    <li data-say="Not quite. The sensor needs the returning signal to work that out.">The exact distance to the wall</li>
+                    <li data-say="Not quite. Zero would mean the echo came back at once.">A distance of zero</li>
+                    <li data-say="Not quite. Each reading stands alone, and this one has no echo.">The average of its last readings</li>
+                </ol>
+                <details>
+                    <summary>Show the working</summary>
+                    <p>With no echo, the sensor acts as if nothing is there and reports its maximum range. A solid wall looks like open space.</p>
+                </details>
+            </div>
+            <div class="quiz-question">
+                <h3>An IMU estimate says <span class="nowrap">110 cm</span> with <span class="nowrap">σ = 4 cm</span>. A LiDAR reading says <span class="nowrap">100 cm</span> with <span class="nowrap">σ = 2 cm</span>. What is the fused estimate?</h3>
+                <ol class="quiz-options">
+                    <li data-say="Not quite. That is a plain average. The LiDAR reading is more precise, so it gets more weight."><span class="nowrap">105 cm</span></li>
+                    <li data-right data-say="Correct. The LiDAR reading gets four times the weight."><span class="nowrap">102 cm</span></li>
+                    <li data-say="Close, but the weights are swapped. A smaller σ means more weight."><span class="nowrap">108 cm</span></li>
+                    <li data-say="Not quite. The IMU estimate is less precise, but it still counts."><span class="nowrap">100 cm</span></li>
+                </ol>
+                <details>
+                    <summary>Show the working</summary>
+                    <p>Weights: <span class="nowrap">1/16 = 0.0625</span> and <span class="nowrap">1/4 = 0.25</span>. Then <span class="nowrap">(110 × 0.0625 + 100 × 0.25)</span> ÷ <span class="nowrap">0.3125</span> = <span class="nowrap">102 cm</span>.</p>
+                </details>
+            </div>
+            <div class="quiz-question">
+                <h3>A tiny constant error in an IMU puts the position wrong by <span class="nowrap">1 m</span> after <span class="nowrap">10 s</span>. How wrong is it after <span class="nowrap">20 s</span>, with nothing to correct it?</h3>
+                <ol class="quiz-options">
+                    <li data-say="Not quite. The error keeps building up, because nothing corrects it."><span class="nowrap">1 m</span></li>
+                    <li data-say="Not quite. Acceleration is integrated twice, so the error grows faster than time."><span class="nowrap">2 m</span></li>
+                    <li data-right data-say="Correct. The error grows with the square of time, and 2² = 4."><span class="nowrap">4 m</span></li>
+                    <li data-say="Not quite. That would be the cube of time. Position error grows with the square."><span class="nowrap">8 m</span></li>
+                </ol>
+                <details>
+                    <summary>Show the working</summary>
+                    <p>The position error grows with time squared. Twice the time gives <span class="nowrap">2² = 4</span> times the error, so <span class="nowrap">4 m</span>.</p>
                 </details>
             </div>
         </section>
@@ -221,7 +296,7 @@
         <section class="band two-col try-band tint-3" aria-labelledby="try-title">
             <div class="stack">
                 <h2 id="try-title">Try it yourself</h2>
-                <p>Set the noise in Lab 2, take readings, and watch the average close in on the true distance as N grows.</p>
+                <p>Lab 2 covers the first problem, noise. Set the noise, take readings, and watch the average close in on the true distance as N grows.</p>
             </div>
             <div class="btn-row">
                 <a class="btn btn--line" href="video2.html">Back: Level 2</a>
@@ -231,7 +306,7 @@
     </main>
 
     <footer class="site-footer">
-        <p>3AXIS Edu. A CSC4702/CCS4702 group project, Semester 1 2026/2027.</p>
+        <p>3AXIS Edu. A CCS4702 group project, Semester 1 2026/2027.</p>
     </footer>
 </body>
 

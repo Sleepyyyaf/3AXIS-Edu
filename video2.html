@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Level 2: How Does a Robot Measure Distance? | 3AXIS Edu</title>
-    <meta name="description" content="Level 2 video for high school students: time of flight, the speed of sound and line sensors.">
+    <meta name="description" content="Level 2 video for high school students: time of flight, the speed of sound, and how a light sensor follows a line.">
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <script>document.documentElement.className = 'js';</script>
@@ -74,7 +74,6 @@
             <p class="formula formula--big"><span class="nowrap">343 m/s</span> × <span class="nowrap">0.00583 s</span> ÷ 2 = <span class="nowrap">1.00 m</span></p>
         </section>
 
-        <!-- TODO: once the video is finished, check that the summary and key ideas match what it actually says. -->
         <div class="notes two-col">
             <div class="stack">
                 <section class="stack" aria-labelledby="summary-title">
@@ -86,6 +85,14 @@
 
                 <section class="stack" aria-labelledby="ideas-title">
                     <h2 id="ideas-title">Key ideas</h2>
+                    <div class="key-idea">
+                        <h3>Sensors turn energy into signals</h3>
+                        <p>Turning sound or light into an electrical signal is called <strong>transduction</strong>. It is the first step of the loop every robot runs: sense, plan, act.</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>Inside and outside</h3>
+                        <p>Internal sensors watch the robot itself, such as its balance and wheel speed. External sensors watch the world, such as walls and floor lines.</p>
+                    </div>
                     <div class="key-idea">
                         <h3>Speed of sound</h3>
                         <p>In air at <span class="nowrap">20 °C</span>, sound travels at about <span class="nowrap">343 m/s</span>. It is a little faster in warm air and slower in cold air (roughly <span class="nowrap">331 + 0.6</span> × temperature in °C).</p>
@@ -99,8 +106,9 @@
                         <p>Sensors report time in microseconds or milliseconds, so convert to seconds before multiplying by <span class="nowrap">343 m/s</span>.</p>
                     </div>
                     <div class="key-idea">
-                        <h3>Light works too</h3>
-                        <p>A line sensor shines infrared light at the floor. A white floor reflects much more light back than a black line, so the robot can tell which one it is over.</p>
+                        <h3>Following a line with light</h3>
+                        <p>A line sensor shines light at the floor. A white floor reflects much more light back than a black line. Inside the sensor, a <strong>photoresistor</strong> changes its resistance with the light.</p>
+                        <p>Ohm's law says <span class="nowrap">I = V ÷ R</span>. Bright light lowers the resistance, so more current flows. Over the black line the resistance rises and the current drops, and the robot can steer.</p>
                     </div>
                 </section>
             </div>
@@ -127,38 +135,95 @@
                             <dd>How fast sound moves through air: about <span class="nowrap">343 m/s</span> at <span class="nowrap">20 °C</span>.</dd>
                         </div>
                         <div>
-                            <dt>Infrared</dt>
-                            <dd>Light just beyond red that our eyes cannot see.</dd>
+                            <dt>Photoresistor</dt>
+                            <dd>A part whose resistance falls when more light shines on it.</dd>
                         </div>
                         <div>
                             <dt>Reflectance</dt>
                             <dd>How much light a surface bounces back. White is high, black is low.</dd>
+                        </div>
+                        <div>
+                            <dt>Ohm's law</dt>
+                            <dd>Voltage = current × resistance, or <span class="nowrap">V = I × R</span>.</dd>
+                        </div>
+                        <div>
+                            <dt>Transduction</dt>
+                            <dd>Turning one kind of energy, such as sound or light, into an electrical signal.</dd>
                         </div>
                     </dl>
                 </section>
             </aside>
         </div>
 
-        <section class="calc two-col" data-question="drive" aria-labelledby="calc-title">
-            <div class="stack">
-                <h2 id="calc-title">Work it out</h2>
-                <p>A robot sends a ping towards a wall and hears the echo <strong class="nowrap">12 ms</strong> later. It has to stop <strong class="nowrap">50 cm</strong> before the wall. Sound travels at <span class="nowrap">343 m/s</span>.</p>
+        <!-- data-right marks the correct option. data-say is the message shown when an option is picked. script.js adds the score, progress and buttons. -->
+        <section class="quiz tint-2" aria-labelledby="quiz-title">
+            <div class="quiz-intro">
+                <h2 id="quiz-title">Work it out</h2>
+                <p>Five questions about this level. Only first tries count towards your score.</p>
             </div>
-            <div class="calc-work">
-                <label for="calc-answer">How far can the robot drive?</label>
-                <div class="calc-entry">
-                    <input id="calc-answer" type="text" inputmode="decimal" autocomplete="off" aria-describedby="calc-result">
-                    <span class="calc-unit">metres</span>
-                    <button type="button" class="btn calc-check">Check my answer</button>
-                </div>
-                <p id="calc-result" class="calc-result" role="status"></p>
+            <div class="quiz-question">
+                <h3>Why does the formula divide by two?</h3>
+                <ol class="quiz-options">
+                    <li data-say="Not quite. It does, but that is not why. Think about the path of the sound.">The sensor has two parts</li>
+                    <li data-right data-say="Correct. The time covers two trips, and we want only one.">The sound travels to the wall and back</li>
+                    <li data-say="Not quite. The echo travels at the same speed as the ping.">Sound slows down when it hits the wall</li>
+                    <li data-say="Not quite. That means dividing by 1000.">It changes milliseconds to seconds</li>
+                </ol>
                 <details>
                     <summary>Show the working</summary>
-                    <ol class="spaced-list">
-                        <li>Change the time to seconds: <span class="nowrap">12 ms = 0.012 s</span>.</li>
-                        <li>Find the distance to the wall: <span class="nowrap">343 × 0.012 ÷ 2 = 2.058 m</span>.</li>
-                        <li>Leave the <span class="nowrap">50 cm</span> gap: <span class="nowrap">2.058 − 0.50 = 1.558 m</span>, or about <strong class="nowrap">1.56 m</strong>.</li>
-                    </ol>
+                    <p>The sensor times the whole trip, out and back. Half of that is the distance to the wall.</p>
+                </details>
+            </div>
+            <div class="quiz-question">
+                <h3>An echo returns after <span class="nowrap">6 ms</span>. How far away is the wall? Use <span class="nowrap">343 m/s</span>.</h3>
+                <ol class="quiz-options">
+                    <li data-say="Close. That is the whole trip, there and back. Now halve it."><span class="nowrap">2.06 m</span></li>
+                    <li data-say="Close. You halved it twice."><span class="nowrap">0.51 m</span></li>
+                    <li data-say="Check your units. Change 6 ms to 0.006 s first."><span class="nowrap">1029 m</span></li>
+                    <li data-right data-say="Correct. 343 × 0.006 ÷ 2 is about 1.03 m."><span class="nowrap">1.03 m</span></li>
+                </ol>
+                <details>
+                    <summary>Show the working</summary>
+                    <p>Change the time to seconds: <span class="nowrap">6 ms = 0.006 s</span>. Then <span class="nowrap">343 × 0.006 ÷ 2 = 1.029 m</span>, or about <span class="nowrap">1.03 m</span>.</p>
+                </details>
+            </div>
+            <div class="quiz-question">
+                <h3>A wall is <span class="nowrap">3.43 m</span> away. How long does the echo take to come back? Use <span class="nowrap">343 m/s</span>.</h3>
+                <ol class="quiz-options">
+                    <li data-right data-say="Correct. The sound travels 6.86 m, and 6.86 ÷ 343 = 0.02 s."><span class="nowrap">20 ms</span></li>
+                    <li data-say="Close. That is the time to reach the wall. It still has to come back."><span class="nowrap">10 ms</span></li>
+                    <li data-say="Not quite. You doubled the trip twice."><span class="nowrap">40 ms</span></li>
+                    <li data-say="Check the decimal point. 6.86 ÷ 343 = 0.02 s. How many milliseconds is that?"><span class="nowrap">2 ms</span></li>
+                </ol>
+                <details>
+                    <summary>Show the working</summary>
+                    <p>The whole trip is <span class="nowrap">2 × 3.43 = 6.86 m</span>. Then <span class="nowrap">6.86 ÷ 343 = 0.02 s</span>, which is <span class="nowrap">20 ms</span>.</p>
+                </details>
+            </div>
+            <div class="quiz-question">
+                <h3>A line sensor moves from the white floor onto the black line. What happens in its photoresistor circuit?</h3>
+                <ol class="quiz-options">
+                    <li data-say="Not quite. That happens over the bright white floor.">Resistance falls and current rises</li>
+                    <li data-say="Not quite. With the same voltage, more resistance means less current.">Resistance and current both rise</li>
+                    <li data-right data-say="Correct. Less light means more resistance, so less current flows.">Resistance rises and current falls</li>
+                    <li data-say="Not quite. Less light reaches the sensor over the black line.">Nothing changes</li>
+                </ol>
+                <details>
+                    <summary>Show the working</summary>
+                    <p>Black reflects less light, so the resistance rises. <span class="nowrap">I = V ÷ R</span>, so the current falls.</p>
+                </details>
+            </div>
+            <div class="quiz-question">
+                <h3>A robot hears the echo <span class="nowrap">12 ms</span> after its ping. It has to stop <span class="nowrap">50 cm</span> before the wall. How far can it drive? Use <span class="nowrap">343 m/s</span>.</h3>
+                <ol class="quiz-options">
+                    <li data-say="Close. That is the distance to the wall. Now leave the 50 cm gap."><span class="nowrap">2.06 m</span></li>
+                    <li data-right data-say="Correct. The wall is 2.06 m away, so the robot can drive 1.56 m."><span class="nowrap">1.56 m</span></li>
+                    <li data-say="Close. The sound went there and back, so halve the trip first."><span class="nowrap">3.62 m</span></li>
+                    <li data-say="That is the whole trip, there and back. Halve it, then leave the 50 cm gap."><span class="nowrap">4.12 m</span></li>
+                </ol>
+                <details>
+                    <summary>Show the working</summary>
+                    <p>Distance to the wall: <span class="nowrap">343 × 0.012 ÷ 2 = 2.058 m</span>. Leave the gap: <span class="nowrap">2.058 − 0.50 = 1.558 m</span>, or about <span class="nowrap">1.56 m</span>.</p>
                 </details>
             </div>
         </section>
@@ -176,7 +241,7 @@
     </main>
 
     <footer class="site-footer">
-        <p>3AXIS Edu. A CSC4702/CCS4702 group project, Semester 1 2026/2027.</p>
+        <p>3AXIS Edu. A CCS4702 group project, Semester 1 2026/2027.</p>
     </footer>
 </body>
 

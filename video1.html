@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Level 1: How Do Robots Know What Is Around Them? | 3AXIS Edu</title>
-    <meta name="description" content="Level 1 video for ages 13 to 15: what a sensor is and how an ultrasonic sensor uses an echo.">
+    <meta name="description" content="Level 1 video for ages 13 to 15: what a sensor is, and how robots hear walls, follow lines and feel bumps.">
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <script>document.documentElement.className = 'js';</script>
@@ -75,7 +75,7 @@
             <div class="level-top">
                 <div class="stack">
                     <h1>How do robots know what is around them?</h1>
-                    <p class="lead">No maths needed. We find out what a sensor is, and how a robot can "hear" a wall before it bumps into it.</p>
+                    <p class="lead">No maths needed. We find out what a sensor is, and how a robot can "hear" a wall, follow a line and feel a bump.</p>
                 </div>
                 <div class="video-frame">
                     <iframe src="https://www.youtube-nocookie.com/embed/Y3cqanDQCKs" title="Level 1 video: How do robots know what is around them?"
@@ -142,7 +142,6 @@
             </div>
         </section>
 
-        <!-- TODO: once the video is finished, check that the summary and key ideas match what it actually says. -->
         <div class="notes two-col">
             <div class="stack">
                 <section class="stack" aria-labelledby="summary-title">
@@ -155,11 +154,11 @@
                     <h2 id="ideas-title">Key ideas</h2>
                     <div class="key-idea">
                         <h3>A sensor is a robot's sense</h3>
-                        <p>A camera is like an eye, a microphone is like an ear, and a bump switch is like touch.</p>
+                        <p>A camera is like an eye, a microphone is like an ear, and a bumper switch is like touch.</p>
                     </div>
                     <div class="key-idea">
-                        <h3>Robots need sensors to react</h3>
-                        <p>Without them, a robot could not stop before a wall, follow a line or find an object.</p>
+                        <h3>Sense, think, move</h3>
+                        <p>A robot senses what is nearby, thinks about what to do, then moves. It repeats this loop many times every second.</p>
                     </div>
                     <div class="key-idea">
                         <h3>Ultrasonic means "too high to hear"</h3>
@@ -168,6 +167,18 @@
                     <div class="key-idea">
                         <h3>A quick echo means a near wall</h3>
                         <p>If the echo takes longer to come back, the wall is further away.</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>Light can show the way</h3>
+                        <p>To follow a black line, a robot shines a small light at the floor. White bounces lots of light back. Black soaks it up.</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>Robots can feel bumps and keep their balance</h3>
+                        <p>A bumper switch clicks when the robot touches something. A balance sensor works like your inner ear and tells the robot when it is tipping over.</p>
+                    </div>
+                    <div class="key-idea">
+                        <h3>Sensors can be tricked</h3>
+                        <p>An angled wall can bounce the echo away, and bright sunlight can confuse a light sensor. That is why smart robots use several sensors together.</p>
                     </div>
                 </section>
             </div>
@@ -197,10 +208,91 @@
                             <dt>Echo</dt>
                             <dd>Sound that bounces off something and comes back to you.</dd>
                         </div>
+                        <div>
+                            <dt>Touch sensor</dt>
+                            <dd>A switch that clicks when the robot bumps into something.</dd>
+                        </div>
+                        <div>
+                            <dt>Balance sensor</dt>
+                            <dd>A part that tells the robot which way it is leaning.</dd>
+                        </div>
                     </dl>
                 </section>
             </aside>
         </div>
+
+        <!-- data-right marks the correct option. data-say is the message shown when an option is picked. script.js adds the score, progress and buttons. -->
+        <section class="quiz tint-1" aria-labelledby="quiz-title">
+            <div class="quiz-intro">
+                <h2 id="quiz-title">Work it out</h2>
+                <p>Five questions about this level. Only first tries count towards your score.</p>
+            </div>
+            <div class="quiz-question">
+                <h3>A robot sends out a ping and waits a long time for the echo. Where is the wall?</h3>
+                <ol class="quiz-options">
+                    <li data-say="Not quite. A close wall sends the echo back quickly.">Very close</li>
+                    <li data-say="Not quite. Something had to bounce the sound back.">There is no wall</li>
+                    <li data-right data-say="Correct. A long trip means a long wait.">Far away</li>
+                    <li data-say="Not quite. The robot sends the ping forwards, so the echo comes from in front.">Behind the robot</li>
+                </ol>
+                <details>
+                    <summary>Show the answer</summary>
+                    <p>The sound goes to the wall and back. A longer wait means a longer trip, so the wall is far away.</p>
+                </details>
+            </div>
+            <div class="quiz-question">
+                <h3>Which animal finds its way like an ultrasonic sensor?</h3>
+                <ol class="quiz-options">
+                    <li data-say="Not quite. Cat whiskers are more like a touch sensor.">A cat</li>
+                    <li data-right data-say="Correct. Bats make very high sounds and listen for the echo.">A bat</li>
+                    <li data-say="Not quite. Eagles use sharp eyes, which is more like a camera.">An eagle</li>
+                    <li data-say="Not quite. Dogs are known for their noses, not for using echoes.">A dog</li>
+                </ol>
+                <details>
+                    <summary>Show the answer</summary>
+                    <p>A bat. It makes a very high sound and listens for the echo, just like the sensor.</p>
+                </details>
+            </div>
+            <div class="quiz-question">
+                <h3>A robot works in a loop. What does it do right after it senses something?</h3>
+                <ol class="quiz-options">
+                    <li data-right data-say="Correct. The loop is sense, think, move.">It thinks about what to do</li>
+                    <li data-say="Not quite. It has to decide where to go first.">It moves</li>
+                    <li data-say="Not quite. The loop keeps running many times every second.">It switches off</li>
+                    <li data-say="Not quite. The robot&#x27;s own computer uses the information.">It sends a photo to a person</li>
+                </ol>
+                <details>
+                    <summary>Show the answer</summary>
+                    <p>The loop is sense, think, move. Then it starts again.</p>
+                </details>
+            </div>
+            <div class="quiz-question">
+                <h3>A robot rolls from a white floor onto a black line. What does its light sensor notice?</h3>
+                <ol class="quiz-options">
+                    <li data-say="Not quite. It is the white floor that bounces lots of light back.">More light bounces back</li>
+                    <li data-say="Not quite. Black and white surfaces treat light differently.">Nothing changes</li>
+                    <li data-say="Not quite. A light sensor cannot hear.">The floor gets louder</li>
+                    <li data-right data-say="Correct. Black soaks up light, so less comes back.">Less light bounces back</li>
+                </ol>
+                <details>
+                    <summary>Show the answer</summary>
+                    <p>Less light bounces back, because black soaks it up. That is how the robot finds the line.</p>
+                </details>
+            </div>
+            <div class="quiz-question">
+                <h3>An angled wall bounced the echo away, so the path looks empty. Which sensor will notice the wall when the robot reaches it?</h3>
+                <ol class="quiz-options">
+                    <li data-say="Not quite. That one tells the robot which way it is leaning.">The balance sensor</li>
+                    <li data-right data-say="Correct. The bumper clicks, even when the echo is lost.">The touch sensor</li>
+                    <li data-say="Not quite. Its echo has bounced away from this wall.">The ultrasonic sensor</li>
+                    <li data-say="Not quite. That one looks down at the floor.">The line sensor</li>
+                </ol>
+                <details>
+                    <summary>Show the answer</summary>
+                    <p>The touch sensor. It needs no echo and no light, just a gentle bump. This is why robots use several sensors together.</p>
+                </details>
+            </div>
+        </section>
 
         <section class="band two-col try-band tint-3" aria-labelledby="try-title">
             <div class="stack">
@@ -216,7 +308,7 @@
     </main>
 
     <footer class="site-footer">
-        <p>3AXIS Edu. A CSC4702/CCS4702 group project, Semester 1 2026/2027.</p>
+        <p>3AXIS Edu. A CCS4702 group project, Semester 1 2026/2027.</p>
     </footer>
 </body>
 

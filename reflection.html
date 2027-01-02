@@ -74,105 +74,66 @@
             </svg>
         </div>
 
-        <section class="reading reading--first" aria-labelledby="intent-title">
+        <section class="reading" aria-labelledby="intent-title">
             <h2 id="intent-title">Why we made this</h2>
             <div class="stack">
-                <p>Robotics is often taught by jumping straight into equations, which can put younger learners off before they see why the ideas matter. We wanted to show that one idea, a robot measuring how far away something is, can make sense at any age.</p>
-                <p>A 13-year-old can understand it as an echo. A high school student can calculate it. An undergraduate can ask how much to trust that number. By keeping the same sensor and the same question across all three levels, each audience can see where their understanding fits and what comes next.</p>
+                <p>Robotics is often taught by jumping straight into equations, which can put younger learners off before they see why the ideas matter. We wanted to show that one idea, a robot sensing the world around it, can make sense at any age.</p>
+                <p>A 13-year-old can understand it as an echo. A high school student can calculate it. An undergraduate can ask how much to trust that number. Levels 1 and 2 share the same ultrasonic sensor. Level 3 adds motion sensors, GPS and LiDAR, and asks where the robot is. Each video sets up the next one, so each audience can see where their understanding fits and what comes next.</p>
             </div>
         </section>
 
-        <section class="reading" aria-labelledby="adapt-title">
+        <section class="reading tint-3" aria-labelledby="adapt-title">
             <h2 id="adapt-title">How we adapted for each audience</h2>
             <p>The topic stays the same. What changes is the language, the amount of maths, and the kind of activity.</p>
+            <div class="audiences">
+                <section class="audience">
+                    <h3>Level 1, ages 13 to 15</h3>
+                    <p>We used everyday language and comparisons, such as bats, tennis balls and a dark bedroom. There are no formulas. Learners only need the idea that a quick echo means a near wall. They can test it by clapping near a wall, sending pings in Lab 1 and answering five quick questions.</p>
+                </section>
+                <section class="audience">
+                    <h3>Level 2, high school</h3>
+                    <p>We introduced time of flight, the distance formula and Ohm's law, and explained each new word. Students follow a worked example and change milliseconds into seconds. They can then check the formula against Lab 1 and answer five questions.</p>
+                </section>
+                <section class="audience">
+                    <h3>Level 3, undergraduate</h3>
+                    <p>We used the language of probability: Gaussian noise, variance, drift and the Kalman filter. Students average noisy readings in Lab 2 and combine two sensors by hand. This lets them ask how far a robot can trust its own position.</p>
+                </section>
+            </div>
         </section>
-
-        <div class="audiences">
-            <section class="audience tint-1">
-                <h3>Level 1, ages 13 to 15</h3>
-                <dl>
-                    <div>
-                        <dt>Language</dt>
-                        <dd>Everyday comparisons: robot senses, bats, echoes. Every new word explained in a word list.</dd>
-                    </div>
-                    <div>
-                        <dt>Maths</dt>
-                        <dd>None. "Quick echo means near" is the whole idea.</dd>
-                    </div>
-                    <div>
-                        <dt>Activity</dt>
-                        <dd>Clap near a wall; send a ping in the lab.</dd>
-                    </div>
-                </dl>
-            </section>
-            <section class="audience tint-2">
-                <h3>Level 2, high school</h3>
-                <dl>
-                    <div>
-                        <dt>Language</dt>
-                        <dd>Time of flight, speed of sound, infrared, reflectance.</dd>
-                    </div>
-                    <div>
-                        <dt>Maths</dt>
-                        <dd>distance = speed × time ÷ 2, unit conversion from ms to s.</dd>
-                    </div>
-                    <div>
-                        <dt>Activity</dt>
-                        <dd>Worked example and a mini challenge; check lab values with the formula.</dd>
-                    </div>
-                </dl>
-            </section>
-            <section class="audience tint-3">
-                <h3>Level 3, undergraduate</h3>
-                <dl>
-                    <div>
-                        <dt>Language</dt>
-                        <dd>Noise model, variance, belief, Kalman filter.</dd>
-                    </div>
-                    <div>
-                        <dt>Maths</dt>
-                        <dd>Gaussian noise, <span class="nowrap">σ/√N</span>, inverse-variance weighting.</dd>
-                    </div>
-                    <div>
-                        <dt>Activity</dt>
-                        <dd>Noisy readings lab; fusing two sensors by hand.</dd>
-                    </div>
-                </dl>
-            </section>
-        </div>
 
         <section class="reading" aria-labelledby="learned-title">
             <h2 id="learned-title">What we learned</h2>
-            <!-- TODO: write this in your own words as a team. -->
-            <p><span class="placeholder">[Team reflection: 2 to 4 sentences. What was hardest to simplify for Level 1? What feedback did you get from viewers? What would you change next time?]</span></p>
+            <!-- TODO: add one or two sentences of real viewer feedback, e.g. which parts felt clearest, the pacing, or how useful the quizzes were. -->
+            <div class="stack">
+                <p>Across all three levels, the hardest balance was deciding how much detail to leave out without losing accuracy: leaning on everyday analogies in Level 1, turning echolocation and light sensing into clear formulas (time of flight and Ohm's law) in Level 2, and explaining probabilistic failure modes (Gaussian noise, specular deflection and t² drift) in Level 3 without overwhelming viewers with full derivations.</p>
+            </div>
         </section>
 
-        <div class="credits tint-3">
-            <section class="stack" aria-labelledby="ack-title">
-                <h2 id="ack-title">Acknowledgements</h2>
-                <!-- TODO: fill in the contributions. Keep this list in step with the team section on the home page. -->
-                <ul class="plain-list">
-                    <li><strong>Hanif</strong>: <span class="placeholder">[contribution]</span></li>
-                    <li><strong>Xiyi</strong>: <span class="placeholder">[contribution]</span></li>
-                    <li><strong>Nurzhaina</strong>: <span class="placeholder">[contribution]</span></li>
+        <section class="reading tint-3" aria-labelledby="ack-title">
+            <h2 id="ack-title">Acknowledgements</h2>
+            <div class="stack">
+                <p>Thank you to our lecturer, Dr&nbsp;Nazleen, and the CCS4702 course team for the project brief and guidance.</p>
+                <!-- Keep this list in step with the team section on the home page. -->
+                <ul class="members">
+                    <li><strong>Musthafa Hanif Haidar</strong> 226941</li>
+                    <li><strong>Luo Xiyi</strong> 231164</li>
+                    <li><strong>Baibekova Nurzhaina</strong> ES06319</li>
                 </ul>
-                <p>Thanks to <span class="placeholder">[lecturer name]</span> and the CSC4702/CCS4702 course team for the project brief and guidance.</p>
-            </section>
+            </div>
+        </section>
 
-            <section class="stack" aria-labelledby="refs-title">
-                <h2 id="refs-title">References</h2>
-                <ol class="spaced-list">
-                    <li>Thrun, S., Burgard, W., &amp; Fox, D. (2005). <cite>Probabilistic Robotics</cite>. MIT Press.</li>
-                    <li>Siciliano, B., &amp; Khatib, O. (Eds.). (2016). <cite>Springer Handbook of Robotics</cite> (2nd ed.). Springer.</li>
-                    <li>CSC4702/CCS4702 Semester 1 2026/2027. <cite>Group Project Brief: Community Engagement through Robotics Education</cite>.</li>
-                    <li><span class="placeholder">[Add any other sources used in your videos]</span></li>
-                </ol>
-            </section>
-        </div>
+        <section class="reading" aria-labelledby="refs-title">
+            <h2 id="refs-title">References</h2>
+            <ol class="spaced-list references">
+                <li>Thrun, S., Burgard, W., &amp; Fox, D. (2005). <cite>Probabilistic Robotics</cite>. MIT Press.</li>
+                <li>Siciliano, B., &amp; Khatib, O. (Eds.). (2016). <cite>Springer Handbook of Robotics</cite> (2nd ed.). Springer.</li>
+                <li>CCS4702 Semester 1 2026/2027. <cite>Group Project Brief: Community Engagement through Robotics Education</cite>.</li>
+            </ol>
+        </section>
     </main>
 
     <footer class="site-footer">
-        <p>3AXIS Edu. A CSC4702/CCS4702 group project, Semester 1 2026/2027.</p>
+        <p>3AXIS Edu. A CCS4702 group project, Semester 1 2026/2027.</p>
     </footer>
 </body>
 

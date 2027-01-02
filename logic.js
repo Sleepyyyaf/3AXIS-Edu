@@ -11,46 +11,6 @@
     return text.replace(/(\d) (cm|ms|m)\b/g, '$1\u00a0$2');
   }
 
-  /* ---------- Checking the "Work it out" answers ---------- */
-
-  // The first range that holds the answer picks the message
-  var QUESTIONS = {
-    drive: {
-      example: '2.4',
-      ranges: [
-        [1.55, 1.60, 'Correct. The wall is 2.06 m away, so the robot can drive 1.56 m.'],
-        [2.05, 2.10, 'Close. That is the distance to the wall. Now leave the 50 cm gap.'],
-        [3.59, 3.64, 'Close. The sound went there and back, so halve the trip first.'],
-        [4.09, 4.14, 'That is the whole trip, there and back. Halve it, then leave the 50 cm gap.'],
-        [154, 157, 'Right idea, but that is in centimetres. Give your answer in metres.']
-      ],
-      otherwise: 'Not quite. Find the distance to the wall first, then leave the 50 cm gap.'
-    },
-    readings: {
-      example: '25',
-      ranges: [
-        [16, 16, 'Correct. Sixteen readings make the average four times more precise.'],
-        [4, 4, 'Close. That is √N. Square it to get N.'],
-        [2, 2, 'Check the direction: √N is 4, so square it instead of taking the root.']
-      ],
-      otherwise: 'Not quite. Set 6 ÷ √N equal to 1.5, then solve for N.'
-    }
-  };
-
-  function checkAnswer(question, text) {
-    var q = QUESTIONS[question];
-    var answer = text.trim().replace(',', '.');
-    if (answer === '') return 'Type your answer first.';
-    // Number() alone would also accept "0x10" and "1.6e1"
-    if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(answer)) return 'Use a number only, for example ' + q.example + '.';
-
-    var value = Number(answer);
-    var match = q.ranges.find(function (range) {
-      return value >= range[0] && value <= range[1];
-    });
-    return match ? match[2] : q.otherwise;
-  }
-
   /* ---------- Lab 1: the echo ---------- */
 
   var SPEED_OF_SOUND = 343; // m/s in air at about 20 °C
@@ -84,6 +44,20 @@
   function average(readings) {
     if (readings.length === 0) return null;
     return readings.reduce(function (sum, value) { return sum + value; }, 0) / readings.length;
+  }
+
+  // The average after each reading, for the line on the chart
+  function runningAverage(readings) {
+    var sum = 0;
+    return readings.map(function (value, i) {
+      sum += value;
+      return sum / (i + 1);
+    });
+  }
+
+  // How many readings the chart has room for, so its four marks are round numbers
+  function chartRoom(n) {
+    return [20, 40, 100, 200].find(function (room) { return n <= room; }) || MAX_READINGS;
   }
 
   // Standard deviation of the average of n readings
@@ -162,12 +136,13 @@
 
   var Axis3 = {
     keepUnits: keepUnits,
-    checkAnswer: checkAnswer,
     echoMs: echoMs,
     tripMs: tripMs,
     MAX_READINGS: MAX_READINGS,
     takeReadings: takeReadings,
     average: average,
+    runningAverage: runningAverage,
+    chartRoom: chartRoom,
     giveOrTake: giveOrTake,
     rulerOffset: rulerOffset,
     rulerMarks: rulerMarks,

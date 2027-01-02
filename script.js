@@ -1,7 +1,7 @@
 /*
   3AXIS Edu scripts
   - Links to YouTube from the level's drawing when a page is opened as a file.
-  - Runs the phone menu and checks the "Work it out" answers.
+  - Runs the phone menu and runs the "Work it out" questions.
   - Runs the two experiments on interactive.html. The sums are in logic.js.
   No libraries, so everything except the videos works offline.
 */
@@ -40,23 +40,126 @@
 
   /* ---------- "Work it out" questions ---------- */
 
-  document.querySelectorAll('.calc').forEach(initQuestion);
+  document.querySelectorAll('.quiz').forEach(initQuiz);
 
-  function initQuestion(section) {
-    var input = section.querySelector('#calc-answer');
-    var result = section.querySelector('#calc-result');
+  // Without this script the questions show in one list, each with its answer
+  function initQuiz(quiz) {
+    var questions = Array.from(quiz.querySelectorAll('.quiz-question'));
+    var score = 0;
 
-    function check() {
-      result.textContent = window.Axis3.keepUnits(window.Axis3.checkAnswer(section.dataset.question, input.value));
+    function make(tag, text) {
+      var el = document.createElement(tag);
+      if (text) el.textContent = text;
+      return el;
     }
 
-    section.querySelector('.calc-check').addEventListener('click', check);
-    input.addEventListener('keydown', function (event) {
-      if (event.key === 'Enter') check();
+    function makeButton(text, onClick) {
+      var button = make('button', text);
+      button.type = 'button';
+      button.addEventListener('click', onClick);
+      return button;
+    }
+
+    /* The line above the question: place, score and progress bar */
+    var top = make('div');
+    top.className = 'quiz-top';
+    var place = make('span');
+    var points = make('span');
+    top.append(place, points);
+
+    var bar = make('div');
+    bar.className = 'quiz-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    questions.forEach(function () { bar.append(make('span')); });
+    questions[0].before(top, bar);
+
+    /* The last screen */
+    var end = make('div');
+    end.className = 'quiz-end';
+    var endTitle = make('h3');
+    endTitle.tabIndex = -1;
+    var again = makeButton('Start again', function () {
+      score = 0;
+      resets.forEach(function (reset) { reset(); });
+      show(0);
+      questions[0].querySelector('h3').focus();
     });
-    input.addEventListener('input', function () {
-      result.textContent = '';
+    again.className = 'btn';
+    end.append(endTitle, again);
+    quiz.append(end);
+
+    // index is a question, or questions.length for the last screen
+    function show(index) {
+      var finished = index === questions.length;
+      questions.forEach(function (question, i) { question.hidden = i !== index; });
+      end.hidden = !finished;
+      place.textContent = finished ? 'Finished' : 'Question ' + (index + 1) + ' of ' + questions.length;
+      points.textContent = 'Score ' + score;
+      endTitle.textContent = 'You got ' + score + ' of ' + questions.length + ' right first time.';
+      Array.from(bar.children).forEach(function (part, i) {
+        part.toggleAttribute('data-on', i <= index);
+      });
+    }
+
+    // Each call returns a function that puts the question back to unanswered
+    var resets = questions.map(function (question, index) {
+      var title = question.querySelector('h3');
+      var working = question.querySelector('details');
+      var result = make('p');
+      result.className = 'quiz-result';
+      result.setAttribute('role', 'status');
+      var last = index === questions.length - 1;
+      var next = makeButton(last ? 'See my score' : 'Next question', function () {
+        show(index + 1);
+        // This button is now hidden, so move on to the new heading
+        (last ? endTitle : questions[index + 1].querySelector('h3')).focus();
+      });
+      next.className = 'btn';
+      title.tabIndex = -1;
+
+      var buttons = Array.from(question.querySelectorAll('.quiz-options li')).map(function (option) {
+        var button = makeButton('', function () { pick(option, button); });
+        button.className = 'quiz-option';
+        var text = make('span');
+        text.append.apply(text, option.childNodes);
+        button.append(text);
+        option.append(button);
+        return button;
+      });
+      question.append(result, working, next);
+
+      function pick(option, button) {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        var right = option.hasAttribute('data-right');
+        var firstTry = !question.querySelector('[data-mark]');
+        button.dataset.mark = right ? 'right' : 'wrong';
+        button.setAttribute('aria-disabled', 'true');
+        result.textContent = window.Axis3.keepUnits(option.dataset.say);
+        if (!right) return;
+
+        if (firstTry) score += 1;
+        points.textContent = 'Score ' + score;
+        buttons.forEach(function (other) { other.setAttribute('aria-disabled', 'true'); });
+        working.hidden = false;
+        next.hidden = false;
+      }
+
+      function reset() {
+        buttons.forEach(function (button) {
+          button.removeAttribute('aria-disabled');
+          button.removeAttribute('data-mark');
+        });
+        result.textContent = '';
+        working.open = false;
+        working.hidden = true;
+        next.hidden = true;
+      }
+
+      reset();
+      return reset;
     });
+
+    show(0);
   }
 
   /* ---------- Videos without a web server ---------- */
@@ -109,7 +212,8 @@
     // p is the progress of a ping from 0 to 1, or null when nothing moves.
     // intro marks the ping that plays by itself and locks nothing.
     // auto is true while pings repeat. The controls stay open so the wall can move.
-    var state = { lab: 1, cm: 100, sigma: 8, readings: [], p: null, intro: false, auto: false };
+    // picked is the reading the pointer is on in the chart, counted from 1.
+    var state = { lab: 1, cm: 100, sigma: 8, readings: [], p: null, intro: false, auto: false, picked: null };
 
     /* ----- Small helpers ----- */
 
@@ -179,7 +283,10 @@
       drawControls(noise);
       drawScene(geo, noise);
       drawReadings(geo, noise ? avg : null);
-      if (noise) drawRuler(geo, avg);
+      if (noise) {
+        drawRuler(geo, avg);
+        drawChart(geo === lab.GEO.narrow);
+      }
 
       var result = resultText(avg);
       setText('result-big', result.big);
@@ -300,6 +407,82 @@
         text.textContent = marks[i] === null ? '' : marks[i];
       });
     }
+
+    // Left to right is the order the readings were taken. Up and down is the same
+    // 40 cm either side of the wall as the close-up.
+    function chartShape(isNarrow) {
+      var shape = isNarrow
+        ? { width: 640, height: 440, left: 84, right: 604, top: 20, bottom: 380, text: 424 }
+        : { width: 640, height: 330, left: 84, right: 604, top: 20, bottom: 272, text: 314 };
+      var room = lab.chartRoom(state.readings.length);
+      shape.room = room;
+      shape.x = function (number) { return shape.left + (number - 0.5) / room * (shape.right - shape.left); };
+      shape.y = function (value) {
+        return (shape.top + shape.bottom) / 2 - lab.rulerOffset(value, state.cm) / 80 * (shape.bottom - shape.top);
+      };
+      return shape;
+    }
+
+    function drawChart(isNarrow) {
+      var shape = chartShape(isNarrow);
+      var readings = state.readings;
+      var averages = lab.runningAverage(readings);
+      var line = averages.length < 2 ? '' : 'M' + averages.map(function (value, i) {
+        return round(shape.x(i + 1)) + ' ' + round(shape.y(value));
+      }).join('L');
+
+      draw('chart', { viewBox: '0 0 ' + shape.width + ' ' + shape.height });
+      draw('chart-grid', {
+        d: MARKS.map(function (offset) {
+          return 'M' + shape.left + ' ' + round(shape.y(state.cm + offset)) + 'H' + shape.right;
+        }).join('')
+      });
+      draw('chart-wall', { d: 'M' + shape.left + ' ' + round(shape.y(state.cm)) + 'H' + shape.right });
+      draw('chart-dots', {
+        d: readings.map(function (value, i) { return dot(shape.x(i + 1), round(shape.y(value))); }).join('')
+      });
+      draw('chart-edge', { d: line });
+      draw('chart-average', { d: line });
+
+      var marks = lab.rulerMarks(state.cm);
+      Array.from($('chart-rows').children).forEach(function (text, i) {
+        text.setAttribute('x', shape.left - 12);
+        text.setAttribute('y', round(shape.y(state.cm + MARKS[i]) + 8));
+        text.textContent = marks[i] === null ? '' : marks[i];
+      });
+      Array.from($('chart-cols').children).forEach(function (text, i) {
+        var number = shape.room / 4 * (i + 1);
+        text.setAttribute('x', round(shape.x(number)));
+        text.setAttribute('y', shape.text);
+        text.textContent = number;
+      });
+
+      // The reading under the pointer, or else the latest one
+      var number = Math.min(state.picked || readings.length, readings.length);
+      draw('chart-pick', { d: state.picked && number ? 'M' + round(shape.x(number)) + ' ' + shape.top + 'V' + shape.bottom : '' });
+      draw('chart-dot', number
+        ? { cx: round(shape.x(number)), cy: round(shape.y(readings[number - 1])), opacity: 1 }
+        : { cx: 0, cy: 0, opacity: 0 });
+      setText('chart-say', number
+        ? 'Reading ' + number + ': ' + round(readings[number - 1]) + ' cm. Average so far: ' + round(averages[number - 1]) + ' cm.'
+        : 'Take a reading to start the chart.');
+    }
+
+    function pickReading(event) {
+      var shape = chartShape(narrow.matches);
+      var box = $('chart').getBoundingClientRect();
+      var x = (event.clientX - box.left) / box.width * shape.width;
+      var number = Math.ceil((x - shape.left) / (shape.right - shape.left) * shape.room);
+      state.picked = Math.max(1, Math.min(state.readings.length, number)) || null;
+      drawChart(narrow.matches);
+    }
+
+    $('chart').addEventListener('pointermove', pickReading);
+    $('chart').addEventListener('pointerdown', pickReading);
+    $('chart').addEventListener('pointerleave', function () {
+      state.picked = null;
+      drawChart(narrow.matches);
+    });
 
     function resultText(avg) {
       var n = state.readings.length;
