@@ -558,6 +558,7 @@ summary {
   padding: 14px 18px;
   border-bottom: 1px solid var(--slate);
   line-height: 1.45;
+  overflow-wrap: break-word;
   vertical-align: top;
 }
 
@@ -570,7 +571,9 @@ summary {
   padding-left: 0;
 }
 
-@media (max-width: 759px) {
+/* A list on phones, upright or sideways. The gap for "Level 1" is in em, so it
+   grows when the phone is set to larger text. */
+@media (max-width: 959px) {
   .compare thead {
     position: absolute;
     width: 1px;
@@ -600,16 +603,17 @@ summary {
   }
 
   .compare td {
-    padding: 3px 0 3px 76px;
+    padding: 3px 0 3px 4.5em;
     border: 0;
   }
 
   .compare td::before {
     content: attr(data-level);
     display: inline-block;
-    width: 76px;
-    margin-left: -76px;
+    width: 4.5em;
+    margin-left: -4.5em;
     font-weight: 700;
+    white-space: nowrap;
   }
 }
 
